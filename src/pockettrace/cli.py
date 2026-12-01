@@ -10,6 +10,7 @@ import sysconfig
 
 from . import __version__
 from .endpoints import public_case
+from .gromacs import run_smoke
 from .report import endpoint_report
 from .sources import fetch
 
@@ -48,6 +49,14 @@ def main(argv=None):
     endpoint.add_argument("--case", type=Path, default=default_case())
     endpoint.add_argument("--inputs", type=Path, required=True)
     endpoint.add_argument("--out", type=Path, required=True)
+    smoke = commands.add_parser("smoke", help="shorten the registered TPR and check a bounded CPU execution")
+    smoke.add_argument("--case", type=Path, default=default_case())
+    smoke.add_argument("--inputs", type=Path, required=True)
+    smoke.add_argument("--out", type=Path, required=True)
+    smoke.add_argument("--gmx", default="gmx")
+    smoke.add_argument("--steps", type=int, default=250)
+    smoke.add_argument("--timeout", type=int, default=120, help="total adapter wall limit in seconds")
+    smoke.add_argument("--threads", type=int, default=2)
     args = parser.parse_args(argv)
     try:
         if args.command == "doctor":
@@ -61,6 +70,9 @@ def main(argv=None):
             result = endpoint_report(args.out, *public_case(args.case, args.inputs))
             counts = result["metrics"]["contact_counts"]
             print(f"Deposited endpoints: {counts['gained']} gained, {counts['lost']} lost. Open {args.out / 'report.html'}")
+        elif args.command == "smoke":
+            qc = run_smoke(args.case, args.inputs, args.out, args.gmx, args.steps, args.timeout, args.threads)
+            print(f"Smoke checkpoint: step {qc['checkpoint_step']}. Coordinate frames: {qc['coordinate_frames_by_file']}")
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(2, f"pockettrace: {error}\n")
 
