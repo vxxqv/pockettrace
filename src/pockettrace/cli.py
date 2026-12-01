@@ -49,6 +49,10 @@ def main(argv=None):
     tutorial.add_argument("--source", type=Path, default=default_case().parent / "prolif/source.json")
     tutorial.add_argument("--inputs", required=True, type=Path, help="verified tutorial file cache")
     tutorial.add_argument("--out", required=True, type=Path, help="new directory for the measured segments")
+    domains = commands.add_parser("domains", help="measure the verified adenylate kinase DIMS domain transition")
+    domains.add_argument("--inputs", required=True, type=Path, help="source cache for the matched PSF, DCD and reference structures")
+    domains.add_argument("--archive", type=Path, help="optional locally acquired MDAnalysisTests 2.11.0 source archive")
+    domains.add_argument("--out", required=True, type=Path, help="new directory for domain metrics")
     endpoint = commands.add_parser("endpoints", help="compare the two deposited coordinate states")
     endpoint.add_argument("--case", type=Path, default=default_case())
     endpoint.add_argument("--inputs", type=Path, required=True)
@@ -114,6 +118,10 @@ def main(argv=None):
             from .sensitivity import write_replay
             result = write_replay(args.case, args.inputs, args.out, args.cutoffs, args.pocket_shell, args.with_topology)
             print(f"Mapped {len(result['residues'])} residues. Replay: {args.out / 'replay.json'}")
+        elif args.command == "domains":
+            from .domains import measure as domain_motion
+            result = domain_motion(default_case().parent / "adk/source.json", args.inputs, args.out, args.archive)
+            print(f"Measured {len(result['frames'])} biased transition frames. Tables: {args.out}")
         elif args.command == "distance":
             from .atom_map import measure
             from .sources import digest
