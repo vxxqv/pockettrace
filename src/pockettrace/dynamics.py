@@ -3,6 +3,8 @@
 from itertools import combinations
 import numpy as np
 
+from .contact_memory import retention
+
 
 def sample_windows(states, times):
     """Return maximal runs of consecutive observed True values, including edge censoring."""
@@ -37,7 +39,8 @@ def analyze_states(series):
         for before, after in zip(states, states[1:]):
             transitions[int(before)][int(after)] += 1
         residues.append({"resid": r["resid"], "resname": r["resname"], "transitions": transitions,
-                         "contact_windows": windows, "first_half_occupancy": sum(states[:split]) / split,
+                         "contact_windows": windows, "retention_by_lag": retention(states, series.qc["stride_ps"]),
+                         "first_half_occupancy": sum(states[:split]) / split,
                          "second_half_occupancy": sum(states[split:]) / (n - split),
                          "switch_fraction": (transitions[0][1] + transitions[1][0]) / (n - 1)})
     # Only successive contacts can enter this sparse graph. Absent edges have zero overlap.
