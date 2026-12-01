@@ -56,7 +56,7 @@ def rows(data):
     return values
 
 
-def build(endpoints, replay_root, smoke, series_root, replicas, independent, binary_checks, hydrogen_checks, out):
+def build(endpoints, replay_root, smoke, series_root, replicas, independent, binary_checks, hydrogen_checks, geometry_checks, out):
     ep, ep_files = read_run(endpoints, "endpoints")
     rp, rp_files = read_run(replay_root, "endpoints")
     sm, sm_files = read_run(smoke, "smoke")
@@ -70,6 +70,10 @@ def build(endpoints, replay_root, smoke, series_root, replicas, independent, bin
         raise ValueError("The endpoint and replay selection disagree.")
     verification = json.loads(independent.read_bytes())
     directional = json.loads(hydrogen_checks.read_bytes())
+    internal = json.loads(geometry_checks.read_bytes())
+    if (internal.get("mode") != "endpoints" or internal.get("source_replay_sha256") != sha256(rp_files["replay.json"]).hexdigest()
+            or internal.get("observations") != 2 * len(replay["internal_coordinates"])):
+        raise ValueError("Independent ligand geometry does not cover both states of this replay.")
     if (directional.get("mode") != "endpoints"
             or directional.get("replay_sha256") != sha256(rp_files["replay.json"]).hexdigest()):
         raise ValueError("Directional geometry verification belongs to another replay.")
@@ -93,13 +97,14 @@ def build(endpoints, replay_root, smoke, series_root, replicas, independent, bin
                "smoke": {"manifest": sm,"qc": json.loads(sm_files["qc.json"])}, "fixtures": frames,
                "replica": json.loads(panel_files["replicates.json"]), "replica_manifest": panel,
                "independent_distances": verification, "reader_checks": json.loads(binary_checks.read_bytes()),
-               "directional_checks": directional}
+               "directional_checks": directional, "internal_geometry_checks": internal}
     out.mkdir(parents=True, exist_ok=False)
     text = json.dumps(payload, ensure_ascii=True, allow_nan=False, separators=(",", ":")).replace("<","\\u003c")
     (out / "casebook.js").write_text("globalThis.POCKET_DATA="+text+";\n",encoding="utf8",newline="\n")
     public = {**{"endpoints/"+k:v for k,v in ep_files.items()},**{"replay/"+k:v for k,v in rp_files.items()},
               "verification/independent-distances.json":independent.read_bytes(),
-              "verification/independent-hydrogen-bonds.json":hydrogen_checks.read_bytes()}
+              "verification/independent-hydrogen-bonds.json":hydrogen_checks.read_bytes(),
+              "verification/independent-internal-geometry.json":geometry_checks.read_bytes()}
     archive(out / "3ptb-endpoints.zip", public)
     archive(out / "fixture-series.zip", {**downloads,**{"replicas/"+k:v for k,v in panel_files.items()}})
     print(f"Exported {len(replay['residues'])} residue mappings, {len(frames)} frame cases and {len(payload['replica']['replicas'])} replicas.")
@@ -107,7 +112,7 @@ def build(endpoints, replay_root, smoke, series_root, replicas, independent, bin
 
 if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    for key in ("endpoints", "replay", "smoke", "series", "replicas", "independent", "binary-checks", "hydrogen-checks", "out"):
+    for key in ("endpoints", "replay", "smoke", "series", "replicas", "independent", "binary-checks", "hydrogen-checks", "geometry-checks", "out"):
         p.add_argument("--"+key,type=Path,required=True)
     a=p.parse_args()
-    build(a.endpoints,a.replay,a.smoke,a.series,a.replicas,a.independent,a.binary_checks,a.hydrogen_checks,a.out)
+    build(a.endpoints,a.replay,a.smoke,a.series,a.replicas,a.independent,a.binary_checks,a.hydrogen_checks,a.geometry_checks,a.out)
