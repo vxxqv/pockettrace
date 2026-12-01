@@ -75,7 +75,7 @@ def endpoint_geometry(reference, final, selection_spec):
     return metrics, qc, contacts, overlay
 
 
-def public_case(case, inputs):
+def read_public_inputs(case, inputs):
     lock, records = source_files(case)
     selection_data = (case / "selections.json").read_bytes()
     spec = json.loads(selection_data)
@@ -84,11 +84,15 @@ def public_case(case, inputs):
     frames = [read_gro(verified_bytes(inputs / name, records[name])) for name in ("initial.gro", "final.gro")]
     if any(len(frame.atoms) != lock["deposit"]["expected_atom_count"] for frame in frames):
         raise ValueError("coordinate atom count differs from the public case")
-    metrics, qc, contacts, overlay = endpoint_geometry(*frames, spec)
     info = {
         "kind": "public_deposited_endpoints", "case_id": lock["case_id"], "deposit": lock["deposit"],
         "structure": lock["structure"], "inputs": [records[name] for name in ("initial.gro", "final.gro")],
         "selection_sha256": sha256(selection_data).hexdigest(),
         "source_lock_sha256": sha256((case / "source.json").read_bytes()).hexdigest(),
     }
-    return info, metrics, qc, contacts, overlay
+    return info, frames, spec
+
+
+def public_case(case, inputs):
+    info, frames, spec = read_public_inputs(case, inputs)
+    return (info, *endpoint_geometry(*frames, spec))
