@@ -60,7 +60,7 @@ def load_reference(root, manifest, mda):
             not np.array_equal(topo.atoms.resnames, ref_u.atoms.resnames) or
             not np.array_equal(topo.atoms.resindices, ref_u.atoms.resindices)):
         raise ValueError("topology and reference disagree in atom order, residue names or residue membership")
-    if kind == "provided_trajectory":
+    if kind in ("provided_trajectory", "topology_validation_fixture"):
         if topology_path.suffix.lower() != ".tpr":
             raise ValueError("a measured trajectory requires a matched TPR topology")
         if not manifest.get("source") or not isinstance(manifest["source"], str):
@@ -73,7 +73,7 @@ def load_reference(root, manifest, mda):
             raise ValueError("a synthetic series requires its declared fixture topology and selection")
         require_same_atoms(reference, read_gro(topology_path.read_bytes()))
     else:
-        raise ValueError("frame-series kind must be synthetic_fixture or provided_trajectory")
+        raise ValueError("unknown frame-series evidence kind")
     return reference, sel, spec, topology_path
 
 
@@ -156,6 +156,7 @@ class SeriesResult:
     frames: list
     residues: list
     contacts_by_frame: list
+    coordinates: dict
 
 
 def summarize(reference, selection, frames):
@@ -169,12 +170,19 @@ def summarize(reference, selection, frames):
     exits = np.zeros_like(occupancy)
     first_seen, last_seen = [None] * len(occupancy), [None] * len(occupancy)
     last = None
-    rows, frame_contacts = [], []
+    rows, frame_contacts, preview = [], [], []
+    keep_preview = len(selection.ca) <= 512
     for n, (time, frame) in enumerate(frames, 1):
         require_same_atoms(reference, frame)
         ca, ligand = whole_selection(frame, selection)
         tf = fit_protein(ca[selection.fit], ref_ca[selection.fit])
         fitted_ca, ligand = tf.apply(ca[selection.measure]), tf.apply(ligand)
+        if keep_preview and n <= 96:
+            preview.append({"time_ps": time, "ca": tf.apply(ca).round(6).tolist(),
+                            "ligand": ligand.round(6).tolist()})
+        elif keep_preview:
+            preview.clear()
+            keep_preview = False
         delta = fitted_ca - mean
         mean += delta / n
         m2 += np.einsum("ij,ij->i", delta, fitted_ca - mean)
@@ -212,7 +220,11 @@ def summarize(reference, selection, frames):
           "atom_count": len(reference.atoms), "fit_atoms": len(selection.fit), "measured_ca_atoms": len(selection.measure),
           "contact_residues": len(selection.residues), "occupancy_denominator": count,
           "contacts_cutoff_nm": selection.cutoff, "reader": "MDAnalysis 2.11.0"}
-    return qc, rows, residues, frame_contacts
+    coordinates = {"units": "nm", "display_precision_nm": 1e-6, "frame_map": preview,
+                   "all_requested_frames_present": bool(preview),
+                   "ca_residues": [list(key) for key in selection.residues],
+                   "ligand_names": list(selection.ligand_names)}
+    return qc, rows, residues, frame_contacts, coordinates
 
 
 def analyze(manifest_path, start=0, stop=None, stride=1):
@@ -245,7 +257,7 @@ def analyze(manifest_path, start=0, stop=None, stride=1):
                 record.get("atom_order") != "same_as_topology"):
             raise ValueError("binary frames need an explicit binding to the hashed topology and ordered reference")
         frame_data = binary_frames(root, record, mda, reference, start, stop, stride)
-    qc, frames, residues, frame_contacts = summarize(reference, sel, frame_data)
+    qc, frames, residues, frame_contacts, coordinates = summarize(reference, sel, frame_data)
     for entry in (manifest["selection"], manifest["reference"], manifest["topology"]):
         hashed_input(root, entry)
     if "trajectory" in manifest:
@@ -261,4 +273,4 @@ def analyze(manifest_path, start=0, stop=None, stride=1):
                   "reference": "the registered reference structure", "units": manifest["units"],
                   "rmsf": "population RMS distance about each aligned C-alpha temporal mean",
                   "occupancy": "contact-state count divided by selected valid frames"}
-    return SeriesResult(definition, qc, frames, residues, frame_contacts)
+    return SeriesResult(definition, qc, frames, residues, frame_contacts, coordinates)
