@@ -1,0 +1,582 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PocketTrace deposited endpoint replay",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "mode",
+    "units",
+    "structures",
+    "registered_cutoff_nm",
+    "reference_shell_nm",
+    "positions_frame",
+    "residues",
+    "ligand",
+    "bonds",
+    "fits",
+    "cutoffs",
+    "pocket_distances",
+    "boxes_nm",
+    "ca_radius_of_gyration_nm",
+    "ligand_radius_of_gyration_nm"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "mode": {
+      "const": "endpoints"
+    },
+    "units": {
+      "const": "nm"
+    },
+    "structures": {
+      "const": 2
+    },
+    "registered_cutoff_nm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "reference_shell_nm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "positions_frame": {
+      "type": "string",
+      "minLength": 1
+    },
+    "residues": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/residue"
+      }
+    },
+    "ligand": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/ligand"
+      }
+    },
+    "bonds": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": [
+          "left",
+          "right",
+          "initial_nm",
+          "final_nm",
+          "delta_nm"
+        ],
+        "properties": {
+          "left": {
+            "type": "string",
+            "minLength": 1
+          },
+          "right": {
+            "type": "string",
+            "minLength": 1
+          },
+          "initial_nm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "final_nm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "delta_nm": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "fits": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "count",
+          "residue_indices",
+          "status"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "residue_indices": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "status": {
+            "enum": [
+              "available",
+              "unavailable"
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "available"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "rotation",
+                "translation",
+                "ligand_named_rmsd_nm",
+                "ca_displacement_nm"
+              ],
+              "properties": {
+                "rotation": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "$ref": "#/$defs/xyz"
+                  }
+                },
+                "translation": {
+                  "$ref": "#/$defs/xyz"
+                },
+                "ligand_named_rmsd_nm": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ca_displacement_nm": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            "else": {
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "cutoffs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/cutoff"
+      }
+    },
+    "pocket_distances": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/distance"
+      }
+    },
+    "boxes_nm": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "ca_radius_of_gyration_nm": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "ligand_radius_of_gyration_nm": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "atom_map": {
+      "type": "object",
+      "required": [
+        "units",
+        "topology_sha256",
+        "atoms",
+        "bonds",
+        "scope"
+      ],
+      "properties": {
+        "units": {
+          "const": "nm"
+        },
+        "topology_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "atoms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "serial",
+              "resid",
+              "name",
+              "element",
+              "role",
+              "initial",
+              "final",
+              "wrapped_initial",
+              "wrapped_final"
+            ],
+            "properties": {
+              "serial": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "resid": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "element": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "enum": [
+                  "protein",
+                  "ligand"
+                ]
+              },
+              "initial": {
+                "$ref": "#/$defs/xyz"
+              },
+              "final": {
+                "$ref": "#/$defs/xyz"
+              },
+              "wrapped_initial": {
+                "$ref": "#/$defs/xyz"
+              },
+              "wrapped_final": {
+                "$ref": "#/$defs/xyz"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "bonds": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hydrogen_bonds": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "xyz": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    },
+    "residue": {
+      "type": "object",
+      "required": [
+        "resid",
+        "resname",
+        "class",
+        "initial_nm",
+        "final_nm",
+        "delta_nm",
+        "index",
+        "ca_serial",
+        "reference_shell",
+        "partner_changed",
+        "ca_displacement_nm",
+        "initial_protein_name",
+        "initial_protein_serial",
+        "initial_ligand_name",
+        "initial_ligand_serial",
+        "initial_ca",
+        "initial_protein",
+        "initial_partner",
+        "initial_margin_nm",
+        "final_protein_name",
+        "final_protein_serial",
+        "final_ligand_name",
+        "final_ligand_serial",
+        "final_ca",
+        "final_protein",
+        "final_partner",
+        "final_margin_nm"
+      ],
+      "properties": {
+        "resid": {
+          "type": "integer"
+        },
+        "resname": {
+          "type": "string",
+          "minLength": 1
+        },
+        "class": {
+          "enum": [
+            "gained",
+            "lost",
+            "retained",
+            "absent"
+          ]
+        },
+        "initial_nm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "final_nm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "delta_nm": {
+          "type": "number"
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ca_serial": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reference_shell": {
+          "type": "boolean"
+        },
+        "partner_changed": {
+          "type": "boolean"
+        },
+        "ca_displacement_nm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "initial_protein_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "initial_protein_serial": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "initial_ligand_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "initial_ligand_serial": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "initial_ca": {
+          "$ref": "#/$defs/xyz"
+        },
+        "initial_protein": {
+          "$ref": "#/$defs/xyz"
+        },
+        "initial_partner": {
+          "$ref": "#/$defs/xyz"
+        },
+        "initial_margin_nm": {
+          "type": "number"
+        },
+        "final_protein_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "final_protein_serial": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "final_ligand_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "final_ligand_serial": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "final_ca": {
+          "$ref": "#/$defs/xyz"
+        },
+        "final_protein": {
+          "$ref": "#/$defs/xyz"
+        },
+        "final_partner": {
+          "$ref": "#/$defs/xyz"
+        },
+        "final_margin_nm": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ligand": {
+      "type": "object",
+      "required": [
+        "name",
+        "serial",
+        "initial",
+        "final",
+        "displacement_nm"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "serial": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "initial": {
+          "$ref": "#/$defs/xyz"
+        },
+        "final": {
+          "$ref": "#/$defs/xyz"
+        },
+        "displacement_nm": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "distance": {
+      "type": "object",
+      "required": [
+        "a",
+        "b",
+        "initial_nm",
+        "final_nm",
+        "delta_nm"
+      ],
+      "properties": {
+        "a": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "b": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "initial_nm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "final_nm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "delta_nm": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "cutoff": {
+      "type": "object",
+      "required": [
+        "cutoff_nm",
+        "gained",
+        "lost",
+        "retained",
+        "absent",
+        "jaccard"
+      ],
+      "properties": {
+        "cutoff_nm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "gained": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lost": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retained": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "absent": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "jaccard": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
