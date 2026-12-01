@@ -49,6 +49,12 @@ def main(argv=None):
     endpoint.add_argument("--case", type=Path, default=default_case())
     endpoint.add_argument("--inputs", type=Path, required=True)
     endpoint.add_argument("--out", type=Path, required=True)
+    inspect = commands.add_parser("inspect", help="export a mapped residue replay and compare pocket and global fits")
+    inspect.add_argument("--case", type=Path, default=default_case())
+    inspect.add_argument("--inputs", type=Path, required=True)
+    inspect.add_argument("--out", type=Path, required=True)
+    inspect.add_argument("--cutoffs", nargs="+", type=float, default=[.30, .35, .40, .45, .50])
+    inspect.add_argument("--pocket-shell", type=float, default=.60, help="reference heavy-atom shell in nm")
     smoke = commands.add_parser("smoke", help="shorten the registered TPR and check a bounded CPU execution")
     smoke.add_argument("--case", type=Path, default=default_case())
     smoke.add_argument("--inputs", type=Path, required=True)
@@ -63,6 +69,12 @@ def main(argv=None):
     series.add_argument("--start", type=int, default=0, help="first frame index, starting at zero")
     series.add_argument("--stop", type=int, help="exclusive final frame index")
     series.add_argument("--stride", type=int, default=1)
+    replicas = commands.add_parser("replicates", help="compare independently identified series on a common time grid")
+    replicas.add_argument("manifests", type=Path, nargs="+")
+    replicas.add_argument("--out", type=Path, required=True)
+    replicas.add_argument("--start", type=int, default=0)
+    replicas.add_argument("--stop", type=int)
+    replicas.add_argument("--stride", type=int, default=1)
     args = parser.parse_args(argv)
     try:
         if args.command == "doctor":
@@ -76,6 +88,14 @@ def main(argv=None):
             result = endpoint_report(args.out, *public_case(args.case, args.inputs))
             counts = result["metrics"]["contact_counts"]
             print(f"Deposited endpoints: {counts['gained']} gained, {counts['lost']} lost. Open {args.out / 'report.html'}")
+        elif args.command == "inspect":
+            from .sensitivity import write_replay
+            result = write_replay(args.case, args.inputs, args.out, args.cutoffs, args.pocket_shell)
+            print(f"Mapped {len(result['residues'])} residues. Replay: {args.out / 'replay.json'}")
+        elif args.command == "replicates":
+            from .replicates import write_panel
+            result = write_panel(args.manifests, args.out, args.start, args.stop, args.stride)
+            print(f"Compared {len(result['replicas'])} matched replicas. Panel: {args.out / 'replicates.json'}")
         elif args.command == "smoke":
             qc = run_smoke(args.case, args.inputs, args.out, args.gmx, args.steps, args.timeout, args.threads)
             print(f"Smoke checkpoint: step {qc['checkpoint_step']}. Coordinate frames: {qc['coordinate_frames_by_file']}")
