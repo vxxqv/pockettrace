@@ -131,3 +131,44 @@ def endpoint_report(out, source, metrics, qc, contacts, overlay):
                        ("receipt", "Downloads")], body)
     write_new(out, {**files, "report.html": result, "run_manifest.json": json_bytes(manifest)})
     return manifest
+
+
+def trajectory_report(out, series):
+    qc, frames, residues = series.qc, series.frames, series.residues
+    files = {"frames.tsv": tsv_bytes(frames), "residues.tsv": tsv_bytes(residues), "qc.json": json_bytes(qc),
+             "frame_contacts.json": json_bytes({"residue_order": [[r["resid"], r["resname"]] for r in residues],
+                                               "active_zero_based_indexes": series.contacts_by_frame})}
+    pose = [row["ligand_named_rmsd_nm"] for row in frames]
+    statistics = {"frame_count": len(frames), "registered_cutoff_nm": qc["contacts_cutoff_nm"],
+                  "minimum_named_ligand_rmsd_nm": min(pose), "maximum_named_ligand_rmsd_nm": max(pose)}
+    manifest = make_manifest("trajectory", series.definition, statistics, files)
+    kind = "Synthetic fixture" if qc["data_kind"] == "synthetic_fixture" else "Provided trajectory"
+    top = sorted(residues, key=lambda r: (-r["occupancy"], r["resid"], r["resname"]))[:25]
+    rows = []
+    for r in top:
+        fluctuation = "Outside selection" if r["ca_rmsf_nm"] is None else f'{r["ca_rmsf_nm"]:.4f}'
+        rows.append(f'<tr><th scope="row">{e(r["resname"])} {r["resid"]}</th><td>{r["contact_frames"]}/{len(frames)}</td>'
+                    f'<td>{r["occupancy"]:.1%}</td><td>{fluctuation}</td><td>{r["contact_entries"]}</td>'
+                    f'<td>{r["contact_exits"]}</td><td>{r["longest_sampled_run_frames"]}</td></tr>')
+    body = (f'<section id="series"><h2>Frame series</h2><div class="panel"><p>{len(frames)} validated frames span '
+            f'{qc["start_ps"]:g}–{qc["end_ps"]:g} ps at {qc["stride_ps"]:g} ps intervals. The named-atom '
+            f'ligand RMSD ranges from {min(pose):.4f} to {max(pose):.4f} nm in the protein reference frame.</p>'
+            f'<p class="lede">{e(qc["order_evidence"])}.</p></div></section>'
+            '<section id="residues"><h2>Contact occupancy and Cα fluctuation</h2><div class="panel">'
+            '<div class="scroll" tabindex="0" role="region" aria-label="Residue trajectory observations"><table>'
+            '<caption>Up to 25 residues ordered by occupancy. Downloads include every mapped residue.</caption>'
+            '<thead><tr><th>Residue</th><th>Contact frames</th><th>Occupancy</th><th>RMSF (nm)</th>'
+            '<th>Entries</th><th>Exits</th><th>Longest run (frames)</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div><p class="lede">Occupancy uses the selected valid frames '
+            'as its denominator. RMSF uses each atom’s mean position after fitting each frame. Contact entries, exits '
+            'and consecutive runs describe sampled states. Events outside the saved frames are unobserved.</p></div></section>')
+    body += receipt_section(manifest, files, [
+        ("frames.tsv", "Download frame-by-frame geometry (TSV)", "text/tab-separated-values"),
+        ("residues.tsv", "Download all residue measurements (TSV)", "text/tab-separated-values"),
+        ("qc.json", "Download frame and topology checks (JSON)", "application/json"),
+        ("frame_contacts.json", "Download contact states by frame (JSON)", "application/json")])
+    page = document(f"{kind} · Validated frame series",
+                    f'{e(series.definition["source"])}. Each frame uses the registered topology and reference.',
+                    [("series", "Frame series"), ("residues", "Residue results"), ("receipt", "Downloads")], body)
+    write_new(out, {**files, "report.html": page, "run_manifest.json": json_bytes(manifest)})
+    return manifest
