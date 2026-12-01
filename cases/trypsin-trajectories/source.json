@@ -1,0 +1,25 @@
+{
+  "case_id": "plattner-trypsin-benzamidine",
+  "title": "Molecular dynamics dataset of Trypsin-Benzamidine",
+  "doi": "10.5281/zenodo.8249902",
+  "authors": ["Nuria Plattner","Ignasi Buch","Toni Giorgino","Gianni De Fabritiis","Frank Noé"],
+  "license": "CC-BY-4.0",
+  "source": "https://zenodo.org/records/8249902",
+  "method_publications": ["10.1038/ncomms8653","10.1073/pnas.1103547108"],
+  "frame_spacing_ps_from_deposit": 100,
+  "archives": {
+    "gpugrid-trajs.tar": {
+      "bytes": 6057400320,
+      "md5": "e8e51f73ff00a466510f69600ec56f9c",
+      "url": "https://zenodo.org/records/8249902/files/gpugrid-trajs.tar?download=1",
+      "bounded_member": "gpugrid-trajs/I47R5-NATHAN_bennop-RND9920_4.filtered.xtc"
+    },
+    "long-trajs.tar": {
+      "bytes": 12324669440,
+      "md5": "001299697d0a06c2bf5a2cf8c6a0e61d",
+      "url": "https://zenodo.org/records/8249902/files/long-trajs.tar?download=1",
+      "bounded_member": "long-trajs/cnew-2micro-j.xtc"
+    }
+  },
+  "evidence": "Archive sizes and published MD5 digests were verified against the record. HTTP byte-range reads identified the named members. A complete archive, compatible originating topology and frame mapping have not been verified for this case."
+}
