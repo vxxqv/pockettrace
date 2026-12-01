@@ -108,9 +108,12 @@ def replay(reference, final, spec, cutoffs=(.30, .35, .40, .45, .50), pocket_she
             "ligand_radius_of_gyration_nm": [gyration(lig0), gyration(lig1)]}
 
 
-def write_replay(case, inputs, out, cutoffs, shell):
+def write_replay(case, inputs, out, cutoffs, shell, with_topology=False):
     evidence, frames, spec = read_public_inputs(case, inputs)
     result = replay(*frames, spec, cutoffs=cutoffs, pocket_shell=shell)
+    if with_topology:
+        from .atom_map import pocket_atoms
+        result["atom_map"] = pocket_atoms(case, inputs, frames, spec, result)
     fields = ("resid", "resname", "class", "initial_nm", "final_nm", "delta_nm", "ca_serial", "ca_displacement_nm",
               "initial_protein_name", "initial_protein_serial", "initial_ligand_name", "initial_ligand_serial",
               "final_protein_name", "final_protein_serial", "final_ligand_name", "final_ligand_serial",
@@ -122,6 +125,15 @@ def write_replay(case, inputs, out, cutoffs, shell):
     definition = {**evidence, "mode": "endpoint sensitivity", "units": "nm",
                   "reference_shell_nm": shell, "cutoffs_nm": [s["cutoff_nm"] for s in result["cutoffs"]],
                   "registered_fit_selection_sha256": fingerprint(spec)}
+    if with_topology:
+        definition["pocket_bond_topology_sha256"] = result["atom_map"]["topology_sha256"]
+        hbonds = result["atom_map"]["hydrogen_bonds"]
+        definition["hydrogen_bond_rule"] = {key: hbonds[key] for key in (
+            "scope", "distance_max_nm", "dha_angle_strictly_above_degrees", "display_radius_nm")}
+        fields = ["residue_index", "donor", "donor_serial", "hydrogen", "hydrogen_serial",
+                  "acceptor", "acceptor_serial", "initial_da_nm", "initial_dha_deg",
+                  "final_da_nm", "final_dha_deg", "class"]
+        files["hydrogen_bonds.tsv"] = tsv_bytes(hbonds["triples"], fields)
     manifest = make_manifest("endpoints", definition,
                              {"residues": len(result["residues"]), "ligand_atoms": len(result["ligand"]),
                               "available_fits": sum(row["status"] == "available" for row in result["fits"])}, files)
