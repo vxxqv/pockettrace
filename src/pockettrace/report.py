@@ -134,15 +134,20 @@ def endpoint_report(out, source, metrics, qc, contacts, overlay):
 
 
 def trajectory_report(out, series):
+    from .dynamics import analyze_states
     qc, frames, residues = series.qc, series.frames, series.residues
     files = {"frames.tsv": tsv_bytes(frames), "residues.tsv": tsv_bytes(residues), "qc.json": json_bytes(qc),
              "frame_contacts.json": json_bytes({"residue_order": [[r["resid"], r["resname"]] for r in residues],
                                                "active_zero_based_indexes": series.contacts_by_frame})}
+    if series.coordinates["all_requested_frames_present"]:
+        files["frame_coordinates.json"] = json_bytes(series.coordinates)
+    files["contact_dynamics.json"] = json_bytes(analyze_states(series))
     pose = [row["ligand_named_rmsd_nm"] for row in frames]
     statistics = {"frame_count": len(frames), "registered_cutoff_nm": qc["contacts_cutoff_nm"],
                   "minimum_named_ligand_rmsd_nm": min(pose), "maximum_named_ligand_rmsd_nm": max(pose)}
     manifest = make_manifest("trajectory", series.definition, statistics, files)
-    kind = "Synthetic fixture" if qc["data_kind"] == "synthetic_fixture" else "Provided trajectory"
+    kind = {"synthetic_fixture": "Synthetic fixture", "topology_validation_fixture": "Synthetic topology check",
+            "provided_trajectory": "Provided trajectory"}[qc["data_kind"]]
     top = sorted(residues, key=lambda r: (-r["occupancy"], r["resid"], r["resname"]))[:25]
     rows = []
     for r in top:
@@ -166,7 +171,10 @@ def trajectory_report(out, series):
         ("frames.tsv", "Download frame-by-frame geometry (TSV)", "text/tab-separated-values"),
         ("residues.tsv", "Download all residue measurements (TSV)", "text/tab-separated-values"),
         ("qc.json", "Download frame and topology checks (JSON)", "application/json"),
-        ("frame_contacts.json", "Download contact states by frame (JSON)", "application/json")])
+          ("frame_contacts.json", "Download contact states by frame (JSON)", "application/json"),
+          ("contact_dynamics.json", "Download contact intervals, transitions and co-occurrence (JSON)", "application/json"),
+          *([("frame_coordinates.json", "Download synchronized fitted coordinates (JSON)", "application/json")]
+            if "frame_coordinates.json" in files else [])])
     page = document(f"{kind} · Validated frame series",
                     f'{e(series.definition["source"])}. Each frame uses the registered topology and reference.',
                     [("series", "Frame series"), ("residues", "Residue results"), ("receipt", "Downloads")], body)
