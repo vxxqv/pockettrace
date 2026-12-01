@@ -272,5 +272,6 @@ def analyze(manifest_path, start=0, stop=None, stride=1):
                   "input_manifest": manifest, "window": {"start": start, "stop_exclusive": stop, "stride": stride},
                   "reference": "the registered reference structure", "units": manifest["units"],
                   "rmsf": "population RMS distance about each aligned C-alpha temporal mean",
-                  "occupancy": "contact-state count divided by selected valid frames"}
+                  "occupancy": "contact-state count divided by selected valid frames",
+                  "contact_retention": "At lags 0 to min(16, n-1), compare endpoint and uninterrupted contacts among eligible on-starts."}
     return SeriesResult(definition, qc, frames, residues, frame_contacts, coordinates)
