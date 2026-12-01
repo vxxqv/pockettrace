@@ -21,6 +21,24 @@
     "ligand_radius_of_gyration_nm"
   ],
   "properties": {
+    "internal_coordinates": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["type", "atoms", "serials", "initial_deg", "final_deg", "delta_deg"],
+        "properties": {
+          "type": {"enum": ["angle", "torsion"]},
+          "atoms": {"type": "array", "minItems": 3, "maxItems": 4, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "serials": {"type": "array", "minItems": 3, "maxItems": 4, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+          "initial_deg": {"type": ["number", "null"], "minimum": -180, "maximum": 180},
+          "final_deg": {"type": ["number", "null"], "minimum": -180, "maximum": 180},
+          "delta_deg": {"type": ["number", "null"], "minimum": -180, "maximum": 180}
+        },
+        "if": {"properties": {"type": {"const": "angle"}}},
+        "then": {"properties": {"atoms": {"maxItems": 3}, "serials": {"maxItems": 3}}},
+        "else": {"properties": {"atoms": {"minItems": 4}, "serials": {"minItems": 4}}}
+      }
+    },
     "schema_version": {
       "const": 1
     },
