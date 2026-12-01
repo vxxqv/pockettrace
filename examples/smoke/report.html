@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PocketTrace · 3PTB · Bounded smoke run</title><style>
+:root{color-scheme:light;--paper:#f6f3ed;--surface:#fffdf8;--ink:#24302e;--muted:#52615a;--line:#d8dcd1;--green:#135c4e}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif;margin:0}
+.wrap{width:min(1080px,calc(100% - 44px));margin:auto}header{background:#18372f;color:#faf9eb;padding:42px 0 26px}
+header p{max-width:70ch;color:#d9e3d7}.mode{font-size:.84rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#c4dfc7}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.13;letter-spacing:-.035em}h1{font-size:clamp(3.2rem,8vw,5.5rem);margin:4px 0}
+h2{font-size:clamp(1.75rem,4vw,2.7rem);margin:0 0 8px}h3{font-size:1.08rem;margin:10px 0}
+a{color:var(--green);text-underline-offset:.2em}header a{color:#e0f6df}nav{display:flex;gap:10px 22px;flex-wrap:wrap}
+a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid #bf6a32;outline-offset:3px}
+section{margin:32px 0}.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.numbers{display:flex;flex-wrap:wrap;gap:8px 28px;margin:10px 0 20px}.numbers div{min-width:80px}.numbers dt{color:var(--muted);font-size:.85rem}
+.numbers dd{font-weight:700;font-size:1.9rem;margin:0}.lede{max-width:78ch;color:var(--muted)}.scroll{overflow:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.91rem;font-variant-numeric:tabular-nums}th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:#e8ede2}caption{text-align:left;color:var(--muted);padding:0 0 8px}td.num{text-align:right}
+.chip{display:inline-block;border-radius:4px;padding:1px 6px;font-size:.82rem;font-weight:700;background:#e1ebdf;color:#205942}
+.chip.lost{background:#f7e9df;color:#8a4125}img{max-width:100%;height:auto;display:block}
+figure{margin:0}figcaption{font-size:.87rem;color:var(--muted);margin-top:8px;max-width:86ch}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:20px}
+details{margin:16px 0}summary{cursor:pointer;font-weight:650}pre{font-size:.8rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:25rem;overflow-y:auto}
+footer{border-top:1px solid var(--line);padding:17px 0 30px;color:var(--muted);font-size:.87rem}
+@media(max-width:710px){.split{grid-template-columns:1fr}.wrap{width:calc(100% - 24px)}.panel{padding:12px}header{padding:30px 0 18px}}
+@media print{header{background:white;color:var(--ink)}header p,.mode{color:var(--ink)}nav{display:none}.wrap{width:100%}.panel{break-inside:avoid}}
+</style></head><body><header><div class="wrap"><div class="mode">3PTB · Bounded smoke run</div><h1>PocketTrace</h1><p>Execution evidence from a shortened run input.</p><nav aria-label="Report sections"><a href="#run">Execution</a><a href="#receipt">Downloads</a></nav></div></header><main class="wrap"><section id="run"><h2>Bounded execution</h2><div class="panel"><p>The checkpoint reached step 250 of 250. The prepared input specifies 250,000,000 steps. The adapter verified the shortened input before starting the CPU run.</p><p>Saved coordinate frames by file: smoke.xtc (1). This report records execution and output cadence. The trajectory analysis has a separate topology and frame-series validation gate.</p></div></section><section id="receipt"><h2>Evidence and downloads</h2><div class="panel"><ul><li><a download="run_manifest.json" href="data:application/json;base64,ewogICJzY2hlbWFfdmVyc2lvbiI6IDEsCiAgInNvZnR3YXJlIjogewogICAgIm5hbWUiOiAiUG9ja2V0VHJhY2UiLAogICAgInZlcnNpb24iOiAiMC4xLjAiCiAgfSwKICAibW9kZSI6ICJzbW9rZSIsCiAgInNjaWVudGlmaWNfZGVmaW5pdGlvbiI6IHsKICAgICJjYXNlX2lkIjogIjNwdGIiLAogICAgInNvdXJjZV90cHIiOiB7CiAgICAgICJmaWxlbmFtZSI6ICJwcm9iZS50cHIiLAogICAgICAicm9sZSI6ICJzbW9rZV9ydW5faW5wdXQiLAogICAgICAidXJsIjogImh0dHBzOi8vemVub2RvLm9yZy9hcGkvcmVjb3Jkcy8xNzA2Mjc3My9maWxlcy9wcm9iZS50cHIvY29udGVudCIsCiAgICAgICJieXRlcyI6IDE3MTk5ODgsCiAgICAgICJtZDUiOiAiNmNiZmY3N2Y4NDIwNzNlMjM1YmNlNzMxOTIxNDk5N2IiLAogICAgICAic2hhMjU2IjogIjQ0ZGIxNDMzZDAwOThkYWY0YjFhMjcxYjExZjFkM2JlMzhhNGI0MzMwNjRmOGJlMTE2YTM0NGM1ZGQ2NTY1YzAiCiAgICB9LAogICAgInB1cnBvc2UiOiAiYm91bmRlZCBydW50aW1lIGV4ZWN1dGlvbiIsCiAgICAic3RlcHMiOiAyNTAKICB9LAogICJzY2llbnRpZmljX2ZpbmdlcnByaW50X3NoYTI1NiI6IG51bGwsCiAgIm1ldHJpY3MiOiB7fSwKICAib3V0cHV0cyI6IHsKICAgICJxYy5qc29uIjogewogICAgICAiYnl0ZXMiOiAyNjg0LAogICAgICAic2hhMjU2IjogIjcxNmY2NWEwZmJlN2M4NzU3OWY3MWI0N2U0MzQzNGFmOTZjMmM1NDk3MGY4YmI4ZDdlNWZhOGI5YjNkOTA5N2MiCiAgICB9CiAgfSwKICAiZXhlY3V0aW9uIjogewogICAgInB5dGhvbiI6ICIzLjE0LjAiLAogICAgIm51bXB5IjogIjIuNS4wIiwKICAgICJwbGF0Zm9ybSI6ICJXaW5kb3dzLTExLTEwLjAuMjYzMDAtU1AwIiwKICAgICJnaXRfcmV2aXNpb24iOiAiOTczOGUzZWY2Zjg2OTVmMDg1NjI3YjliYjc3YTFkYTNiMWVmZjI3OCIsCiAgICAic291cmNlX2ZpbGVzX3NoYTI1NiI6IHsKICAgICAgIl9faW5pdF9fLnB5IjogIjU4ZjRmMTUyNmQ2ZGZmOGZlZDhiMDc1YmQwZDA0MzAxMjE3NWVlZTQ4MjVlYWZjY2JhNWI1OTc5MGFmZTMyYzkiLAogICAgICAiYXJ0aWZhY3RzLnB5IjogIjdiMjIwMzE5YTVkNDUyYjRlNzhkOTMwZjgzMmE1ODg0ZTUyMTliYzhlNWYwYWU3ZDg4MjgyYjk1OTRkOGE0NGMiLAogICAgICAiYXRvbV9tYXAucHkiOiAiZTQzNDU4NGUzYjViMTkxYzFlYjEzMmVhZjM3MDA3MGVmMzVlNzJjZGU3ODMyOTQ0NjRlZDM5MDE5ZjgwN2IxZCIsCiAgICAgICJjbGkucHkiOiAiNDM1MGUwZmVlYmU2YTUxMWJiMTRkYzRlNDAwYmQ2MTdkZTRjN2UzMWE4NjNlYmQ3MjAxZDNmMjg5ZjhmZDhlNyIsCiAgICAgICJjb25mb3JtYXRpb24ucHkiOiAiZjI5YzVkOGYyMDUwMjBmNWE1NDU5ZDA1YjhmYTE5M2U3YWI5ZjY3YzkxMWM2Mjk3YTYzMjRlMDM0NGI0OGJmMSIsCiAgICAgICJjb250YWN0X21lbW9yeS5weSI6ICJlNjVmYWJhN2M5ZTI1Y2VhMjRhOGRmMDI2YTUwZTQzZDEyNzZhNWZiYWE3OTA0YTY2MjAzZmY3MzA3MGM3YWNjIiwKICAgICAgImNvbnRhY3Rfc3RhdGVzLnB5IjogIjVlYjlkODkzZWQzNzVjNmE4NmYzOTliMWJlYjljOWY2NDMyODE1ZDJlZGEyOWY1YWU5ZjIzYTE2NzFiOGQwMmYiLAogICAgICAiY29udGFjdHMucHkiOiAiOGJlYjE5ZTM2ZTI2NDc5M2NjMTQ0ZjZmNjNjNTdlMDJiMGE2YTU0NDUyOWNkYmY5YWY2YzMxMDlhYmNjYjhhZSIsCiAgICAgICJkb21haW5zLnB5IjogIjBlOTkyYThmNmMxY2VlYjYwMDdjNjlkODA4OWRjODVjYTY5ZTFhM2UxOGY3YWU5NzJkNGYyYjY3OGZiNTE2MzciLAogICAgICAiZHluYW1pY3MucHkiOiAiNWNjZDFhZWM3ZDliYjE0YzBmMTRjODE1Y2JiOTM5MmE2Y2ZmN2VkZmJiMWI0NWRjMzkzNTRhNmY4YTkxNTIzMCIsCiAgICAgICJlbmRwb2ludHMucHkiOiAiNzRlMjg0NThlZjg0MzMzMjkxZmJhYWU1OTllYTJmYTMzODBiZjY1NDQ2OGZhZDQwMjgxNGJjZTg3MWFmZWI2YSIsCiAgICAgICJnZW9tZXRyeS5weSI6ICI2YjRkZWVhYTBjYzdjYzUxNzczYjg0MmZmZTlmYzBkZjQ0NjgzZDJhN2MzYTg3MzFiZDZkZDc4Y2Q4NThkNWFkIiwKICAgICAgImdyby5weSI6ICI4NzViZjZiMzQ1NTgyYmU4YzJjNGE2M2QyYzlmZTU3Zjg5ZDg3MzkzZjk1MmI2N2RjM2U1ZmVhNGU1OTdlMjhhIiwKICAgICAgImdyb21hY3MucHkiOiAiNWZkYzFmODNmZDJlOTMwMTk2MDQ2NzdlY2VmOGE1ODAwZGFlYzIxNGFiYzNlNmU3OTY1Nzg4OGYyNDlkOWZiNSIsCiAgICAgICJoeWRyYXRpb24ucHkiOiAiODE1MzlhM2IzNmMzZGExZTNhYzJjOTVhNzYzNjhmYWM5MDg4MDMzNWQ4YWRkMDQyNzY5NmUyMjA5OGM2MTRlYSIsCiAgICAgICJoeWRyb2dlbl9ib25kcy5weSI6ICIxMzE0NDgzYmE0MzFhMmFiZWQ2N2VkZTljZGEzMmU1MWRkNjZmMjMzN2NiNzY4MzIwMjJkNzJlZTdiZTVjMjdkIiwKICAgICAgIm92ZXJsYXkucHkiOiAiYzFlN2E2NTNlNmI1Y2Q3NDZiNWY5YmQ3MWViYmQ5OWYzZjI2N2IzOWJiMWU3MGRlNzVhNTY0ZTE3MTg5MWU3MyIsCiAgICAgICJwdWJsaXNoZWRfc2VyaWVzLnB5IjogImZhYjNhY2FiODMyODQwYmIxOGQ5NjU0MTJlMTlhZDE5NTYyMTU4NWYxNWQ5MzI5OTEzMzQ2NGMxZjkzNTMyODMiLAogICAgICAicmVnaXN0ZXIucHkiOiAiODQ0MmIzYTFhZDE1MmUxZmVhZmYxMDE1MTAwYWQ4OGZiZjQ5NmNlMDdjZmJiMTVmODlkMTJlNTg0MTQ5NDE3OSIsCiAgICAgICJyZXBsaWNhdGVzLnB5IjogIjUyN2E4Y2Y2ZmM4NmU2MWE1YmYxMDA0NWEyYmNmM2RmMDY3YjE1NDdjZjgzOTRlMjM3MDJiNmY5M2UxNjJjNGEiLAogICAgICAicmVwb3J0LnB5IjogImM5ODliYmVmYzJmYTgzNWNlNjc4ODFlOGE5NzBkOTU0YjAzZDEzYzA4MTY1MWNhMTUyZjNkOGJiNDAzNjBiZWUiLAogICAgICAic2VsZWN0aW9ucy5weSI6ICJkMGQ0ZDRmMjYzNzBlNjdlZjQ0NDVlODUxYTQ3MWRjZjNiYThlZGE1YWJhZmRhYWU4ODc4MDhkZGY4MzliOGYyIiwKICAgICAgInNlbnNpdGl2aXR5LnB5IjogIjFlYzVjMGRiZDA0OGEwZGE0NDA4Mzk3NTIyNDdkNTMzMDlkOTE0MjRiMjJiYzVmMGY1ODBlZjJlZGI1NzcyZWQiLAogICAgICAic291cmNlcy5weSI6ICIwOTY2NWZjYmE1OWU5Y2ZmZTljMmM4MjQyYWUxOTA0OGQ4N2E0YzM4OTcxODYxZjkzMDZlOGEyNzU4YjJhNmE2IiwKICAgICAgInRyYWplY3RvcnkucHkiOiAiYjExNTlmNjUwMTViYTJkYjExYTcyNGNjOWZiOTA0M2NjMjc4MmQ3ZTRlYWEwZDA3ZTVmZjU4OTg4ZGFiYmE1YyIsCiAgICAgICJ0dXRvcmlhbF9zb3VyY2UucHkiOiAiYzk2N2NkYjExZDc2ZDRmOWFmODE4ODEwZmQwZGU1YWNhMjliN2VmODgwY2YzYTYxY2U3NWYxYzcwODVhZTYxZiIKICAgIH0sCiAgICAiZ2VuZXJhdGVkX2F0X3V0YyI6ICIyMDI2LTEyLTAxVDIzOjM1OjI1LjcwMzAzMCswMDowMCIsCiAgICAiZ3JvbWFjcyI6ICIyMDI2LjMiLAogICAgImNoZWNrcG9pbnRfc3RlcCI6IDI1MCwKICAgICJjcHVfdGhyZWFkcyI6IDIKICB9Cn0K">Download run manifest (JSON)</a></li><li><a download="qc.json" href="data:application/json;base64,ewogICJtb2RlIjogInNtb2tlIiwKICAic3RhdHVzIjogImV4ZWN1dGlvbl92ZXJpZmllZCIsCiAgImdyb21hY3NfdmVyc2lvbiI6ICIyMDI2LjMiLAogICJvcmlnaW5hbF90cHIiOiB7CiAgICAiaW50ZWdyYXRvciI6ICJtZCIsCiAgICAibnN0ZXBzIjogMjUwMDAwMDAwLAogICAgImluaXQtc3RlcCI6IDAsCiAgICAiZHQiOiAwLjAwMiwKICAgICJuYXRvbXMiOiAzNTA1NiwKICAgICJwYmMiOiAieHl6IiwKICAgICJuc3R4b3V0IjogMCwKICAgICJuc3R4b3V0LWNvbXByZXNzZWQiOiA1MDAwCiAgfSwKICAic2hvcnRlbmVkX3RwciI6IHsKICAgICJpbnRlZ3JhdG9yIjogIm1kIiwKICAgICJuc3RlcHMiOiAyNTAsCiAgICAiaW5pdC1zdGVwIjogMCwKICAgICJkdCI6IDAuMDAyLAogICAgIm5hdG9tcyI6IDM1MDU2LAogICAgInBiYyI6ICJ4eXoiLAogICAgIm5zdHhvdXQiOiAwLAogICAgIm5zdHhvdXQtY29tcHJlc3NlZCI6IDUwMDAKICB9LAogICJyZXF1ZXN0ZWRfc3RlcHMiOiAyNTAsCiAgImNoZWNrcG9pbnRfc3RlcCI6IDI1MCwKICAiY29vcmRpbmF0ZV9mcmFtZXNfYnlfZmlsZSI6IHsKICAgICJzbW9rZS54dGMiOiAxCiAgfSwKICAidHJhamVjdG9yeV9tZXRyaWNzIjogInVuYXNzZXNzZWQiLAogICJjcHVfdGhyZWFkcyI6IDIsCiAgIndhbGxfbGltaXRfcyI6IDEyMCwKICAiZWxhcHNlZF9zZWNvbmRzIjogOC45MzksCiAgImNvbW1hbmRzIjogWwogICAgewogICAgICAic3RhZ2UiOiAidmVyc2lvbiIsCiAgICAgICJhcmd1bWVudHMiOiBbCiAgICAgICAgIi0tdmVyc2lvbiIKICAgICAgXSwKICAgICAgImV4aXQiOiAwCiAgICB9LAogICAgewogICAgICAic3RhZ2UiOiAiaW5zcGVjdC1vcmlnaW5hbCIsCiAgICAgICJhcmd1bWVudHMiOiBbCiAgICAgICAgImR1bXAiLAogICAgICAgICItcyIsCiAgICAgICAgIm9yaWdpbmFsLnRwciIKICAgICAgXSwKICAgICAgImV4aXQiOiAwCiAgICB9LAogICAgewogICAgICAic3RhZ2UiOiAic2hvcnRlbiIsCiAgICAgICJhcmd1bWVudHMiOiBbCiAgICAgICAgImNvbnZlcnQtdHByIiwKICAgICAgICAiLXMiLAogICAgICAgICJvcmlnaW5hbC50cHIiLAogICAgICAgICItbyIsCiAgICAgICAgImJvdW5kZWQudHByIiwKICAgICAgICAiLW5zdGVwcyIsCiAgICAgICAgIjI1MCIKICAgICAgXSwKICAgICAgImV4aXQiOiAwCiAgICB9LAogICAgewogICAgICAic3RhZ2UiOiAiaW5zcGVjdC1ib3VuZGVkIiwKICAgICAgImFyZ3VtZW50cyI6IFsKICAgICAgICAiZHVtcCIsCiAgICAgICAgIi1zIiwKICAgICAgICAiYm91bmRlZC50cHIiCiAgICAgIF0sCiAgICAgICJleGl0IjogMAogICAgfSwKICAgIHsKICAgICAgInN0YWdlIjogImV4ZWN1dGUiLAogICAgICAiYXJndW1lbnRzIjogWwogICAgICAgICJtZHJ1biIsCiAgICAgICAgIi1zIiwKICAgICAgICAiYm91bmRlZC50cHIiLAogICAgICAgICItZGVmZm5tIiwKICAgICAgICAic21va2UiLAogICAgICAgICItY3BvIiwKICAgICAgICAiY2hlY2twb2ludC5jcHQiLAogICAgICAgICItbnRtcGkiLAogICAgICAgICIxIiwKICAgICAgICAiLW50b21wIiwKICAgICAgICAiMiIsCiAgICAgICAgIi1waW4iLAogICAgICAgICJvZmYiLAogICAgICAgICItbmIiLAogICAgICAgICJjcHUiLAogICAgICAgICItcG1lIiwKICAgICAgICAiY3B1IiwKICAgICAgICAiLWJvbmRlZCIsCiAgICAgICAgImNwdSIsCiAgICAgICAgIi11cGRhdGUiLAogICAgICAgICJjcHUiLAogICAgICAgICItbnN0ZXBzIiwKICAgICAgICAiMjUwIiwKICAgICAgICAiLW1heGgiLAogICAgICAgICIwLjAzMDAwMCIKICAgICAgXSwKICAgICAgImV4aXQiOiAwCiAgICB9LAogICAgewogICAgICAic3RhZ2UiOiAiY2hlY2twb2ludCIsCiAgICAgICJhcmd1bWVudHMiOiBbCiAgICAgICAgImR1bXAiLAogICAgICAgICItY3AiLAogICAgICAgICJjaGVja3BvaW50LmNwdCIKICAgICAgXSwKICAgICAgImV4aXQiOiAwCiAgICB9LAogICAgewogICAgICAic3RhZ2UiOiAiY2hlY2stc21va2UueHRjIiwKICAgICAgImFyZ3VtZW50cyI6IFsKICAgICAgICAiY2hlY2siLAogICAgICAgICItZiIsCiAgICAgICAgInNtb2tlLnh0YyIKICAgICAgXSwKICAgICAgImV4aXQiOiAwCiAgICB9CiAgXSwKICAiYXJ0aWZhY3RzIjogewogICAgImJvdW5kZWQudHByIjogewogICAgICAiYnl0ZXMiOiAxNzE5OTgwLAogICAgICAic2hhMjU2IjogIjA5ZTFkODgwZmRjOTI5MjMxYzc0NTJiODhmNmE2YjQ3YzAxMjc2MGMwOGM1MGMzNTUwNGE1NmM1YzUxOTNhYWMiCiAgICB9LAogICAgImNoZWNrcG9pbnQuY3B0IjogewogICAgICAiYnl0ZXMiOiA4NDM3NTIsCiAgICAgICJzaGEyNTYiOiAiOGU1NDg0YzYzMGIyM2MwNzA4MzJmZWRhNmRhMmFmNjQzNjRlZDcxZTU0NmFhM2QzM2RkYTM3NjU0NWUyYTcwOSIKICAgIH0sCiAgICAic21va2UubG9nIjogewogICAgICAiYnl0ZXMiOiAyODg2NCwKICAgICAgInNoYTI1NiI6ICIzZDcyZTU5NDAyZjQzMjBhOTFlNDc5MTcxZTUwMTI3M2Q2Nzg1MjcyMjU5ZmQ0ZjM3ZTg2MmNhNDJjMjE4MDJkIgogICAgfSwKICAgICJzbW9rZS54dGMiOiB7CiAgICAgICJieXRlcyI6IDEyNjMxNiwKICAgICAgInNoYTI1NiI6ICIzYjRmMGU0NzQ2NGE5YzA5MDYyZmE3Mzg2MDRlY2Q3MTcwZjgyMWUxODNhM2NkMzY3MjIxODIwMGRiODMxM2Y0IgogICAgfQogIH0KfQo=">Download execution and checkpoint receipt (JSON)</a></li></ul><details><summary>Inspect the run manifest</summary><pre>{
+  &quot;schema_version&quot;: 1,
+  &quot;software&quot;: {
+    &quot;name&quot;: &quot;PocketTrace&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;
+  },
+  &quot;mode&quot;: &quot;smoke&quot;,
+  &quot;scientific_definition&quot;: {
+    &quot;case_id&quot;: &quot;3ptb&quot;,
+    &quot;source_tpr&quot;: {
+      &quot;filename&quot;: &quot;probe.tpr&quot;,
+      &quot;role&quot;: &quot;smoke_run_input&quot;,
+      &quot;url&quot;: &quot;https://zenodo.org/api/records/17062773/files/probe.tpr/content&quot;,
+      &quot;bytes&quot;: 1719988,
+      &quot;md5&quot;: &quot;6cbff77f842073e235bce7319214997b&quot;,
+      &quot;sha256&quot;: &quot;44db1433d0098daf4b1a271b11f1d3be38a4b433064f8be116a344c5dd6565c0&quot;
+    },
+    &quot;purpose&quot;: &quot;bounded runtime execution&quot;,
+    &quot;steps&quot;: 250
+  },
+  &quot;scientific_fingerprint_sha256&quot;: null,
+  &quot;metrics&quot;: {},
+  &quot;outputs&quot;: {
+    &quot;qc.json&quot;: {
+      &quot;bytes&quot;: 2684,
+      &quot;sha256&quot;: &quot;716f65a0fbe7c87579f71b47e43434af96c2c54970f8bb8d7e5fa8b9b3d9097c&quot;
+    }
+  },
+  &quot;execution&quot;: {
+    &quot;python&quot;: &quot;3.14.0&quot;,
+    &quot;numpy&quot;: &quot;2.5.0&quot;,
+    &quot;platform&quot;: &quot;Windows-11-10.0.26300-SP0&quot;,
+    &quot;git_revision&quot;: &quot;9738e3ef6f8695f085627b9bb77a1da3b1eff278&quot;,
+    &quot;source_files_sha256&quot;: {
+      &quot;__init__.py&quot;: &quot;58f4f1526d6dff8fed8b075bd0d043012175eee4825eafccba5b59790afe32c9&quot;,
+      &quot;artifacts.py&quot;: &quot;7b220319a5d452b4e78d930f832a5884e5219bc8e5f0ae7d88282b9594d8a44c&quot;,
+      &quot;atom_map.py&quot;: &quot;e434584e3b5b191c1eb132eaf370070ef35e72cde783294464ed39019f807b1d&quot;,
+      &quot;cli.py&quot;: &quot;4350e0feebe6a511bb14dc4e400bd617de4c7e31a863ebd7201d3f289f8fd8e7&quot;,
+      &quot;conformation.py&quot;: &quot;f29c5d8f205020f5a5459d05b8fa193e7ab9f67c911c6297a6324e0344b48bf1&quot;,
+      &quot;contact_memory.py&quot;: &quot;e65faba7c9e25cea24a8df026a50e43d1276a5fbaa7904a66203ff73070c7acc&quot;,
+      &quot;contact_states.py&quot;: &quot;5eb9d893ed375c6a86f399b1beb9c9f6432815d2eda29f5ae9f23a1671b8d02f&quot;,
+      &quot;contacts.py&quot;: &quot;8beb19e36e264793cc144f6f63c57e02b0a6a544529cdbf9af6c3109abccb8ae&quot;,
+      &quot;domains.py&quot;: &quot;0e992a8f6c1ceeb6007c69d8089dc85ca69e1a3e18f7ae972d4f2b678fb51637&quot;,
+      &quot;dynamics.py&quot;: &quot;5ccd1aec7d9bb14c0f14c815cbb9392a6cff7edfbb1b45dc39354a6f8a915230&quot;,
+      &quot;endpoints.py&quot;: &quot;74e28458ef84333291fbaae599ea2fa3380bf654468fad402814bce871afeb6a&quot;,
+      &quot;geometry.py&quot;: &quot;6b4deeaa0cc7cc51773b842ffe9fc0df44683d2a7c3a8731bd6dd78cd858d5ad&quot;,
+      &quot;gro.py&quot;: &quot;875bf6b345582be8c2c4a63d2c9fe57f89d87393f952b67dc3e5fea4e597e28a&quot;,
+      &quot;gromacs.py&quot;: &quot;5fdc1f83fd2e93019604677ecef8a5800daec214abc3e6e79657888f249d9fb5&quot;,
+      &quot;hydration.py&quot;: &quot;81539a3b36c3da1e3ac2c95a76368fac90880335d8add0427696e22098c614ea&quot;,
+      &quot;hydrogen_bonds.py&quot;: &quot;1314483ba431a2abed67ede9cda32e51dd66f2337cb76832022d72ee7be5c27d&quot;,
+      &quot;overlay.py&quot;: &quot;c1e7a653e6b5cd746b5f9bd71ebbd99f3f267b39bb1e70de75a564e171891e73&quot;,
+      &quot;published_series.py&quot;: &quot;fab3acab832840bb18d965412e19ad195621585f15d93299133464c1f9353283&quot;,
+      &quot;register.py&quot;: &quot;8442b3a1ad152e1feaff1015100ad88fbf496ce07cfbb15f89d12e5841494179&quot;,
+      &quot;replicates.py&quot;: &quot;527a8cf6fc86e61a5bf10045a2bcf3df067b1547cf8394e23702b6f93e162c4a&quot;,
+      &quot;report.py&quot;: &quot;c989bbefc2fa835ce67881e8a970d954b03d13c081651ca152f3d8bb40360bee&quot;,
+      &quot;selections.py&quot;: &quot;d0d4d4f26370e67ef4445e851a471dcf3ba8eda5abafdaae887808ddf839b8f2&quot;,
+      &quot;sensitivity.py&quot;: &quot;1ec5c0dbd048a0da440839752247d53309d91424b22bc5f0f580ef2edb5772ed&quot;,
+      &quot;sources.py&quot;: &quot;09665fcba59e9cffe9c2c8242ae19048d87a4c38971861f9306e8a2758b2a6a6&quot;,
+      &quot;trajectory.py&quot;: &quot;b1159f65015ba2db11a724cc9fb9043cc2782d7e4eaa0d07e5ff58988dabba5c&quot;,
+      &quot;tutorial_source.py&quot;: &quot;c967cdb11d76d4f9af818810fd0de5aca29b7ef880cf3a61ce75f1c7085ae61f&quot;
+    },
+    &quot;generated_at_utc&quot;: &quot;2026-12-01T23:35:25.703030+00:00&quot;,
+    &quot;gromacs&quot;: &quot;2026.3&quot;,
+    &quot;checkpoint_step&quot;: 250,
+    &quot;cpu_threads&quot;: 2
+  }
+}</pre></details></div></section></main><footer><div class="wrap">PocketTrace v0.1.0 · Distances in nm</div></footer></body></html>
