@@ -55,6 +55,10 @@ def main(argv=None):
     inspect.add_argument("--out", type=Path, required=True)
     inspect.add_argument("--cutoffs", nargs="+", type=float, default=[.30, .35, .40, .45, .50])
     inspect.add_argument("--pocket-shell", type=float, default=.60, help="reference heavy-atom shell in nm")
+    inspect.add_argument("--with-topology", action="store_true", help="add TPR-verified atom and covalent bond mappings")
+    ruler = commands.add_parser("distance", help="measure the minimum-image distance between two pocket atoms")
+    ruler.add_argument("--replay", type=Path, required=True, help="replay.json from inspect --with-topology")
+    ruler.add_argument("--atoms", nargs=2, type=int, required=True, metavar=("SERIAL_A","SERIAL_B"))
     smoke = commands.add_parser("smoke", help="shorten the registered TPR and check a bounded CPU execution")
     smoke.add_argument("--case", type=Path, default=default_case())
     smoke.add_argument("--inputs", type=Path, required=True)
@@ -75,6 +79,12 @@ def main(argv=None):
     replicas.add_argument("--start", type=int, default=0)
     replicas.add_argument("--stop", type=int)
     replicas.add_argument("--stride", type=int, default=1)
+    register = commands.add_parser("register", help="record hashes and atom-order provenance for a local XTC or TRR")
+    for name in ("topology", "reference", "selection", "frames", "out"):
+        register.add_argument("--" + name, type=Path, required=True)
+    register.add_argument("--source", required=True, help="where the frames came from")
+    register.add_argument("--replica-id", required=True)
+    register.add_argument("--atom-order", required=True, choices=["same_as_topology"])
     args = parser.parse_args(argv)
     try:
         if args.command == "doctor":
@@ -90,8 +100,24 @@ def main(argv=None):
             print(f"Deposited endpoints: {counts['gained']} gained, {counts['lost']} lost. Open {args.out / 'report.html'}")
         elif args.command == "inspect":
             from .sensitivity import write_replay
-            result = write_replay(args.case, args.inputs, args.out, args.cutoffs, args.pocket_shell)
+            result = write_replay(args.case, args.inputs, args.out, args.cutoffs, args.pocket_shell, args.with_topology)
             print(f"Mapped {len(result['residues'])} residues. Replay: {args.out / 'replay.json'}")
+        elif args.command == "distance":
+            from .atom_map import measure
+            from .sources import digest
+            raw = args.replay.read_bytes()
+            receipt = json.loads((args.replay.parent / "run_manifest.json").read_bytes())
+            if receipt.get("mode") != "endpoints" or digest(raw) != receipt["outputs"].get("replay.json"):
+                raise ValueError("The endpoint replay does not match its run receipt")
+            replay = json.loads(raw)
+            if "atom_map" not in replay:
+                raise ValueError("The replay requires a TPR-backed pocket atom mapping")
+            print(json.dumps(measure(replay["atom_map"], replay["boxes_nm"], *args.atoms), indent=2))
+        elif args.command == "register":
+            from .register import bind
+            bind(args.out, args.topology, args.reference, args.selection, args.frames, args.source,
+                 args.replica_id, args.atom_order)
+            print(f"Registered input identities. Validate the frames with pockettrace analyze --manifest {args.out}")
         elif args.command == "replicates":
             from .replicates import write_panel
             result = write_panel(args.manifests, args.out, args.start, args.stop, args.stride)
