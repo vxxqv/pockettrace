@@ -31,11 +31,13 @@ def build(inputs, destination, gmx):
     distances = destination / "independent-distances.json"
     directional = destination / "hydrogen-bonds.json"
     internal = destination / "internal-geometry.json"
+    water = destination / "water-paths.json"
     cli("endpoints", "--inputs", inputs, "--case", case, "--out", ep)
     cli("inspect", "--inputs", inputs, "--case", case, "--with-topology", "--out", replay)
     script("verify_endpoints", "--inputs", inputs, "--case", case, "--run", ep, "--out", distances, "--gmx", gmx)
     script("verify_hydrogen_bonds", "--inputs", inputs, "--case", case, "--run", replay, "--out", directional)
     script("verify_internal_geometry", "--inputs", inputs, "--case", case, "--run", replay, "--out", internal)
+    script("verify_water_paths", "--inputs", inputs, "--case", case, "--run", replay, "--out", water)
     cli("smoke", "--case", case, "--inputs", inputs, "--gmx", gmx, "--steps", 250, "--out", smoke)
     script("verify_binary_readers", "--case", case, "--inputs", inputs, "--out", binary,
            "--smoke-xtc", smoke / "smoke.xtc")
@@ -52,7 +54,7 @@ def build(inputs, destination, gmx):
     cli("replicates", *sources, "--out", replicas)
     script("export_workbench", "--endpoints", ep, "--replay", replay, "--smoke", smoke, "--series", series,
            "--replicas", replicas, "--independent", distances, "--binary-checks", binary / "verification.json",
-           "--hydrogen-checks", directional, "--geometry-checks", internal, "--out", destination / "web-data")
+           "--hydrogen-checks", directional, "--geometry-checks", internal, "--water-checks", water, "--out", destination / "web-data")
     print(f"Rebuilt casebook and archives in {destination / 'web-data'}")
 
 
