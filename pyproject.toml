@@ -23,4 +23,5 @@ where = ["src"]
 
 [tool.setuptools.data-files]
 "share/pockettrace/cases/3ptb" = ["cases/3ptb/selections.json", "cases/3ptb/source.json"]
-"share/pockettrace/cases/prolif" = ["cases/prolif/source.json"]
+"share/pockettrace/cases/prolif" = ["cases/prolif/source.json", "cases/prolif/LICENSE.upstream"]
+"share/pockettrace/cases/adk" = ["cases/adk/source.json"]
