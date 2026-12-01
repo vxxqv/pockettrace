@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "case_id": "3ptb",
+  "units": "nm",
+  "protein_resnames": ["ALA","ARG","ASN","ASP","CASN","CYX","GLN","GLU","GLY","HID","ILE","LEU","LYS","MET","NILE","PHE","PRO","SER","THR","TRP","TYR","VAL"],
+  "expected_protein_residues": 223,
+  "fit_ca_resids": "all",
+  "measure_ca_resids": "all",
+  "max_ca_step_nm": 0.55,
+  "pocket_anchor": {"resid": 189, "resname": "ASP", "name": "CG"},
+  "ligand": {
+    "resid": 247,
+    "resname": "BEN",
+    "imaging_anchor": "C1",
+    "max_bond_nm": 0.19,
+    "heavy_atoms": {
+      "N1": ["N",0,-0.9074], "N2": ["N",0,-0.9074],
+      "C1": ["C",5,0.8084], "C2": ["C",5,-0.1029],
+      "C3": ["C",5,-0.1217], "C4": ["C",5,-0.1369],
+      "C5": ["C",5,-0.0452], "C6": ["C",5,-0.1369], "C7": ["C",5,-0.1217]
+    },
+    "heavy_bonds": [
+      ["N1","C1",679], ["C1","N2",679], ["C1","C2",680], ["C2","C3",681],
+      ["C3","C4",681], ["C4","C5",681], ["C5","C6",681], ["C6","C7",681], ["C7","C2",681]
+    ],
+    "equivalent_generators": [
+      [["N1","N2"]], [["C3","C7"],["C4","C6"]]
+    ]
+  },
+  "contacts": {"cutoff_nm": 0.40, "selection": "protein and ligand heavy atoms", "comparison": "inclusive"},
+  "topology_evidence": {
+    "file": "probe.tpr",
+    "sha256": "44db1433d0098daf4b1a271b11f1d3be38a4b433064f8be116a344c5dd6565c0",
+    "extraction": "GROMACS 2026.3 dump, BEN molecule type 2, atomic numbers, A-state types and charges, and heavy-atom bonds.",
+    "symmetry_scope": "Heavy-atom element, type, charge and labeled connectivity. The all-atom hydrogen partial charges can differ."
+  }
+}
