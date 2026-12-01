@@ -45,6 +45,10 @@ def main(argv=None):
     fetch_cmd.add_argument("--case", type=Path, default=default_case())
     fetch_cmd.add_argument("--out", type=Path, required=True)
     fetch_cmd.add_argument("--with-tpr", action="store_true")
+    tutorial = commands.add_parser("tutorial", help="fetch and analyze the matched public ProLIF PDB/XTC excerpt")
+    tutorial.add_argument("--source", type=Path, default=default_case().parent / "prolif/source.json")
+    tutorial.add_argument("--inputs", required=True, type=Path, help="verified tutorial file cache")
+    tutorial.add_argument("--out", required=True, type=Path, help="new directory for the measured segments")
     endpoint = commands.add_parser("endpoints", help="compare the two deposited coordinate states")
     endpoint.add_argument("--case", type=Path, default=default_case())
     endpoint.add_argument("--inputs", type=Path, required=True)
@@ -92,6 +96,14 @@ def main(argv=None):
         elif args.command == "fetch":
             names = fetch(args.case, args.out, args.with_tpr)
             print(f"Verified {', '.join(names)} in {args.out}")
+        elif args.command == "tutorial":
+            from .published_series import analyze as analyze_public
+            from .tutorial_source import fetch as fetch_tutorial
+            if args.out.exists():
+                raise ValueError("choose a fresh output directory")
+            fetch_tutorial(args.source, args.inputs)
+            result = analyze_public(args.source, args.inputs, args.out)
+            print(f"{len(result['frames'])} public saved frames, split into {len(result['segments'])} clock segments.")
         elif args.command == "endpoints":
             if args.out.exists():
                 raise ValueError("choose a fresh output directory")
