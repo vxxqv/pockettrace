@@ -61,7 +61,7 @@ def make_manifest(mode, definition, metrics, files, execution=None):
     return {
         "schema_version": 1, "software": {"name": "PocketTrace", "version": __version__},
         "mode": mode, "scientific_definition": definition,
-        "scientific_fingerprint_sha256": fingerprint(definition), "metrics": metrics,
+        "scientific_fingerprint_sha256": None if mode == "smoke" else fingerprint(definition), "metrics": metrics,
         "outputs": {name: digest(data) for name, data in files.items()}, "execution": environment,
     }
 
