@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "case_id": "adenylate-kinase-dims",
+  "data_kind": "public_biased_transition",
+  "title": "Adenylate kinase closed-to-open DIMS transition",
+  "primary_study": "https://doi.org/10.1016/j.jmb.2009.09.009",
+  "authors": ["Oliver Beckstein", "Elizabeth J. Denning", "Juan R. Perilla", "Thomas B. Woolf"],
+  "distribution": "MDAnalysisTests 2.11.0",
+  "distribution_record": "https://pypi.org/project/MDAnalysisTests/2.11.0/",
+  "methods": "https://docs.mdanalysis.org/2.11.0/documentation_pages/analysis/rms.html",
+  "data_use": "Acquire the original package for local analysis. The package supplies its licensing statement in LICENSE. The public workbench distributes derived numerical measurements and cites the data authors.",
+  "archive": {
+    "url": "https://files.pythonhosted.org/packages/27/bb/f16a0690f7f0219eec3310deb3d47f09da6df58a50873f6624f4742ea6f0/mdanalysistests-2.11.0.tar.gz",
+    "bytes": 59555441,
+    "sha256": "5edeb5b01805da728b202103aa8d2b5974a37f1005ab1fe0150ed7d59702d2ea",
+    "prefix": "mdanalysistests-2.11.0/MDAnalysisTests/data/"
+  },
+  "files": {
+    "adk.psf": {"bytes":931992,"sha256":"96cec916c4b5b19a7acb91bd1e672fb9c8b032aee1e7f0868a50655902c9b5b8"},
+    "adk_dims.dcd": {"bytes":3931724,"sha256":"859a5bd9e7de45a0f2401f7971c5ffc296168e7c23f6f65382bde7c1686c19f1"},
+    "adk_closed.pdb": {"bytes":257381,"sha256":"e5f4b595e93662f2915630a54769d65ca92566cf7c5cd66646e22a6139aa01fd"},
+    "adk_open.pdb": {"bytes":257454,"sha256":"d988a6845a7489f8641ce8918471e4b2a19e94f46490571bb33522041fc48f9a"}
+  },
+  "expected": {"atoms":3341,"residues":214,"backbone":855,"frames":98,"bonds":3365},
+  "domains": {
+    "CORE": "resid 1:29 or resid 60:121 or resid 160:214",
+    "LID": "resid 122:159",
+    "NMP": "resid 30:59"
+  }
+}
