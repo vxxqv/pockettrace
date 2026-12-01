@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "case_id": "3ptb",
+  "source_kind": "public_deposited_endpoints",
+  "title": "Bovine trypsin and benzamidine",
+  "structure": {
+    "rcsb_id": "3PTB",
+    "url": "https://www.rcsb.org/structure/3PTB",
+    "doi": "10.2210/pdb3PTB/pdb",
+    "protein": "Bovine beta-trypsin",
+    "ligand": "Benzamidine",
+    "ligand_id": "BEN"
+  },
+  "deposit": {
+    "title": "trypsin-benzamidine MD",
+    "record_id": 17062773,
+    "doi": "10.5281/zenodo.17062773",
+    "url": "https://doi.org/10.5281/zenodo.17062773",
+    "metadata_url": "https://zenodo.org/api/records/17062773",
+    "authors": ["Wouter Vervust", "An Ghysels", "Sina Safaei", "Elias Wils"],
+    "publication_year": 2025,
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "trajectory_in_record": false,
+    "expected_atom_count": 35056
+  },
+  "files": [
+    {
+      "filename": "initial.gro",
+      "role": "initial_endpoint",
+      "url": "https://zenodo.org/api/records/17062773/files/initial.gro/content",
+      "bytes": 2418907,
+      "md5": "c82fecd9ad2fd78df2c90a96c8a9d3ac",
+      "sha256": "c392f5521011ba7f4bee399dd70b459e66256ef920723c7bf5526f405af3c292"
+    },
+    {
+      "filename": "final.gro",
+      "role": "final_endpoint",
+      "url": "https://zenodo.org/api/records/17062773/files/final.gro/content",
+      "bytes": 2418907,
+      "md5": "a0f7f7cd6b6c589c864ebd8be7d0ffda",
+      "sha256": "4ab34efe6520198340b57994cfb248da53de58391c9965fce04582de614eafcf"
+    },
+    {
+      "filename": "probe.tpr",
+      "role": "smoke_run_input",
+      "url": "https://zenodo.org/api/records/17062773/files/probe.tpr/content",
+      "bytes": 1719988,
+      "md5": "6cbff77f842073e235bce7319214997b",
+      "sha256": "44db1433d0098daf4b1a271b11f1d3be38a4b433064f8be116a344c5dd6565c0"
+    }
+  ]
+}
