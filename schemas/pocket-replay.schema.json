@@ -24,19 +24,95 @@
     "internal_coordinates": {
       "type": "array",
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["type", "atoms", "serials", "initial_deg", "final_deg", "delta_deg"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "atoms",
+          "serials",
+          "initial_deg",
+          "final_deg",
+          "delta_deg"
+        ],
         "properties": {
-          "type": {"enum": ["angle", "torsion"]},
-          "atoms": {"type": "array", "minItems": 3, "maxItems": 4, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
-          "serials": {"type": "array", "minItems": 3, "maxItems": 4, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
-          "initial_deg": {"type": ["number", "null"], "minimum": -180, "maximum": 180},
-          "final_deg": {"type": ["number", "null"], "minimum": -180, "maximum": 180},
-          "delta_deg": {"type": ["number", "null"], "minimum": -180, "maximum": 180}
+          "type": {
+            "enum": [
+              "angle",
+              "torsion"
+            ]
+          },
+          "atoms": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 4,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "serials": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 4,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "initial_deg": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": -180,
+            "maximum": 180
+          },
+          "final_deg": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": -180,
+            "maximum": 180
+          },
+          "delta_deg": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": -180,
+            "maximum": 180
+          }
         },
-        "if": {"properties": {"type": {"const": "angle"}}},
-        "then": {"properties": {"atoms": {"maxItems": 3}, "serials": {"maxItems": 3}}},
-        "else": {"properties": {"atoms": {"minItems": 4}, "serials": {"minItems": 4}}}
+        "if": {
+          "properties": {
+            "type": {
+              "const": "angle"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "atoms": {
+              "maxItems": 3
+            },
+            "serials": {
+              "maxItems": 3
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "atoms": {
+              "minItems": 4
+            },
+            "serials": {
+              "minItems": 4
+            }
+          }
+        }
       }
     },
     "schema_version": {
@@ -340,6 +416,46 @@
         }
       },
       "additionalProperties": false
+    },
+    "solvent_paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "units",
+        "maximum_cutoff_nm",
+        "residue_name",
+        "oxygen_atom",
+        "initial",
+        "final"
+      ],
+      "properties": {
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "units": {
+          "const": "nm"
+        },
+        "maximum_cutoff_nm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "residue_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "oxygen_atom": {
+          "type": "string",
+          "minLength": 1
+        },
+        "initial": {
+          "$ref": "#/$defs/solvent_state"
+        },
+        "final": {
+          "$ref": "#/$defs/solvent_state"
+        }
+      }
     }
   },
   "additionalProperties": false,
@@ -595,6 +711,91 @@
         }
       },
       "additionalProperties": false
+    },
+    "solvent_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "water_oxygens",
+        "protein_polar_atoms",
+        "ligand_polar_atoms",
+        "paths"
+      ],
+      "properties": {
+        "water_oxygens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "protein_polar_atoms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ligand_polar_atoms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ligand_serial",
+              "ligand_name",
+              "water_serial",
+              "water_resid",
+              "protein_serial",
+              "protein_name",
+              "protein_resname",
+              "protein_resid",
+              "ligand_water_nm",
+              "water_protein_nm"
+            ],
+            "properties": {
+              "ligand_serial": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "ligand_name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "water_serial": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "water_resid": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "protein_serial": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "protein_name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "protein_resname": {
+                "type": "string",
+                "minLength": 1
+              },
+              "protein_resid": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "ligand_water_nm": {
+                "type": "number",
+                "minimum": 0
+              },
+              "water_protein_nm": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
     }
   }
 }
