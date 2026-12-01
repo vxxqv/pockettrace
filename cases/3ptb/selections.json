@@ -4,6 +4,7 @@
   "units": "nm",
   "protein_resnames": ["ALA","ARG","ASN","ASP","CASN","CYX","GLN","GLU","GLY","HID","ILE","LEU","LYS","MET","NILE","PHE","PRO","SER","THR","TRP","TYR","VAL"],
   "expected_protein_residues": 223,
+  "solvent": {"residue_name": "TP3", "oxygen_atom": "O", "maximum_cutoff_nm": 0.40},
   "fit_ca_resids": "all",
   "measure_ca_resids": "all",
   "max_ca_step_nm": 0.55,
