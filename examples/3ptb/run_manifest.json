@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "software": {
+    "name": "PocketTrace",
+    "version": "0.1.0"
+  },
+  "mode": "endpoints",
+  "scientific_definition": {
+    "source": {
+      "kind": "public_deposited_endpoints",
+      "case_id": "3ptb",
+      "deposit": {
+        "title": "trypsin-benzamidine MD",
+        "record_id": 17062773,
+        "doi": "10.5281/zenodo.17062773",
+        "url": "https://doi.org/10.5281/zenodo.17062773",
+        "metadata_url": "https://zenodo.org/api/records/17062773",
+        "authors": [
+          "Wouter Vervust",
+          "An Ghysels",
+          "Sina Safaei",
+          "Elias Wils"
+        ],
+        "publication_year": 2025,
+        "license": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "trajectory_in_record": false,
+        "expected_atom_count": 35056
+      },
+      "structure": {
+        "rcsb_id": "3PTB",
+        "url": "https://www.rcsb.org/structure/3PTB",
+        "doi": "10.2210/pdb3PTB/pdb",
+        "protein": "Bovine beta-trypsin",
+        "ligand": "Benzamidine",
+        "ligand_id": "BEN"
+      },
+      "inputs": [
+        {
+          "filename": "initial.gro",
+          "role": "initial_endpoint",
+          "url": "https://zenodo.org/api/records/17062773/files/initial.gro/content",
+          "bytes": 2418907,
+          "md5": "c82fecd9ad2fd78df2c90a96c8a9d3ac",
+          "sha256": "c392f5521011ba7f4bee399dd70b459e66256ef920723c7bf5526f405af3c292"
+        },
+        {
+          "filename": "final.gro",
+          "role": "final_endpoint",
+          "url": "https://zenodo.org/api/records/17062773/files/final.gro/content",
+          "bytes": 2418907,
+          "md5": "a0f7f7cd6b6c589c864ebd8be7d0ffda",
+          "sha256": "4ab34efe6520198340b57994cfb248da53de58391c9965fce04582de614eafcf"
+        }
+      ],
+      "selection_sha256": "a60116f1c0591ffac48df38a59b64e9a80d7ad80885ce7e8cbd7451a4973656c",
+      "source_lock_sha256": "cb8c08dcdfbceaa2391cbe709082295535b10fbc0c243a498b013fe0faa965da"
+    },
+    "evidence": "two deposited coordinate states",
+    "distance_units": "nm",
+    "registered_atom_identity_sha256": "4d50deb63c10b87469ec3816793ed77b2818340546fdf345c7243ce76743bddd",
+    "fit": "unweighted C-alpha proper rotation mapping final into initial coordinates",
+    "contact": {
+      "distance": "minimum periodic heavy-atom distance",
+      "cutoff_nm": 0.4
+    }
+  },
+  "scientific_fingerprint_sha256": "a441a1c419031b0294b0b09ebdaa37f8fbe448509c9bce3d0c6bd76bfe87b179",
+  "metrics": {
+    "ca_rmsd_nm": 0.09600198912185183,
+    "fit_ca_rmsd_nm": 0.09600198912185183,
+    "ligand_named_rmsd_nm": 0.12083355543370404,
+    "ligand_equivalent_rmsd_nm": 0.12083355543370404,
+    "ligand_centroid_displacement_nm": 0.09076420877933611,
+    "contact_counts": {
+      "gained": 1,
+      "lost": 0,
+      "retained": 10,
+      "absent": 212
+    },
+    "initial_contacts": 10,
+    "final_contacts": 11
+  },
+  "outputs": {
+    "contacts.tsv": {
+      "bytes": 23313,
+      "sha256": "9278ea0e5d87bea9dacf77d2980fee7374cd9ce025e03b3afe75c2ca519d4b66"
+    },
+    "qc.json": {
+      "bytes": 5794,
+      "sha256": "1c26a1396704e2ff3487d109a825523fd33061e13ede786129c73c13efac7dee"
+    },
+    "overlay.png": {
+      "bytes": 42891,
+      "sha256": "924fe81e751e848bdccf73e453834dc5fac938c5e7cb4a3d2835becac62eda62"
+    },
+    "overlay.json": {
+      "bytes": 2119,
+      "sha256": "d00308614d0128a3a4c3c5a290d655bc02ff6000151c7162675c2925418f7b1b"
+    }
+  },
+  "execution": {
+    "python": "3.14.0",
+    "numpy": "2.5.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "git_revision": "9738e3ef6f8695f085627b9bb77a1da3b1eff278",
+    "source_files_sha256": {
+      "__init__.py": "58f4f1526d6dff8fed8b075bd0d043012175eee4825eafccba5b59790afe32c9",
+      "artifacts.py": "7b220319a5d452b4e78d930f832a5884e5219bc8e5f0ae7d88282b9594d8a44c",
+      "atom_map.py": "e434584e3b5b191c1eb132eaf370070ef35e72cde783294464ed39019f807b1d",
+      "cli.py": "4350e0feebe6a511bb14dc4e400bd617de4c7e31a863ebd7201d3f289f8fd8e7",
+      "conformation.py": "f29c5d8f205020f5a5459d05b8fa193e7ab9f67c911c6297a6324e0344b48bf1",
+      "contact_memory.py": "e65faba7c9e25cea24a8df026a50e43d1276a5fbaa7904a66203ff73070c7acc",
+      "contact_states.py": "5eb9d893ed375c6a86f399b1beb9c9f6432815d2eda29f5ae9f23a1671b8d02f",
+      "contacts.py": "8beb19e36e264793cc144f6f63c57e02b0a6a544529cdbf9af6c3109abccb8ae",
+      "domains.py": "0e992a8f6c1ceeb6007c69d8089dc85ca69e1a3e18f7ae972d4f2b678fb51637",
+      "dynamics.py": "5ccd1aec7d9bb14c0f14c815cbb9392a6cff7edfbb1b45dc39354a6f8a915230",
+      "endpoints.py": "74e28458ef84333291fbaae599ea2fa3380bf654468fad402814bce871afeb6a",
+      "geometry.py": "6b4deeaa0cc7cc51773b842ffe9fc0df44683d2a7c3a8731bd6dd78cd858d5ad",
+      "gro.py": "875bf6b345582be8c2c4a63d2c9fe57f89d87393f952b67dc3e5fea4e597e28a",
+      "gromacs.py": "5fdc1f83fd2e93019604677ecef8a5800daec214abc3e6e79657888f249d9fb5",
+      "hydration.py": "81539a3b36c3da1e3ac2c95a76368fac90880335d8add0427696e22098c614ea",
+      "hydrogen_bonds.py": "1314483ba431a2abed67ede9cda32e51dd66f2337cb76832022d72ee7be5c27d",
+      "overlay.py": "c1e7a653e6b5cd746b5f9bd71ebbd99f3f267b39bb1e70de75a564e171891e73",
+      "published_series.py": "fab3acab832840bb18d965412e19ad195621585f15d93299133464c1f9353283",
+      "register.py": "8442b3a1ad152e1feaff1015100ad88fbf496ce07cfbb15f89d12e5841494179",
+      "replicates.py": "527a8cf6fc86e61a5bf10045a2bcf3df067b1547cf8394e23702b6f93e162c4a",
+      "report.py": "c989bbefc2fa835ce67881e8a970d954b03d13c081651ca152f3d8bb40360bee",
+      "selections.py": "d0d4d4f26370e67ef4445e851a471dcf3ba8eda5abafdaae887808ddf839b8f2",
+      "sensitivity.py": "1ec5c0dbd048a0da440839752247d53309d91424b22bc5f0f580ef2edb5772ed",
+      "sources.py": "09665fcba59e9cffe9c2c8242ae19048d87a4c38971861f9306e8a2758b2a6a6",
+      "trajectory.py": "b1159f65015ba2db11a724cc9fb9043cc2782d7e4eaa0d07e5ff58988dabba5c",
+      "tutorial_source.py": "c967cdb11d76d4f9af818810fd0de5aca29b7ef880cf3a61ce75f1c7085ae61f"
+    },
+    "generated_at_utc": "2026-12-01T23:35:00.665662+00:00"
+  }
+}
