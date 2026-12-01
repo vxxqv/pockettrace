@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "case_id": "prolif-public-trajectory",
+  "source_kind": "public_tutorial_trajectory",
+  "title": "ProLIF ligand–receptor trajectory",
+  "version": "2.2.3",
+  "authors": [
+    "Cédric Bouysset",
+    "Sébastien Fiorucci",
+    "ProLIF contributors"
+  ],
+  "tutorial": "https://prolif.readthedocs.io/en/stable/notebooks/md-ligand-protein.html",
+  "software_publication": "https://doi.org/10.1186/s13321-021-00548-6",
+  "package_record": "https://pypi.org/project/prolif/2.2.3/",
+  "distribution_license": "Apache-2.0",
+  "license_file": "prolif-2.2.3.dist-info/licenses/LICENSE",
+  "archive": {
+    "filename": "prolif-2.2.3-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/79/fb/e8347c0870b6d6e44d620aaacd35aef7486e12e3db3ae9e1102bc7e6c5fe/prolif-2.2.3-py3-none-any.whl",
+    "bytes": 10202854,
+    "sha256": "dbd8d2e305a29850e3ba6bd09e54a1e2f179734b23663a1b8268cb6c054c4f49"
+  },
+  "files": {
+    "top.pdb": {
+      "member": "prolif/data/top.pdb",
+      "bytes": 512613,
+      "sha256": "387ec524c3e82b7c891e9a7aa317222c9651a73ecdb61f67a872a9f87fdaa76a"
+    },
+    "traj.xtc": {
+      "member": "prolif/data/traj.xtc",
+      "bytes": 4835056,
+      "sha256": "fbaa07a24a3550bf85a6dab6435768a1da5b3fde65deb37abf47f1899a0dabdf"
+    }
+  },
+  "atoms": 5067,
+  "protein_ca": 302,
+  "ligand_resname": "LIG",
+  "ligand_chain": "G",
+  "ligand_heavy_atoms": 43,
+  "source_frames": 250,
+  "segment_spans": [
+    [
+      0,
+      84
+    ],
+    [
+      84,
+      167
+    ],
+    [
+      167,
+      250
+    ]
+  ],
+  "time_convention": "Preserve stored XTC time labels. Split at the two clock resets. Display saved-frame fractions within each contiguous segment. No assumption of independent replicas or conversion to physical rates."
+}
