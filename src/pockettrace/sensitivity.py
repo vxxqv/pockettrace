@@ -11,6 +11,7 @@ from .conformation import coordinates_by_path
 from .endpoints import read_public_inputs
 from .geometry import fit_protein, minimum_image, rmsd
 from .gro import require_same_atoms
+from .hydration import FIELDS as WATER_FIELDS, inspect as inspect_waters
 from .selections import finite_positive, resolve, whole_selection
 
 
@@ -132,6 +133,13 @@ def write_replay(case, inputs, out, cutoffs, shell, with_topology=False):
     angular_rows = [{**r, "atoms": "-".join(r["atoms"]), "serials": "-".join(map(str, r["serials"]))}
                     for r in result["internal_coordinates"]]
     files["ligand_internal_coordinates.tsv"] = tsv_bytes(angular_rows, angular_fields)
+    if "solvent" in spec:
+        water = inspect_waters(frames, resolve(frames[0], spec), spec["solvent"])
+        result["solvent_paths"] = water
+        definition["solvent_rule"] = {key: water[key] for key in ("rule", "maximum_cutoff_nm", "residue_name", "oxygen_atom")}
+        rows = [{"endpoint": side, **r} for side in ("initial", "final") for r in water[side]["paths"]]
+        files["water_paths.tsv"] = tsv_bytes(rows, ("endpoint", *WATER_FIELDS))
+        files["replay.json"] = json_bytes(result)
     if with_topology:
         definition["pocket_bond_topology_sha256"] = result["atom_map"]["topology_sha256"]
         hbonds = result["atom_map"]["hydrogen_bonds"]
