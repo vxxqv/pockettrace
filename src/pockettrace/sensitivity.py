@@ -7,6 +7,7 @@ import numpy as np
 
 from .artifacts import fingerprint, json_bytes, make_manifest, tsv_bytes, write_new
 from .contacts import change_class, compare_contacts, in_contact
+from .conformation import coordinates_by_path
 from .endpoints import read_public_inputs
 from .geometry import fit_protein, minimum_image, rmsd
 from .gro import require_same_atoms
@@ -111,6 +112,7 @@ def replay(reference, final, spec, cutoffs=(.30, .35, .40, .45, .50), pocket_she
 def write_replay(case, inputs, out, cutoffs, shell, with_topology=False):
     evidence, frames, spec = read_public_inputs(case, inputs)
     result = replay(*frames, spec, cutoffs=cutoffs, pocket_shell=shell)
+    result["internal_coordinates"] = coordinates_by_path(result["ligand"], result["bonds"])
     if with_topology:
         from .atom_map import pocket_atoms
         result["atom_map"] = pocket_atoms(case, inputs, frames, spec, result)
@@ -123,8 +125,13 @@ def write_replay(case, inputs, out, cutoffs, shell, with_topology=False):
              "ligand_bonds.tsv": tsv_bytes(result["bonds"]),
              "pocket_distances.tsv": tsv_bytes(result["pocket_distances"], ["a", "b", "initial_nm", "final_nm", "delta_nm"])}
     definition = {**evidence, "mode": "endpoint sensitivity", "units": "nm",
+                  "ligand_internal_geometry": "All unique three- and four-atom bonded paths; signed circular torsion changes in degrees.",
                   "reference_shell_nm": shell, "cutoffs_nm": [s["cutoff_nm"] for s in result["cutoffs"]],
                   "registered_fit_selection_sha256": fingerprint(spec)}
+    angular_fields = ["type", "atoms", "serials", "initial_deg", "final_deg", "delta_deg"]
+    angular_rows = [{**r, "atoms": "-".join(r["atoms"]), "serials": "-".join(map(str, r["serials"]))}
+                    for r in result["internal_coordinates"]]
+    files["ligand_internal_coordinates.tsv"] = tsv_bytes(angular_rows, angular_fields)
     if with_topology:
         definition["pocket_bond_topology_sha256"] = result["atom_map"]["topology_sha256"]
         hbonds = result["atom_map"]["hydrogen_bonds"]
