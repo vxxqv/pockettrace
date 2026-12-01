@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.cache/
+runs/
+dist/
+build/
+*.egg-info/
+*.gro
+*.tpr
+*.trr
+*.xtc
+*.cpt
