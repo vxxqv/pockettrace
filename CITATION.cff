@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite PocketTrace for the analysis software and cite each upstream data record used."
+title: PocketTrace
+version: 0.1.0
+type: software
+authors:
+  - family-names: Patni
+    given-names: Vivaan
+license: MIT
+keywords:
+  - molecular dynamics
+  - structural bioinformatics
+  - protein-ligand interactions
+  - reproducibility
