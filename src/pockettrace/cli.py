@@ -11,7 +11,7 @@ import sysconfig
 from . import __version__
 from .endpoints import public_case
 from .gromacs import run_smoke
-from .report import endpoint_report
+from .report import endpoint_report, trajectory_report
 from .sources import fetch
 
 
@@ -57,6 +57,12 @@ def main(argv=None):
     smoke.add_argument("--steps", type=int, default=250)
     smoke.add_argument("--timeout", type=int, default=120, help="total adapter wall limit in seconds")
     smoke.add_argument("--threads", type=int, default=2)
+    series = commands.add_parser("analyze", help="validate a topology and sampled frames, then measure dynamics")
+    series.add_argument("--manifest", type=Path, required=True)
+    series.add_argument("--out", type=Path, required=True)
+    series.add_argument("--start", type=int, default=0, help="first frame index, starting at zero")
+    series.add_argument("--stop", type=int, help="exclusive final frame index")
+    series.add_argument("--stride", type=int, default=1)
     args = parser.parse_args(argv)
     try:
         if args.command == "doctor":
@@ -73,6 +79,13 @@ def main(argv=None):
         elif args.command == "smoke":
             qc = run_smoke(args.case, args.inputs, args.out, args.gmx, args.steps, args.timeout, args.threads)
             print(f"Smoke checkpoint: step {qc['checkpoint_step']}. Coordinate frames: {qc['coordinate_frames_by_file']}")
+        elif args.command == "analyze":
+            from .trajectory import analyze
+            if args.out.exists():
+                raise ValueError("choose a fresh output directory")
+            series = analyze(args.manifest, args.start, args.stop, args.stride)
+            trajectory_report(args.out, series)
+            print(f"{series.qc['data_kind']}: {len(series.frames)} verified frames. Open {args.out / 'report.html'}")
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(2, f"pockettrace: {error}\n")
 
