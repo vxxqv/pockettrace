@@ -1,0 +1,69 @@
+"""Inspect mapped protein–ligand coordinates and identify the available evidence."""
+
+import argparse
+from importlib import metadata
+import json
+from pathlib import Path
+import shutil
+import sys
+import sysconfig
+
+from . import __version__
+from .endpoints import public_case
+from .report import endpoint_report
+from .sources import fetch
+
+
+def default_case():
+    checkout = Path(__file__).resolve().parents[2] / "cases/3ptb"
+    if (checkout / "source.json").is_file():
+        return checkout
+    return Path(sysconfig.get_path("data")) / "share/pockettrace/cases/3ptb"
+
+
+def doctor():
+    packages = {}
+    for name in ("numpy", "matplotlib", "MDAnalysis"):
+        try:
+            packages[name] = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            packages[name] = None
+    case = default_case()
+    return {"software": __version__, "python": sys.version.split()[0], "packages": packages,
+            "case_lock_installed": all((case / f).is_file() for f in ("source.json", "selections.json")),
+            "gromacs_executable_on_path": shutil.which("gmx"),
+            "endpoints_require_gromacs": False}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="pockettrace", description=__doc__)
+    parser.add_argument("--version", action="version", version=f"PocketTrace {__version__}")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("doctor", help="list runtime versions and available case files")
+    fetch_cmd = commands.add_parser("fetch", help="download and verify the public 3PTB endpoints")
+    fetch_cmd.add_argument("--case", type=Path, default=default_case())
+    fetch_cmd.add_argument("--out", type=Path, required=True)
+    fetch_cmd.add_argument("--with-tpr", action="store_true")
+    endpoint = commands.add_parser("endpoints", help="compare the two deposited coordinate states")
+    endpoint.add_argument("--case", type=Path, default=default_case())
+    endpoint.add_argument("--inputs", type=Path, required=True)
+    endpoint.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "doctor":
+            print(json.dumps(doctor(), indent=2))
+        elif args.command == "fetch":
+            names = fetch(args.case, args.out, args.with_tpr)
+            print(f"Verified {', '.join(names)} in {args.out}")
+        elif args.command == "endpoints":
+            if args.out.exists():
+                raise ValueError("choose a fresh output directory")
+            result = endpoint_report(args.out, *public_case(args.case, args.inputs))
+            counts = result["metrics"]["contact_counts"]
+            print(f"Deposited endpoints: {counts['gained']} gained, {counts['lost']} lost. Open {args.out / 'report.html'}")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.exit(2, f"pockettrace: {error}\n")
+
+
+if __name__ == "__main__":
+    main()
