@@ -64,6 +64,12 @@
       "Measure co-occurrence and lagged association within one recorded segment.",
       PocketCoupling.view,
     ],
+    episodes: [
+      "Contact episodes",
+      "Recorded contact episodes",
+      "Identify contiguous residue–ligand contact observations and see which episodes touch a recording boundary.",
+      PocketEpisodes.view,
+    ],
     subsampling: [
       "Window stability",
       "Window and sampling stability",
@@ -205,7 +211,7 @@
   };
   const groups = {
     domains: ["domains", "reference", "distancechange", "retention"],
-    recorded: ["recorded", "raster", "motion", "representatives", "subsampling", "coupling"],
+    recorded: ["recorded", "raster", "motion", "representatives", "subsampling", "coupling", "episodes"],
     structure: [
       "structure",
       "contacts",
