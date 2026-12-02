@@ -23,6 +23,8 @@ Select **Recorded trajectory**. Its three segments have 84, 83 and 83 frames. Sw
 
 ## Compare conformations of an enzyme
 
+**Contact episodes** traces uninterrupted strings of saved frames for a chosen residue and cutoff in the recorded ligand trajectory. Choose a segment and download the first and last inclusive source frame, counting each run's boundary censoring separately. It can identify an interrupted contact or an all-segment contact. The length is a count of saved observations. [Open contact episodes](../web/index.html#episodes)
+
 [![Adenylate kinase domain geometry and its matched backbone displacement measurements](images/domains.webp)](../web/index.html#domains)
 
 - **Domain opening** shows the angle and distances of the CORE, LID and NMP centroids for one selected frame.
