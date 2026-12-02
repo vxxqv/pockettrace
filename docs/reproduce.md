@@ -87,6 +87,7 @@ Open [the workbench](../web/index.html) directly from the checkout. Its scripts,
 python -m pip install playwright==1.65.2
 python -m playwright install chromium
 python tests/browser_workbench.py
+python tests/check_accessibility.py --fetch-axe --width 390 --width 1366 --out accessibility.json
 python scripts/verify_release.py
 ```
 
