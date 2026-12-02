@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>PocketTrace · Structural workbench</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="casebook.js"></script>
+    <script defer src="tutorial-data.js"></script>
+    <script defer src="domain-data.js"></script>
+    <script defer src="contact-map-data.js"></script>
+    <script defer src="viewer.js"></script>
+    <script defer src="render.js"></script>
+    <script defer src="endpoints.js"></script>
+    <script defer src="series.js"></script>
+    <script defer src="polar.js"></script>
+    <script defer src="measurements.js"></script>
+    <script defer src="public-series.js"></script>
+    <script defer src="public-windows.js"></script>
+    <script defer src="coupling.js"></script>
+    <script defer src="domains.js"></script>
+    <script defer src="domain-contacts.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a href="#work" class="skip">Skip to measurements</a>
+    <header class="mast">
+      <div class="mast-inner">
+        <a class="brand" href="#structure" aria-label="PocketTrace structure explorer"
+          ><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>PocketTrace</a
+        >
+        <nav class="lanes" aria-label="Evidence views">
+          <a data-lane="structure" href="#structure">Structure</a
+          ><a data-lane="recorded" href="#recorded">Recorded trajectory</a
+          ><a data-lane="domains" href="#domains">Enzyme motion</a
+          ><a data-lane="series" href="#series">Fixture series</a
+          ><a data-lane="replicas" href="#replicas">Replicas</a
+          ><a data-lane="evidence" href="#evidence">Evidence</a>
+        </nav>
+        <a class="export-top" download href="downloads/3ptb-endpoints.zip"
+          >Endpoint files <span aria-hidden="true">↓</span></a
+        >
+      </div>
+    </header>
+    <main id="work" tabindex="-1">
+      <div id="heading"></div>
+      <nav id="tools" aria-label="Analysis tools"></nav>
+      <div id="content"></div>
+    </main>
+    <footer>
+      <span>PocketTrace · v0.1.0</span><a href="../docs/methods.md">Geometry methods</a
+      ><a href="../DATA_SOURCES.md">Data and attribution</a>
+    </footer>
+    <p id="live" role="status" aria-live="polite" class="sr"></p>
+    <noscript
+      ><h1>PocketTrace reports</h1>
+      <p>
+        Open the <a href="../examples/3ptb/report.html">deposited endpoint report</a>,
+        <a href="../examples/trajectory/report.html">synthetic trajectory report</a> or
+        <a href="../examples/smoke/report.html">GROMACS execution receipt</a>.
+      </p></noscript
+    >
+  </body>
+</html>
