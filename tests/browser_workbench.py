@@ -77,9 +77,10 @@ def exercise(page, tmp):
     open_route(page, "waters", ROUTES["waters"])
     expect(page.locator("#content")).to_contain_text("5077")
     open_route(page, "domains", ROUTES["domains"])
+    expect(page.locator("a.export-top")).to_have_attribute("href", "downloads/domain-motion.zip")
     page.locator('[data-key="domainFrame"]').press("End")
     expect(page.locator("#content")).to_contain_text("Source frame 97 of 97")
-    with ZipFile(download(page, 'a[download][href="downloads/domain-motion.zip"]', tmp)) as packed:
+    with ZipFile(download(page, '#content a[download][href="downloads/domain-motion.zip"]', tmp)) as packed:
         enzyme = json.loads(packed.read("domain_motion.json"))
     last = enzyme["frames"][-1]
     expect(page.locator("#content")).to_contain_text(f"{last['opening_deg']:.2f}°")
@@ -88,7 +89,8 @@ def exercise(page, tmp):
     open_route(page, "distancechange", ROUTES["distancechange"])
     page.locator('[data-key="domainMapA"]').select_option("LID")
     page.locator('[data-key="domainMapB"]').select_option("NMP")
-    with ZipFile(download(page, 'a[download][href="downloads/domain-contact-map.zip"]', tmp)) as z:
+    expect(page.locator("a.export-top")).to_have_attribute("href", "downloads/domain-contact-map.zip")
+    with ZipFile(download(page, '#content a[download][href="downloads/domain-contact-map.zip"]', tmp)) as z:
         pairs = json.loads(z.read("contact_map.json"))
     subset = [row for row in pairs["pairs"] if {pairs["domain_labels"][row[j]-1] for j in (0,1)} == {"LID","NMP"}]
     largest = max(subset,key=lambda row: abs(row[3]-row[2]))
