@@ -1,0 +1,394 @@
+{
+  "version": "0.1.0",
+  "scope": "Observed local executions on Windows. Times and software metadata are separate from scientific fingerprints.",
+  "test_counts_by_python": {
+    "3.12": 62,
+    "3.14": 62
+  },
+  "browser": {
+    "browser": "137.0.7151.69",
+    "routes": 29,
+    "viewport_widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "javascript_errors": [],
+    "external_requests": [],
+    "checks": [
+      "rotate deposited coordinates with the keyboard",
+      "filter gained contacts",
+      "change named atom pairs",
+      "switch protein fit",
+      "adjust hydrogen-bond geometry",
+      "step through six validated generated series",
+      "change frame stride",
+      "inspect independent replicas",
+      "verify a download and identify altered bytes",
+      "inspect both water-path legs",
+      "replay a contiguous public segment",
+      "rotate the public ligand",
+      "change the public occupancy cutoff",
+      "inspect residue RMSF",
+      "open an observed contact-state representative",
+      "export and independently verify a strided 11-frame window",
+      "verify all four lagged contact counts",
+      "measure the last-frame domain angle",
+      "check the reference RMSD against the native bundle",
+      "recover the largest interdomain distance change",
+      "verify the reference-contact denominator",
+      "reconstruct every episode for persistent, absent and intermittent recorded contacts"
+    ]
+  },
+  "accessibility": {
+    "engine": "axe-core 4.10.3",
+    "script_sha256": "880970c081707360e64f34cea25ff91892f5bc95675b0776925b9709dd8a68bb",
+    "page_viewport_checks": 68,
+    "widths": [
+      390,
+      1366
+    ],
+    "reported_violations": 0,
+    "manual_review_rule_ids": [
+      "color-contrast"
+    ],
+    "criteria": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa"
+    ],
+    "command": "python tests/check_accessibility.py --fetch-axe --width 390 --width 1366"
+  },
+  "checks": {
+    "deposited_geometry": [
+      {
+        "id": "pt-cold-fetch-local-case",
+        "started_at_utc": "2026-12-01T21:29:10.356054+00:00",
+        "seconds": 11.905,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-delivery-casebook",
+        "started_at_utc": "2026-12-01T23:34:58.524400+00:00",
+        "seconds": 63.46,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-independent-confirmed-geometries",
+        "started_at_utc": "2026-12-01T21:42:19.800110+00:00",
+        "seconds": 3.661,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-ser195-fixed-atom-ruler",
+        "started_at_utc": "2026-12-01T22:14:22.816114+00:00",
+        "seconds": 1.111,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-independent-hbond",
+        "started_at_utc": "2026-12-01T22:26:22.361569+00:00",
+        "seconds": 4.665,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-internal-coordinates-independent",
+        "started_at_utc": "2026-12-01T22:48:46.493907+00:00",
+        "seconds": 2.805,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-real-smoke-first",
+        "started_at_utc": "2026-12-01T21:43:17.934367+00:00",
+        "seconds": 11.652,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-aligned-mmcif-export",
+        "started_at_utc": "2026-12-01T23:54:29.128125+00:00",
+        "seconds": 0.505,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-gemmi-independent-coordinate-read",
+        "started_at_utc": "2026-12-01T23:54:29.822850+00:00",
+        "seconds": 0.232,
+        "expected_exit": 0,
+        "actual_exit": 0
+      }
+    ],
+    "generated_controls": [
+      {
+        "id": "pt-tpr-backed-xtc-trr",
+        "started_at_utc": "2026-12-01T21:59:41.910567+00:00",
+        "seconds": 6.869,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-analyze-stationary",
+        "started_at_utc": "2026-12-01T21:58:27.013278+00:00",
+        "seconds": 3.245,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-analyze-rigid",
+        "started_at_utc": "2026-12-01T21:58:32.841103+00:00",
+        "seconds": 2.944,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-analyze-boundary",
+        "started_at_utc": "2026-12-01T21:58:38.096032+00:00",
+        "seconds": 2.497,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-analyze-outside",
+        "started_at_utc": "2026-12-01T21:58:42.998786+00:00",
+        "seconds": 3.32,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-analyze-threshold",
+        "started_at_utc": "2026-12-01T21:58:48.842149+00:00",
+        "seconds": 2.588,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-analyze-intermittent",
+        "started_at_utc": "2026-12-01T21:58:22.533911+00:00",
+        "seconds": 2.484,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-three-seed-panel",
+        "started_at_utc": "2026-12-01T21:58:53.654999+00:00",
+        "seconds": 2.836,
+        "expected_exit": 0,
+        "actual_exit": 0
+      }
+    ],
+    "recorded_coordinates": [
+      {
+        "id": "pt-delivery-recorded-series",
+        "started_at_utc": "2026-12-01T23:34:58.544730+00:00",
+        "seconds": 5.152,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-delivery-recorded-verification",
+        "started_at_utc": "2026-12-01T23:35:03.896392+00:00",
+        "seconds": 1.931,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-delivery-recorded-report",
+        "started_at_utc": "2026-12-01T23:35:06.014316+00:00",
+        "seconds": 1.172,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-delivery-dims-verification",
+        "started_at_utc": "2026-12-01T23:34:58.523265+00:00",
+        "seconds": 2.839,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-delivery-domain-report",
+        "started_at_utc": "2026-12-01T23:37:10.938121+00:00",
+        "seconds": 1.104,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-domain-distance-matrix",
+        "started_at_utc": "2026-12-01T23:44:03.370759+00:00",
+        "seconds": 2.83,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-v01-click-adk",
+        "started_at_utc": "2026-12-02T00:00:23.760350+00:00",
+        "seconds": 3.347,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-v01-click-public-trajectory",
+        "started_at_utc": "2026-12-02T00:00:23.706737+00:00",
+        "seconds": 3.609,
+        "expected_exit": 0,
+        "actual_exit": 0
+      }
+    ],
+    "clean_install": [
+      {
+        "id": "pt-release-wheel-build",
+        "started_at_utc": "2026-12-01T23:44:26.949793+00:00",
+        "seconds": 3.194,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-clean-wheel-install",
+        "started_at_utc": "2026-12-01T23:44:30.413132+00:00",
+        "seconds": 3.341,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-clean-wheel-requirements",
+        "started_at_utc": "2026-12-01T23:44:33.977373+00:00",
+        "seconds": 1.726,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-clean-wheel-doctor",
+        "started_at_utc": "2026-12-01T23:44:35.908875+00:00",
+        "seconds": 2.545,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-clean-wheel-endpoint-download",
+        "started_at_utc": "2026-12-01T23:44:38.684030+00:00",
+        "seconds": 9.723,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-clean-wheel-endpoints",
+        "started_at_utc": "2026-12-01T23:44:48.624252+00:00",
+        "seconds": 2.525,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-clean-wheel-tutorial",
+        "started_at_utc": "2026-12-01T23:44:51.373810+00:00",
+        "seconds": 11.193,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-clean-wheel-domain",
+        "started_at_utc": "2026-12-01T23:45:02.775943+00:00",
+        "seconds": 3.911,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-installed-output-byte-parity",
+        "started_at_utc": "2026-12-02T00:08:57.740386+00:00",
+        "seconds": 0.267,
+        "expected_exit": 0,
+        "actual_exit": 0
+      }
+    ],
+    "release_and_interface": [
+      {
+        "id": "pt-v01-units-312",
+        "started_at_utc": "2026-12-01T23:59:46.905979+00:00",
+        "seconds": 13.265,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-v01-units-314",
+        "started_at_utc": "2026-12-01T23:59:46.888106+00:00",
+        "seconds": 12.476,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-portable-ci-lint",
+        "started_at_utc": "2026-12-02T00:08:36.252499+00:00",
+        "seconds": 0.505,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-delivery-browser",
+        "started_at_utc": "2026-12-02T00:06:52.188718+00:00",
+        "seconds": 14.747,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "pt-portable-accessibility",
+        "started_at_utc": "2026-12-02T00:08:36.251978+00:00",
+        "seconds": 15.298,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "delivery-site-and-report-layouts",
+        "started_at_utc": "2026-12-02T00:06:52.153160+00:00",
+        "seconds": 14.458,
+        "expected_exit": 0,
+        "actual_exit": 0
+      }
+    ]
+  },
+  "fresh_installed_scientific_outputs": {
+    "3ptb": {
+      "scientific_fingerprint_sha256": "a441a1c419031b0294b0b09ebdaa37f8fbe448509c9bce3d0c6bd76bfe87b179",
+      "byte_identical_outputs": {
+        "contacts.tsv": "9278ea0e5d87bea9dacf77d2980fee7374cd9ce025e03b3afe75c2ca519d4b66",
+        "qc.json": "1c26a1396704e2ff3487d109a825523fd33061e13ede786129c73c13efac7dee",
+        "overlay.png": "924fe81e751e848bdccf73e453834dc5fac938c5e7cb4a3d2835becac62eda62",
+        "overlay.json": "d00308614d0128a3a4c3c5a290d655bc02ff6000151c7162675c2925418f7b1b"
+      }
+    },
+    "public-trajectory": {
+      "scientific_fingerprint_sha256": "600a86a9540935ca7f9f99e18d60c7d98906d4d68771cc2753a0320422d7b37e",
+      "byte_identical_outputs": {
+        "public_series.json": "b9075af506a6fc5be495644111a8ae758631f99c6893b3023c9d316831528080",
+        "frame_metrics.tsv": "a5fd5cc3229137d9da3245e0627c9465283ee9096105c04430267317a1f38c53",
+        "residue_metrics.tsv": "330fc939e7a6d274e4ddae96a69b4e8b7f01c3cb38bdca4b1c113ea0793e5f3e"
+      }
+    },
+    "adk": {
+      "scientific_fingerprint_sha256": "1eafb0419560b23c929e1e7aa4cbc50a14508126726a49e578325649c67b484e",
+      "byte_identical_outputs": {
+        "domain_metrics.tsv": "d5ad6234f7e6e9d19238140cb1f506f10b312d9c4f856e9ff54bae15af71864a",
+        "domain_motion.json": "8e2047bb1172bc46db5c32eeb9dd42dd28e876b6f0cea6085f36a86f386d65b9"
+      }
+    }
+  },
+  "coordinate_exchange": {
+    "reader": "Gemmi 0.7.5",
+    "models": 2,
+    "atom_identities": 312,
+    "cartesian_values": 936,
+    "maximum_difference_angstrom": 4.9643002597576924e-08
+  },
+  "pending": [
+    "Hosted CI requires separate publication authorization.",
+    "The optional Plattner trajectory subset requires its original archive and verified compatible topology and reference.",
+    "Independent human usability trial."
+  ]
+}
