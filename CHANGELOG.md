@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.1.0
+
+- Fit a registered 98-frame adenylate kinase transition against closed and open references. Replay domain opening and inspect 392 independently checked backbone and domain RMSDs.
+- Inspect a map of 22,155 enzyme residue pairs and both reference-contact curves. Export aligned endpoint pocket models in mmCIF and trace each coordinate through its source serial.
+
+- Compare the registered 3PTB endpoints with mapped atoms, periodic residue contacts, pocket alignment and an independently checked gained/lost table.
+- Inspect ligand angles and torsions, hydrogen-bond geometry, two-leg water paths and cutoff-dependent contacts.
+- Follow real stored frames from the public ProLIF teaching trajectory. Explore per-segment RMSF, ligand PCA, contact occupancy, source-frame representatives and window sensitivity.
+- Validate generated positive and negative controls, binary trajectory inputs and compatible replica summaries. Emit separate evidence for bounded GROMACS runs.
+- Open the offline website, standalone example reports and downloadable numerical receipts. [Release verification](release/v0.1.0.md)
