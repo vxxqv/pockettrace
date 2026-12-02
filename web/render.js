@@ -81,7 +81,9 @@ globalThis.PocketUI = (() => {
       ? rows.map((row) => "<tr>" + row.map((v) => "<td>" + v + "</td>").join("") + "</tr>").join("")
       : '<tr><td colspan="' + head.length + '">No matching observations.</td></tr>';
     return (
-      '<div class="scroll"><table><caption class="sr">' +
+      '<div class="scroll" tabindex="0" role="region" aria-label="' +
+      escape(caption || head.join(", ")) +
+      '"><table><caption class="sr">' +
       escape(caption || head.join(", ")) +
       "</caption><thead><tr>" +
       head.map((v) => '<th scope="col">' + escape(v) + "</th>").join("") +
