@@ -1,0 +1,106 @@
+name: PocketTrace validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deposited_case:
+        description: Verify the public 3PTB endpoint geometry and hydrogen bonds
+        type: boolean
+        default: false
+      public_series:
+        description: Reproduce the recorded ProLIF and adenylate kinase cases and their independent measurements
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  measurements:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install '.[trajectory]' 'jsonschema==4.26.0'
+      - run: pockettrace doctor
+      - run: python -m unittest discover -s tests -v
+      - name: Check a generated XTC and its fitted coordinate report
+        run: |
+          python scripts/make_series.py --variant threshold --with-xtc --out runs/threshold
+          pockettrace analyze --manifest runs/threshold/binary-series.json --out runs/analyzed
+          python -c "import json; from pathlib import Path; q=json.loads(Path('runs/analyzed/qc.json').read_bytes()); assert q['valid_frames']==5 and q['data_kind']=='synthetic_fixture'"
+      - if: github.ref_type == 'tag'
+        run: python scripts/verify_release.py
+
+  offline-workbench:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright==1.65.2
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_workbench.py
+
+  deposited-endpoints:
+    if: github.event_name == 'workflow_dispatch' && inputs.deposited_case
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install '.[trajectory]'
+      - run: python -m pip install gemmi==0.7.5
+      - name: Analyze the verified deposited files
+        run: |
+          pockettrace fetch --out .cache/3ptb --with-tpr
+          pockettrace endpoints --inputs .cache/3ptb --out runs/endpoints
+          pockettrace inspect --inputs .cache/3ptb --with-topology --out runs/replay
+          python scripts/verify_hydrogen_bonds.py --case cases/3ptb --inputs .cache/3ptb --run runs/replay --out runs/hydrogen-check.json
+          python scripts/verify_internal_geometry.py --case cases/3ptb --inputs .cache/3ptb --run runs/replay --out runs/internal-geometry-check.json
+          python scripts/verify_water_paths.py --case cases/3ptb --inputs .cache/3ptb --run runs/replay --out runs/water-check.json
+          python scripts/export_mmcif.py --replay runs/replay --out runs/exchange
+          python tests/verify_mmcif.py --replay runs/replay/replay.json --export runs/exchange --out runs/mmcif-check.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: deposited-endpoint-evidence
+          path: |
+            runs/endpoints/report.html
+            runs/endpoints/run_manifest.json
+            runs/replay/run_manifest.json
+            runs/hydrogen-check.json
+            runs/internal-geometry-check.json
+            runs/water-check.json
+            runs/exchange/aligned-pocket-mmcif.zip
+            runs/mmcif-check.json
+
+  recorded-trajectory:
+    if: github.event_name == 'workflow_dispatch' && inputs.public_series
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install '.[trajectory]'
+      - run: pockettrace tutorial --inputs .cache/prolif --out runs/public
+      - run: python scripts/verify_public_trajectory.py --source cases/prolif/source.json --inputs .cache/prolif --run runs/public --out runs/independent.json
+      - run: python scripts/export_public_series.py --run runs/public --independent runs/independent.json --out runs/tutorial-site
+      - run: pockettrace domains --inputs .cache/adk --out runs/domains
+      - run: python scripts/export_domains.py --run runs/domains --out runs/domain-site
+      - run: python scripts/adk_contact_map.py --inputs .cache/adk --run runs/domains --out runs/domain-map
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: public-tutorial-trajectory
+          path: |
+            runs/tutorial-site/public-trajectory.zip
+            runs/domain-site/domain-motion.zip
+            runs/domain-map/domain-contact-map.zip
