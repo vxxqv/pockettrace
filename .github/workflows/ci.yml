@@ -48,6 +48,7 @@ jobs:
       - run: python -m pip install playwright==1.65.2
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_workbench.py
+      - run: python tests/check_accessibility.py --fetch-axe --width 390 --width 1366
 
   deposited-endpoints:
     if: github.event_name == 'workflow_dispatch' && inputs.deposited_case
