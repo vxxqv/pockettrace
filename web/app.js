@@ -551,3 +551,11 @@
   window.addEventListener("hashchange", fromHash);
   fromHash();
 })();
+
+
+// Load visit measurement only for the published GitHub Pages site.
+if (window.location.origin === "https://vxxqv.github.io") {
+  const analytics = document.createElement("script");
+  analytics.src = "/assets/web-analytics.js";
+  document.head.append(analytics);
+}
