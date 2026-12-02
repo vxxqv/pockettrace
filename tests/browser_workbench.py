@@ -1,6 +1,8 @@
 """Exercise the shipped workbench in Chromium with all network access disabled."""
 
 import argparse
+import csv
+from itertools import groupby
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -47,6 +49,7 @@ ROUTES = {
     "motion": "Ligand pose and protein motion", "representatives": "Contact-state representatives",
     "subsampling": "Window and sampling stability",
     "coupling": "Two-residue contact coupling",
+    "episodes": "Recorded contact episodes",
     "domains": "Adenylate kinase domain motion", "reference": "Closed and open reference fits",
     "distancechange": "Domain distance changes", "retention": "Reference contact retention",
 }
@@ -127,7 +130,29 @@ def exercise(page, tmp):
     for row, index in zip(lines, frames, strict=True):
         values = row.split("\t")
         check(float(values[4]) == public["minimum_distances_nm"][index][0], "Exported frame distance differs")
+    open_route(page, "episodes", ROUTES["episodes"])
+    page.locator('[data-key="publicCut"]').select_option("0.4")
+    segment = public["segments"][1]
+    indices = range(segment["start"], segment["stop"])
+    distances = public["minimum_distances_nm"]
+    patterns = [tuple(distances[i][r] <= 0.4 for i in indices) for r in range(len(public["residues"]))]
+    choices = [next(i for i,bits in enumerate(patterns) if all(bits)),
+               next(i for i,bits in enumerate(patterns) if not any(bits)),
+               max(range(len(patterns)), key=lambda i: sum(a!=b for a,b in zip(patterns[i],patterns[i][1:])))]
+    for rid in choices:
+        page.locator('[data-key="episodeResidue"]').select_option(str(rid))
+        with download(page, 'a[download="contact-episodes.tsv"]', tmp).open(encoding="utf-8") as stream:
+            actual = list(csv.DictReader(stream, delimiter="\t"))
+        expected = [list(group) for on, group in groupby(indices, key=lambda i: distances[i][rid] <= 0.4) if on]
+        check(len(actual)==len(expected), "Incorrect number of contiguous contact episodes")
+        for event, frames_in_run in zip(actual, expected, strict=True):
+            first,last = frames_in_run[0], frames_in_run[-1]
+            check((int(event["First source frame"]),int(event["Last source frame"]),int(event["Saved frames"])) ==
+                  (first,last,len(frames_in_run)), "Episode boundaries differ from recorded distances")
+            check((event["Left censored"]=="true",event["Right censored"]=="true") ==
+                  (first==indices.start,last==indices.stop-1), "Incorrect boundary censoring")
     open_route(page, "coupling", ROUTES["coupling"])
+    page.locator('[data-key="publicCut"]').select_option("0.3")
     page.locator('[data-key="coupleA"]').select_option("0")
     page.locator('[data-key="coupleB"]').select_option("1")
     page.locator('[data-key="couplingLag"]').select_option("4")
@@ -166,7 +191,8 @@ def exercise(page, tmp):
             "change the public occupancy cutoff", "inspect residue RMSF", "open an observed contact-state representative",
             "export and independently verify a strided 11-frame window", "verify all four lagged contact counts",
             "measure the last-frame domain angle", "check the reference RMSD against the native bundle",
-            "recover the largest interdomain distance change", "verify the reference-contact denominator"]
+            "recover the largest interdomain distance change", "verify the reference-contact denominator",
+            "reconstruct every episode for persistent, absent and intermittent recorded contacts"]
 
 
 def main():
