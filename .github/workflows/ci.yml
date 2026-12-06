@@ -49,6 +49,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
+      - run: node --test tests/structure_compare.test.cjs
       - run: python -m pip install playwright==1.65.2
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_workbench.py
