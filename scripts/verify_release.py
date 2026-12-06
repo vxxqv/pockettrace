@@ -1,4 +1,4 @@
-"""Check a local source checkout or a Git ZIP against the v0.1 file inventory."""
+"""Check a local source checkout or a Git ZIP against the current release inventory."""
 
 import argparse
 from hashlib import sha256
@@ -6,11 +6,17 @@ from io import BytesIO
 import json
 from pathlib import Path, PurePosixPath
 import subprocess
+import tomllib
 from zipfile import BadZipFile, ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = "release/files.json"
+
+
+def release_version():
+    with (ROOT / "pyproject.toml").open("rb") as metadata:
+        return tomllib.load(metadata)["project"]["version"]
 
 
 def fingerprint(data):
@@ -41,6 +47,8 @@ def valid_path(name):
 def verify(archive_path):
     raw = (ROOT / INVENTORY).read_bytes()
     manifest = json.loads(raw)
+    if manifest["version"] != release_version():
+        raise ValueError("the inventory version and project version disagree")
     recorded = manifest["files"]
     if manifest["schema_version"] != 1 or INVENTORY in recorded or not recorded or not all(map(valid_path, recorded)):
         raise ValueError("invalid release inventory")
@@ -81,7 +89,7 @@ def main():
             files.pop(INVENTORY, None)
             output = ROOT / INVENTORY
             output.parent.mkdir(exist_ok=True)
-            manifest = {"schema_version": 1, "version": "0.1.0", "files": dict(sorted(files.items()))}
+            manifest = {"schema_version": 1, "version": release_version(), "files": dict(sorted(files.items()))}
             output.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
             print(f"Recorded {len(files)} committed files.")
         else:
