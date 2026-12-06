@@ -196,7 +196,8 @@ globalThis.PocketStructureInput = (() => {
     if (typeof text !== "string" || !text.trim() || text.includes("\0")) {
       throw Error("Choose an uncompressed text PDB or mmCIF structure file.");
     }
-    const isCif = /^\s*(?:data_\S+|loop_|_atom_site\.)/im.test(text);
+    text = text.replace(/^\uFEFF/, "");
+    const isCif = /^[ \t]*(?:data_\S+|loop_|_atom_site\.)/im.test(text);
     if (isCif) return parseCif(text);
     if (/^(?:ATOM  |HETATM|MODEL )/m.test(text)) return parsePdb(text);
     throw Error("Choose a PDB or mmCIF file containing protein coordinates.");
