@@ -1,38 +1,42 @@
 {
   "schema_version": 1,
-  "version": "0.1.0",
+  "version": "2.0.0",
   "files": {
     ".gitattributes": {
       "bytes": 19,
       "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
     },
     ".github/workflows/ci.yml": {
-      "bytes": 5117,
-      "sha256": "bd237b1d2c03b891c7cd15a28edc31669d89b7fcc18b4e9a87d7109575688ee7"
+      "bytes": 6130,
+      "sha256": "e6f989280d813921ed18ced527d3eb3b9fef0775e02b4ab5d5bd265ff679522c"
     },
     ".gitignore": {
       "bytes": 126,
       "sha256": "4995730a5ba7be8b3ad3e37c303559ae0c7c3cc8adcef1443a8b40e15e15578e"
     },
     "CHANGELOG.md": {
-      "bytes": 1126,
-      "sha256": "256db81448e95b67a1257dcec0d5a8b8bf054bcd55cfbd7d278652be03d13fce"
+      "bytes": 1670,
+      "sha256": "e121abb5ab307f56fb8f566adceed5c8a64f8d191fedb06db7bfe1a1eed1db75"
     },
     "CITATION.cff": {
       "bytes": 348,
-      "sha256": "61511cf319c9f4778f493c75b9f1d40713d45f8e4ff85309d31876f116343d82"
+      "sha256": "c27f540e5feba2475e38daaa8f2ad343644e345f06030bb8cad6816aba0db041"
     },
     "DATA_SOURCES.md": {
-      "bytes": 2567,
-      "sha256": "1c73a0e0190daf013f679ce93aeb11cb4f7dd15a892561e2e35b064bf7c4419d"
+      "bytes": 3030,
+      "sha256": "2fd974ab0412563829ac3e50fdd5804183524b42a48adeaed50c5a37ca348d32"
     },
     "LICENSE": {
       "bytes": 1069,
       "sha256": "954e1d0c480f0f528b8a0e866d6acce9b9b7174ee44122fdcd9a863b234bf76e"
     },
     "README.md": {
-      "bytes": 5068,
-      "sha256": "a9be1286455bfa318b53e44514e4305f9c1620690392d9944e3ebd4e4a334a0d"
+      "bytes": 6082,
+      "sha256": "28a95cca312b7455359389d91f5e195e9fb6a396ac2cbc5fbe524aa8158b1dca"
+    },
+    "_includes/head-custom.html": {
+      "bytes": 111,
+      "sha256": "26fe28359c96f143e37649b86216f4cd119c8966d43287a1937007959afcc71e"
     },
     "cases/3ptb/selections.json": {
       "bytes": 1645,
@@ -45,6 +49,10 @@
     "cases/adk/source.json": {
       "bytes": 1780,
       "sha256": "0dca45feddf3d49014f80ba5be53a37250367ad50f539547234233004a2d58f5"
+    },
+    "cases/atlas/manifest.json": {
+      "bytes": 29542,
+      "sha256": "316ea16aa78ccc2c1ccf41996899db885ef2ef0339fb62d4ba9ba95609da0401"
     },
     "cases/prolif/LICENSE.upstream": {
       "bytes": 10173,
@@ -62,6 +70,10 @@
       "bytes": 55740,
       "sha256": "52944c58eea30bba985dbe8749b22537cd955bfc8ff2d34757f26f0c732bd5f9"
     },
+    "docs/images/structure-atlas.webp": {
+      "bytes": 95604,
+      "sha256": "32aeb2c82b58840199a899fd668f20120c09c3909ecd821e8c86dd1982ad1d77"
+    },
     "docs/images/workbench.webp": {
       "bytes": 69762,
       "sha256": "52a69674a15360c32b5552eb120bb1c219c246f78adadc91bfd08aaf89252c43"
@@ -73,6 +85,10 @@
     "docs/reproduce.md": {
       "bytes": 5913,
       "sha256": "4369c9e9c3c3732ab4ad3519aee4ce595b4b7ab9ea2e97a2a96a844ea768b458"
+    },
+    "docs/structure-atlas.md": {
+      "bytes": 4240,
+      "sha256": "4282b91520fa3d79e427019ff13c7a75115e35fd7ab7173c441a2f33aedcc4f1"
     },
     "docs/trajectory-provenance.md": {
       "bytes": 3179,
@@ -124,15 +140,27 @@
     },
     "pyproject.toml": {
       "bytes": 841,
-      "sha256": "e3e3343c15d99792e03fe4255d3862e10518dd56c6db41c4e0a8b70fdab1c787"
+      "sha256": "b7d8248a6fd21bf8096c1cd614a945d541e4ed2d5266de82e40dc59ad5060515"
+    },
+    "release/atlas-verification.json": {
+      "bytes": 631,
+      "sha256": "785b0e807023164e08521eb1f7247b9cc29cf4e3e31b4ebd987a5eb865a46583"
     },
     "release/checks.json": {
       "bytes": 12013,
       "sha256": "859e0c799c4d6bf3f298fbd85b788e5e5721e77d9c4d673441fb15360c15dd6b"
     },
+    "release/files-v0.1.0.json": {
+      "bytes": 18775,
+      "sha256": "e7de0a8aab62f4860ff83e05a3b4948c234b218c3e5888d9c641e5cd85d89ace"
+    },
     "release/v0.1.0.md": {
-      "bytes": 4058,
-      "sha256": "e23856f422081be616685a3eb4e56b87acf566f10cea232f324039699f4951fa"
+      "bytes": 4081,
+      "sha256": "6644ae0af95d4abf8f736ca6e66852e9cc060d0671e6ead362a4e48447437e51"
+    },
+    "release/v2.0.0.md": {
+      "bytes": 2549,
+      "sha256": "242d0344c8c7da262d3c938475925a0bb84cf2b791363d0e083db3e462b06eba"
     },
     "schemas/pocket-replay.schema.json": {
       "bytes": 17713,
@@ -149,6 +177,10 @@
     "scripts/build_demo.py": {
       "bytes": 3502,
       "sha256": "22e75bacbb06690eed74614d5944e2e577b4b07fd05685da9bc836128e98fa04"
+    },
+    "scripts/build_structure_atlas.py": {
+      "bytes": 6182,
+      "sha256": "c0fab391c824174a033456696ebece46708cd4f1186f5666ae927c6aec9b2bf0"
     },
     "scripts/export_domains.py": {
       "bytes": 5985,
@@ -199,8 +231,12 @@
       "sha256": "27d93cd3059c3d6a546551ba40e40aa117044f968e9270fb4d4130aa64e64325"
     },
     "scripts/verify_release.py": {
-      "bytes": 3787,
-      "sha256": "5e0b4ba221e9394641b8533781832d67aba1a22bee6254376c160219ab157ce5"
+      "bytes": 4090,
+      "sha256": "dd19861149bd599f0e75f6b8cefe79555dc6e1683c6d8a2f3db9e2d52d846a8c"
+    },
+    "scripts/verify_structure_atlas.py": {
+      "bytes": 4259,
+      "sha256": "c759ef9b88d8b46a0e7c442de97d72f80ba6971148eab478a34f42236c1d8a82"
     },
     "scripts/verify_water_paths.py": {
       "bytes": 3805,
@@ -208,11 +244,15 @@
     },
     "src/pockettrace/__init__.py": {
       "bytes": 101,
-      "sha256": "58f4f1526d6dff8fed8b075bd0d043012175eee4825eafccba5b59790afe32c9"
+      "sha256": "4e30f6e2bca8c2b544fe933702981f938955e669e0c4ccba9b1c1c5db0bc08c9"
     },
     "src/pockettrace/artifacts.py": {
       "bytes": 2534,
       "sha256": "7b220319a5d452b4e78d930f832a5884e5219bc8e5f0ae7d88282b9594d8a44c"
+    },
+    "src/pockettrace/atlas.py": {
+      "bytes": 7757,
+      "sha256": "b985993850aec5c7bbc873bca373ba1d787fe23c66ff2d8811f3d42bb7ee3833"
     },
     "src/pockettrace/atom_map.py": {
       "bytes": 4113,
@@ -287,8 +327,8 @@
       "sha256": "527a8cf6fc86e61a5bf10045a2bcf3df067b1547cf8394e23702b6f93e162c4a"
     },
     "src/pockettrace/report.py": {
-      "bytes": 14561,
-      "sha256": "c989bbefc2fa835ce67881e8a970d954b03d13c081651ca152f3d8bb40360bee"
+      "bytes": 14595,
+      "sha256": "abd1ac1483d268671bbf22c682c89e424c1e798b5a3f8cb9d71f2072493b016f"
     },
     "src/pockettrace/selections.py": {
       "bytes": 8117,
@@ -311,12 +351,12 @@
       "sha256": "c967cdb11d76d4f9af818810fd0de5aca29b7ef880cf3a61ce75f1c7085ae61f"
     },
     "tests/browser_workbench.py": {
-      "bytes": 13649,
-      "sha256": "10e11211a7991587f57916c17db309b43f9822b08570d6067ac14ae0b2601d38"
+      "bytes": 18612,
+      "sha256": "0c7a5f07f6963125d4cbe23692a18d75c02de8d8f93f300fde093d17d4a428c1"
     },
     "tests/check_accessibility.py": {
-      "bytes": 4793,
-      "sha256": "d75e0818fc0ec7418747f223efcbfcae8627d1e47dffb880d2b5871abaab409e"
+      "bytes": 4963,
+      "sha256": "d28bd76432b76969b8d4d4c238e83082d14da75a9ca5c151b12ac6aae7e03cd0"
     },
     "tests/support.py": {
       "bytes": 742,
@@ -347,8 +387,8 @@
       "sha256": "28ce70e0eb5ca324fd0e904664be3ac15b4f6d086168998f7b4323738bdb9fbf"
     },
     "tests/test_example_receipts.py": {
-      "bytes": 1992,
-      "sha256": "a68d8148b0a935f7be7b4c38cf9bf1b3c7b0c51be880faad7c53a90bcf5b09ec"
+      "bytes": 2444,
+      "sha256": "af05f0ad134dbb186aadfe7052eeee71e8c6228edfe64d5003a1547bf5f1d6ee"
     },
     "tests/test_geometry.py": {
       "bytes": 5844,
@@ -390,6 +430,10 @@
       "bytes": 1998,
       "sha256": "b5643783525cd39f2035d7585c5b0a6be4e6f46c8a648707c62c2203b7d888c4"
     },
+    "tests/test_structure_atlas.py": {
+      "bytes": 6014,
+      "sha256": "f64d46f659d7dde45cae193567f2c0eb2df7f2323f4a26ffe8a2e8089d1e498b"
+    },
     "tests/test_trajectory.py": {
       "bytes": 5751,
       "sha256": "af3e15d455bb31cc52c0dd2bfef1e91aa60db2ac0bd22e8c03b64f2868050232"
@@ -399,8 +443,24 @@
       "sha256": "c0cb86d0c2dd63cdee55fc862ec6b658faa5afae47aea36cf55b24c1bc0bb70a"
     },
     "web/app.js": {
-      "bytes": 19528,
-      "sha256": "09832686a83f1b514682a29fe6b63d674ab97a520a7f5458139d114d7002a70b"
+      "bytes": 19795,
+      "sha256": "70e2d535465e3c5d1c006764f1374fcf6b76c02d1478261adc1713719418d485"
+    },
+    "web/atlas-data.js": {
+      "bytes": 1736465,
+      "sha256": "c632086e7f0e079c74ea8368a85ef204c90983dcb0fdefbac62edd6274c17a68"
+    },
+    "web/atlas.css": {
+      "bytes": 7031,
+      "sha256": "b1dd0e2a62e22f7c1c3d786ee900e62bb1df283a0001a9b3d0607f6449b483a7"
+    },
+    "web/atlas.html": {
+      "bytes": 3479,
+      "sha256": "1090ce0562c077da047addac5bf58b2139ca4e41a4d179a951505b5c5ff012f9"
+    },
+    "web/atlas.js": {
+      "bytes": 18313,
+      "sha256": "ce575c6f787486f2188cce68782ac26289e8b007931f0862a4b28ebe9a9e4f17"
     },
     "web/casebook.js": {
       "bytes": 396315,
@@ -475,8 +535,8 @@
       "sha256": "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d"
     },
     "web/index.html": {
-      "bytes": 2850,
-      "sha256": "a2a7d7a41ceedcc991d5c7393c9db1df8c12d5e409875f96df0dddcab5c9e935"
+      "bytes": 2901,
+      "sha256": "8aa3e8e58a0b5d7f9b75069890cca264851eed975726c648c3f9dac95a69270b"
     },
     "web/measurements.js": {
       "bytes": 7400,
