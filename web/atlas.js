@@ -373,3 +373,10 @@
   openFromHash();
   window.addEventListener("hashchange", openFromHash);
 })();
+
+// Match visit measurement on the published workbench.
+if (window.location.origin === "https://vxxqv.github.io") {
+  const analytics = document.createElement("script");
+  analytics.src = "/assets/web-analytics.js";
+  document.head.append(analytics);
+}
