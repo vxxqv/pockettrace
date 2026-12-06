@@ -4,6 +4,7 @@ from base64 import b64encode
 from html import escape
 import json
 
+from . import __version__
 from .artifacts import json_bytes, make_manifest, tsv_bytes, write_new
 from .overlay import create_overlay
 
@@ -47,7 +48,7 @@ def document(mode, summary, nav, body):
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>PocketTrace · {e(mode)}</title>'
             f'<style>{STYLE}</style></head><body><header><div class="wrap"><div class="mode">{e(mode)}</div>'
             f'<h1>PocketTrace</h1><p>{summary}</p><nav aria-label="Report sections">{links}</nav></div></header>'
-            f'<main class="wrap">{body}</main><footer><div class="wrap">PocketTrace v0.1.0 · Distances in nm</div>'
+            f'<main class="wrap">{body}</main><footer><div class="wrap">PocketTrace v{__version__} · Distances in nm</div>'
             f'</footer></body></html>\n').encode("utf-8")
 
 
