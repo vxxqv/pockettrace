@@ -229,7 +229,7 @@ def exercise_atlas(page, tmp):
     expect(page.locator("#atlas-focused")).to_contain_text(label)
     expect(first_row).to_have_attribute("aria-pressed", "true")
     page.locator("#atlas-residue-search").fill(label)
-    expect(page.locator("#atlas-row-count")).to_contain_text("of 1 residues")
+    expect(page.locator("#atlas-row-count")).to_contain_text("of 1 residue")
     path = download(page, "#atlas-export", tmp)
     with path.open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
@@ -256,7 +256,14 @@ def exercise_atlas(page, tmp):
     check(len(single_rows) == 214 and all(not row["reference_distance_nm"] and row["comparison_distance_nm"]
                                          for row in single_rows),
           "The single-pocket CSV mishandled the unselected reference side.")
+    page.set_viewport_size({"width": 390, "height": 860})
+    page.locator("#atlas-group").select_option("")
+    page.locator("#atlas-kind").select_option("")
+    page.locator("#atlas-search").fill("")
+    page.locator('[data-case="adk-nucleotides"]').click()
+    expect(page.locator("#atlas-case-title")).to_be_focused()
     return ["filter atlas cases by group, analysis and accession", "open saved comparisons by deep link",
+            "focus the selected case after mobile navigation",
             "change the overlay and rotate it with a keyboard", "synchronize residue search, plot and table",
             "verify complete CSVs and their cutoff-dependent contact labels",
             "retain unmeasured contacts as empty fields"]
