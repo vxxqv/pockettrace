@@ -251,7 +251,7 @@ globalThis.PocketAtlasView = (() => {
 
     function downloadCsv() {
       const quote = (value) => '"' + String(value).replaceAll('"', '""') + '"';
-      const safeLabel = (value) => /^[\\r\\n\\t]|^\\s*[=+@\\-＝＋－＠]/u.test(value) ? "'" + value : value;
+      const safeLabel = (value) => /^[\r\n\t]|^\s*[=+@\-＝＋－＠]/u.test(value) ? "'" + value : value;
       const header = current.local
         ? "reference_file,reference_chain,comparison_file,comparison_chain,reference_residue,reference_name," +
           "comparison_residue,comparison_name,ca_shift_nm,matching_method"
@@ -268,7 +268,7 @@ globalThis.PocketAtlasView = (() => {
         ...(row.reference_contact ?? ["", "", ""]), ...(row.comparison_contact ?? ["", "", ""]),
         current.kind === "backbone" ? "" : cutoff, contactState(row),
       ]).map(quote).join(","));
-      const url = URL.createObjectURL(new Blob([[header, ...rows].join("\\r\\n") + "\\r\\n"], { type: "text/csv" }));
+      const url = URL.createObjectURL(new Blob([[header, ...rows].join("\r\n") + "\r\n"], { type: "text/csv" }));
       const name = current.local ? "PocketTrace-comparison.csv" : current.id + ".csv";
       Object.assign(document.createElement("a"), { href: url, download: name }).click();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
