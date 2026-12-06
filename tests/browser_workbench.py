@@ -13,6 +13,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = (ROOT / "web/index.html").as_uri()
+ATLAS = (ROOT / "web/atlas.html").as_uri()
 
 
 def check(condition, message):
@@ -195,6 +196,72 @@ def exercise(page, tmp):
             "reconstruct every episode for persistent, absent and intermittent recorded contacts"]
 
 
+def exercise_atlas(page, tmp):
+    page.goto(SITE)
+    page.get_by_role("link", name="Structure atlas", exact=True).click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("Structure atlas")
+    expect(page.locator("#atlas-total")).to_have_text("38")
+    expect(page.locator("#atlas-systems")).to_have_text("19")
+    expect(page.locator("#atlas-count")).to_have_text("38 of 38 comparisons")
+
+    page.locator("#atlas-group").select_option("Oxygen and heme")
+    page.locator("#atlas-kind").select_option("matched-pocket")
+    page.locator("#atlas-search").fill("2DN2")
+    expect(page.locator("#atlas-count")).to_have_text("2 of 38 comparisons")
+    page.locator('[data-case="hemoglobin-oxygen"]').click()
+    expect(page.locator("#atlas-case-title")).to_contain_text("oxygen-bound hemoglobin")
+    expect(page.locator('[data-case="hemoglobin-oxygen"]')).to_have_attribute("aria-current", "true")
+    check(page.url.endswith("#case=hemoglobin-oxygen"), "Case selection was not shareable.")
+    expect(page.locator("#atlas-contact-summary")).to_contain_text("retained at 0.40 nm")
+    canvas = page.locator("#atlas-scene")
+    previous = canvas.evaluate("(c) => c.toDataURL()")
+    page.get_by_role("button", name="Comparison", exact=True).click()
+    check(canvas.evaluate("(c) => c.toDataURL()") != previous, "Atlas layer selector did not redraw.")
+    before_rotation = canvas.evaluate("(c) => c.toDataURL()")
+    canvas.press("ArrowRight")
+    check(canvas.evaluate("(c) => c.toDataURL()") != before_rotation, "Atlas keyboard orbit did not redraw.")
+
+    page.locator("#atlas-cutoff").press("End")
+    expect(page.locator("#atlas-contact-summary")).to_contain_text("retained at 0.80 nm")
+    first_row = page.locator("[data-atlas-residue]").nth(1)
+    label = first_row.inner_text()
+    first_row.click()
+    expect(page.locator("#atlas-focused")).to_contain_text(label)
+    expect(first_row).to_have_attribute("aria-pressed", "true")
+    page.locator("#atlas-residue-search").fill(label)
+    expect(page.locator("#atlas-row-count")).to_contain_text("of 1 residues")
+    path = download(page, "#atlas-export", tmp)
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    check(len(rows) == 145, "Atlas CSV export was incorrectly filtered.")
+    check(all(row["reference_pdb"] == "2DN2" and row["comparison_pdb"] == "2DN1" for row in rows),
+          "Atlas CSV omitted the current comparison.")
+    check(all(row["cutoff_nm"] == "0.8" and row["reference_distance_nm"] and row["comparison_distance_nm"]
+              for row in rows), "Atlas CSV omitted its active cutoff or distances.")
+    for row in rows:
+        first = float(row["reference_distance_nm"]) <= 0.8
+        second = float(row["comparison_distance_nm"]) <= 0.8
+        expected = {(True, True): "Retained", (True, False): "Lost",
+                    (False, True): "Gained", (False, False): "Outside"}[first, second]
+        check(row["contact"] == expected, "Exported atlas contacts disagree with their distances.")
+
+    page.goto(ATLAS + "#case=ubiquitin-nmr")
+    expect(page.locator("#atlas-case-title")).to_contain_text("first NMR model")
+    expect(page.locator(".atlas-state.comparison")).to_contain_text("NMR model 1")
+    expect(page.locator("#atlas-cutoff")).to_have_count(0)
+    page.goto(ATLAS + "#case=adk-ap5")
+    single = download(page, "#atlas-export", tmp)
+    with single.open(encoding="utf-8", newline="") as stream:
+        single_rows = list(csv.DictReader(stream))
+    check(len(single_rows) == 214 and all(not row["reference_distance_nm"] and row["comparison_distance_nm"]
+                                         for row in single_rows),
+          "The single-pocket CSV mishandled the unselected reference side.")
+    return ["filter atlas cases by group, analysis and accession", "open saved comparisons by deep link",
+            "change the overlay and rotate it with a keyboard", "synchronize residue search, plot and table",
+            "verify complete CSVs and their cutoff-dependent contact labels",
+            "retain unmeasured contacts as empty fields"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", help="Optional path to a system Chromium executable")
@@ -209,14 +276,20 @@ def main():
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("request", lambda request: network.append(request.url) if request.url.startswith(("http:", "https:")) else None)
         receipt = exercise(page, Path(tmp))
+        atlas_receipt = exercise_atlas(page, Path(tmp))
         for width in (390, 768, 1024, 1440):
             page.set_viewport_size({"width": width, "height": 860})
             for route, heading in ROUTES.items():
                 open_route(page, route, heading)
+            page.goto(ATLAS + "#case=hemoglobin-oxygen")
+            expect(page.get_by_role("heading", level=1)).to_have_text("Structure atlas")
+            check(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),
+                  "Atlas page overflow at width " + str(width))
         check(not errors, "Browser errors: " + str(errors))
         check(not network, "External requests: " + str(network))
         result = {"browser": browser.version, "routes": len(ROUTES), "viewport_widths": [390, 768, 1024, 1440],
-                  "javascript_errors": errors, "external_requests": network, "checks": receipt}
+                  "javascript_errors": errors, "external_requests": network, "checks": receipt,
+                  "atlas_checks": atlas_receipt}
         browser.close()
     if args.out:
         with args.out.open("x", encoding="utf-8", newline="\n") as stream:
