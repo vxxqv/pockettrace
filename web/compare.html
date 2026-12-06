@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Compare two PDB or mmCIF protein chains locally in the PocketTrace atlas.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>Compare structures · PocketTrace</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="atlas.css">
+    <link rel="stylesheet" href="atlas-upload.css">
+    <script defer src="viewer.js"></script>
+    <script defer src="render.js"></script>
+    <script defer src="atlas-view.js"></script>
+    <script defer src="structure-input.js"></script>
+    <script defer src="structure-fit.js"></script>
+    <script defer src="atlas-upload.js"></script>
+  </head>
+  <body class="atlas-page atlas-local">
+    <a href="#compare-main" class="skip">Skip to structure comparison</a>
+    <header class="mast">
+      <div class="mast-inner">
+        <a class="brand" href="index.html" aria-label="PocketTrace workbench">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>PocketTrace
+        </a>
+        <nav class="lanes" aria-label="PocketTrace">
+          <a href="atlas.html">Structure atlas</a>
+          <a href="compare.html" aria-current="page">Compare files</a>
+          <a href="index.html#structure">Endpoint workbench</a>
+        </nav>
+      </div>
+    </header>
+    <main id="compare-main" class="atlas-main" tabindex="-1">
+      <header class="atlas-intro">
+        <div>
+          <h1>Compare structures</h1>
+          <p>Overlay two protein backbones and measure how far their matched residues move after alignment.</p>
+        </div>
+      </header>
+      <div class="atlas-catalog">
+        <section class="atlas-browser" aria-labelledby="upload-title">
+          <h2 id="upload-title">Structure files</h2>
+          <p id="file-help" class="note">Choose two PDB or mmCIF files, up to 24 MiB each. Files stay in your browser.</p>
+          <form id="upload-comparison" class="atlas-upload-form">
+            <fieldset>
+              <legend>Reference</legend>
+              <label for="reference-file">Reference file
+                <input type="file" id="reference-file" accept=".pdb,.ent,.cif,.mmcif"
+                  aria-describedby="file-help reference-status">
+              </label>
+              <label for="reference-chain">Reference chain
+                <select id="reference-chain" disabled><option value="">Choose a file first</option></select>
+              </label>
+              <p id="reference-status" class="note" role="status"></p>
+            </fieldset>
+            <fieldset>
+              <legend>Comparison</legend>
+              <label for="comparison-file">Comparison file
+                <input type="file" id="comparison-file" accept=".pdb,.ent,.cif,.mmcif"
+                  aria-describedby="file-help comparison-status">
+              </label>
+              <label for="comparison-chain">Comparison chain
+                <select id="comparison-chain" disabled><option value="">Choose a file first</option></select>
+              </label>
+              <p id="comparison-status" class="note" role="status"></p>
+            </fieldset>
+            <label for="compare-mapping">Pair residues by
+              <select id="compare-mapping">
+                <option value="sequence">Sequence alignment</option>
+                <option value="residue">Residue IDs</option>
+              </select>
+            </label>
+            <div class="atlas-upload-actions">
+              <button type="submit" id="compare-structures" class="atlas-primary" disabled>Compare structures</button>
+              <button type="reset">Clear files</button>
+            </div>
+            <p id="compare-notice" class="atlas-upload-error" role="alert"></p>
+          </form>
+        </section>
+        <div>
+          <section id="compare-empty" class="atlas-section atlas-upload-empty" aria-labelledby="compare-empty-title">
+            <h2 id="compare-empty-title">Backbone comparison</h2>
+            <p>Compare the fitted overlay, backbone RMSD, and per-residue displacements here.</p>
+          </section>
+          <section id="atlas-analysis" class="atlas-analysis" aria-label="Structure comparison results" hidden></section>
+        </div>
+      </div>
+      <noscript><p>The file comparison needs JavaScript to run locally.</p></noscript>
+    </main>
+    <footer>
+      <span>PocketTrace · Structure atlas</span>
+      <a href="../docs/structure-atlas.md#compare-your-own-structures">File comparison methods</a>
+      <a href="atlas.html">Explore the built-in examples</a>
+    </footer>
+  </body>
+</html>
