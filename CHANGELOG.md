@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0
+
+- Explore 38 new structural comparisons across 19 protein systems from 55 pinned PDB deposits.
+- Search by name, accession or ligand and filter by protein group or measurement type. Open a case directly from a link.
+- Rotate the fitted backbones, inspect displacement by residue, change the contact cutoff, and download an unfiltered CSV with atom identities.
+- Rebuild the offline atlas from its source manifest and reproduce 38 independent RMSD checks and 8,926 heavy-atom contact checks. [Release verification](release/v2.0.0.md)
+
 ## 0.1.0
 
 - Fit a registered 98-frame adenylate kinase transition against closed and open references. Replay domain opening and inspect 392 independently checked backbone and domain RMSDs.
