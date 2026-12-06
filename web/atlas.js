@@ -19,7 +19,7 @@
   const cases = new Map(data.cases.map((item) => [item.id, item]));
   const caseList = byId("atlas-case-list");
   const controls = ["atlas-search", "atlas-group", "atlas-kind"].map(byId);
-  const view = { yaw: -0.58, pitch: 0.30, zoom: 1.12 };
+  const view = { yaw: -0.58, pitch: 0.30, zoom: 0.98 };
   let current, layer, focus, cutoff, page;
 
   function renderCatalog() {
@@ -55,7 +55,8 @@
     const source = data.sources[state.pdb];
     const citation = /^10\.[0-9]{4,}\/\S+$/.test(source.doi ?? "")
       ? ` · <a href="https://doi.org/${e(source.doi)}">Paper</a>` : "";
-    const method = source.method.toLowerCase().includes("nmr") ? "NMR model 1" : "X-ray model";
+    const method = source.method.includes("NMR") ? "NMR model 1"
+      : source.method === "X-RAY DIFFRACTION" ? "X-ray model" : source.method;
     const resolution = source.resolution_angstrom === null ? "" : ` · ${n(source.resolution_angstrom, 2)} Å`;
     const selected = state.ligand
       ? `${state.ligand.code} ${state.ligand.chain ?? state.chain}:${state.ligand.residue}`
@@ -92,7 +93,6 @@
         <div><dt>Backbone RMSD</dt><dd>${n(current.rmsd_nm)} <span>nm</span></dd></div>
         <div><dt>Largest displacement</dt><dd>${n(current.max_shift_nm)} <span>nm</span></dd></div>
       </dl>
-      <div class="atlas-states">${sides.map(sourceCard).join("")}</div>
       <section class="atlas-section" aria-labelledby="atlas-view-title">
         <div class="atlas-bar">
           <h2 id="atlas-view-title">Aligned backbones</h2>
@@ -108,10 +108,13 @@
         <p class="atlas-scene-help" id="atlas-scene-help">Drag or use the arrow keys to rotate. Select a residue in the plot or table.</p>
         <canvas class="atlas-scene" id="atlas-scene" aria-label="Aligned protein structures"
           aria-describedby="atlas-scene-help" tabindex="0"></canvas>
+        <div class="atlas-bar atlas-plot-title"><strong>Cα displacement by residue</strong>
+          <small>0–${n(current.max_shift_nm)} nm</small></div>
         <svg class="atlas-plot" id="atlas-plot" viewBox="0 0 700 110" preserveAspectRatio="none"
           role="img" aria-label="Fitted displacement by matched residue"></svg>
         <div id="atlas-focused" class="atlas-focused" aria-live="polite"></div>
       </section>
+      <div class="atlas-states">${sides.map(sourceCard).join("")}</div>
       <section class="atlas-section" aria-labelledby="atlas-measure-title">
         <div class="atlas-bar">
           <h2 id="atlas-measure-title">Residue measurements</h2>
@@ -338,7 +341,7 @@
     }
     switch (button?.id) {
       case "atlas-reset-view":
-        Object.assign(view, { yaw: -0.58, pitch: 0.30, zoom: 1.12 });
+        Object.assign(view, { yaw: -0.58, pitch: 0.30, zoom: 0.98 });
         drawScene();
         break;
       case "atlas-export":
