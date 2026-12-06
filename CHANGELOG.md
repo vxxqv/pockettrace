@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Compare your own PDB and mmCIF files in the atlas. Choose chains, align Cα backbones by sequence or residue IDs, inspect the overlay, and export paired residue measurements. The comparison runs locally in the browser.
+
 ## 2.0.0
 
 - Explore 38 new structural comparisons across 19 protein systems from 55 pinned PDB deposits.
