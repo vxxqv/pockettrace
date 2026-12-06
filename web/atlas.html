@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Compare deposited protein structures and inspect matched residues and pocket contacts.">
+    <title>Structure atlas · PocketTrace</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="atlas.css">
+    <script defer src="atlas-data.js"></script>
+    <script defer src="viewer.js"></script>
+    <script defer src="render.js"></script>
+    <script defer src="atlas.js"></script>
+  </head>
+  <body class="atlas-page">
+    <a href="#atlas-main" class="skip">Skip to the atlas</a>
+    <header class="mast">
+      <div class="mast-inner">
+        <a class="brand" href="index.html" aria-label="PocketTrace workbench">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>PocketTrace
+        </a>
+        <nav class="lanes" aria-label="PocketTrace">
+          <a href="atlas.html" aria-current="page">Structure atlas</a>
+          <a href="index.html#structure">Endpoint workbench</a>
+          <a href="index.html#recorded">Recorded trajectory</a>
+        </nav>
+        <a class="export-top" href="../cases/atlas/manifest.json" download>
+          Source manifest <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </header>
+    <main id="atlas-main" class="atlas-main" tabindex="-1">
+      <header class="atlas-intro">
+        <div>
+          <h1>Structure atlas</h1>
+          <p>Overlay deposited protein structures and inspect how their backbones and selected pockets differ.</p>
+        </div>
+        <dl class="atlas-totals" aria-label="Atlas contents">
+          <div><dt>Comparisons</dt><dd id="atlas-total">—</dd></div>
+          <div><dt>Protein systems</dt><dd id="atlas-systems">—</dd></div>
+          <div><dt>PDB deposits</dt><dd id="atlas-deposits">—</dd></div>
+        </dl>
+      </header>
+      <div class="atlas-catalog">
+        <aside class="atlas-browser" aria-labelledby="atlas-browser-title">
+          <h2 id="atlas-browser-title">Find a comparison</h2>
+          <div class="atlas-filters">
+            <label for="atlas-search">Search
+              <input type="search" id="atlas-search" placeholder="Protein, PDB ID or ligand">
+            </label>
+            <label for="atlas-group">Protein group
+              <select id="atlas-group"><option value="">All protein groups</option></select>
+            </label>
+            <label for="atlas-kind">Measurements
+              <select id="atlas-kind"><option value="">All measurements</option></select>
+            </label>
+          </div>
+          <p id="atlas-count" class="atlas-count" role="status"></p>
+          <nav class="atlas-case-list" id="atlas-case-list" aria-label="Available comparisons"></nav>
+        </aside>
+        <section class="atlas-analysis" id="atlas-analysis" aria-label="Selected comparison"></section>
+      </div>
+      <noscript>
+        <p>The interactive atlas needs JavaScript. The original standalone reports are available from
+          <a href="index.html#evidence">the workbench evidence page</a>.</p>
+      </noscript>
+    </main>
+    <footer>
+      <span>PocketTrace v2 · Deposited structures</span>
+      <a href="../docs/structure-atlas.md">Atlas methods and reproduction</a>
+      <a href="../DATA_SOURCES.md">Data and attribution</a>
+    </footer>
+  </body>
+</html>
