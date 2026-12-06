@@ -10,7 +10,7 @@ from urllib.request import urlopen
 
 from playwright.sync_api import sync_playwright
 
-from browser_workbench import ROOT, ROUTES, SITE
+from browser_workbench import ATLAS, ROOT, ROUTES, SITE
 
 
 VERSION = "4.10.3"
@@ -41,6 +41,8 @@ def verified_script(path, fetch):
 
 def audit(script, browser_path, widths):
     cases = [("web/" + route, SITE + "#" + route, heading) for route, heading in ROUTES.items()]
+    cases.extend(("web/atlas-" + case, ATLAS + "#case=" + case, "Structure atlas")
+                 for case in ("adk-ap5", "hemoglobin-oxygen", "ubiquitin-nmr"))
     cases.extend(("examples/" + p.parent.name, p.resolve().as_uri(), None)
                  for p in sorted((ROOT / "examples").glob("*/report.html")))
     records = []
