@@ -14,6 +14,7 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 SITE = (ROOT / "web/index.html").as_uri()
 ATLAS = (ROOT / "web/atlas.html").as_uri()
+COMPARE = (ROOT / "web/compare.html").as_uri()
 
 
 def check(condition, message):
@@ -269,6 +270,73 @@ def exercise_atlas(page, tmp):
             "retain unmeasured contacts as empty fields"]
 
 
+def select_upload_test_pair(page):
+    positions = [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (0.0, 5.0, 0.0), (0.0, 0.0, 6.0), (3.0, 4.0, 5.0)]
+    amino_acids = ["ALA", "GLY", "SER", "VAL", "THR"]
+    pdb = []
+    for i, ((x, y, z), residue) in enumerate(zip(positions, amino_acids), 1):
+        pdb.append(f"ATOM  {i:5d}   CA {residue} A{i:4d}    {x:8.3f}{y:8.3f}{z:8.3f}"
+                   "  1.00  0.00           C")
+    cif = ["data_synthetic", "loop_", "_atom_site.group_PDB", "_atom_site.label_atom_id",
+           "_atom_site.label_comp_id", "_atom_site.label_asym_id", "_atom_site.auth_asym_id",
+           "_atom_site.auth_seq_id", "_atom_site.Cartn_x", "_atom_site.Cartn_y", "_atom_site.Cartn_z"]
+    for i, ((x, y, z), residue) in enumerate(zip(positions, amino_acids), 31):
+        cif.append(f"ATOM CA {residue} B Q {i} {20 - y:.3f} {17 + x:.3f} {z - 8:.3f}")
+    for i, (x, y, z) in enumerate(positions + [(2, 4, 6)], 1):
+        cif.append(f"ATOM CA ALA C X {i} {x:.3f} {y:.3f} {z:.3f}")
+    page.locator("#reference-file").set_input_files(file_input("=reference.pdb", "\n".join(pdb).encode()))
+    page.locator("#comparison-file").set_input_files(file_input("comparison.cif", "\n".join(cif).encode()))
+    expect(page.locator("#comparison-chain")).to_have_value("1")
+    page.locator("#comparison-chain").select_option("0")
+    expect(page.locator("#compare-structures")).to_be_enabled()
+
+
+def exercise_upload(page, tmp):
+    page.goto(ATLAS)
+    page.get_by_role("link", name="Compare files", exact=True).click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("Compare structures")
+    compare = page.locator("#compare-structures")
+    expect(compare).to_be_disabled()
+    expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).to_have_attribute(
+        "content", "default-src 'none'; script-src 'self' file:; style-src 'self' file:; "
+        "font-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
+    select_upload_test_pair(page)
+    compare.click()
+    expect(page.locator("#atlas-case-title")).to_be_focused()
+    expect(page.locator(".atlas-stats dd").first).to_have_text("5")
+    expect(page.locator(".atlas-stats dd").nth(1)).to_have_text("0.000 nm")
+    expect(page.locator(".atlas-state.comparison")).to_contain_text("Chain Q (label B)")
+    expect(page.locator(".atlas-measurements th")).to_have_count(3)
+    page.locator("#atlas-residue-search").fill("GLY 32")
+    expect(page.locator("#atlas-row-count")).to_have_text("1–1 of 1 residue")
+    page.locator("[data-atlas-residue]").click()
+    expect(page.locator("#atlas-focused")).to_contain_text("Reference GLY 2 · Comparison GLY 32")
+
+    artifact = download(page, "#atlas-export", tmp)
+    with artifact.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    check(len(rows) == 5, "The private CSV should include all matched residues.")
+    check(all(row["reference_file"] == "'=reference.pdb" and row["comparison_file"] == "comparison.cif"
+              and float(row["ca_shift_nm"]) == 0.0 for row in rows), "Unexpected comparison CSV fields.")
+    check({row["comparison_residue"] for row in rows} == set(map(str, range(31, 36))),
+          "CSV lost the actual comparison residue IDs.")
+    page.locator("#compare-mapping").select_option("residue")
+    expect(page.locator("#atlas-analysis")).to_be_hidden()
+    compare.click()
+    expect(page.locator("#compare-notice")).to_contain_text("three matching Cα")
+    page.locator("#comparison-file").set_input_files(file_input("invalid.pdb", b"no coordinate rows"))
+    expect(page.locator("#comparison-file")).to_have_attribute("aria-invalid", "true")
+    expect(compare).to_be_disabled()
+    expect(page.locator("#atlas-analysis")).to_be_hidden()
+
+    page.get_by_role("button", name="Clear files").click()
+    expect(page.locator("#reference-chain")).to_be_disabled()
+    expect(page.locator("#comparison-status")).to_be_empty()
+    expect(page.locator("#reference-file")).to_have_value("")
+    return ["select uploaded PDB and mmCIF chains", "check numerical fit and original residue IDs",
+            "download full comparison CSV with safe filename cells", "invalidate stale results and handle bad input"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", help="Optional path to a system Chromium executable")
@@ -284,6 +352,7 @@ def main():
         page.on("request", lambda request: network.append(request.url) if request.url.startswith(("http:", "https:")) else None)
         receipt = exercise(page, Path(tmp))
         atlas_receipt = exercise_atlas(page, Path(tmp))
+        upload_receipt = exercise_upload(page, Path(tmp))
         for width in (390, 768, 1024, 1440):
             page.set_viewport_size({"width": width, "height": 860})
             for route, heading in ROUTES.items():
@@ -292,11 +361,15 @@ def main():
             expect(page.get_by_role("heading", level=1)).to_have_text("Structure atlas")
             check(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),
                   "Atlas page overflow at width " + str(width))
+            page.goto(COMPARE)
+            expect(page.get_by_role("heading", level=1)).to_have_text("Compare structures")
+            check(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),
+                  "Comparison page overflow at width " + str(width))
         check(not errors, "Browser errors: " + str(errors))
         check(not network, "External requests: " + str(network))
         result = {"browser": browser.version, "routes": len(ROUTES), "viewport_widths": [390, 768, 1024, 1440],
                   "javascript_errors": errors, "external_requests": network, "checks": receipt,
-                  "atlas_checks": atlas_receipt}
+                  "atlas_checks": atlas_receipt, "upload_checks": upload_receipt}
         browser.close()
     if args.out:
         with args.out.open("x", encoding="utf-8", newline="\n") as stream:
