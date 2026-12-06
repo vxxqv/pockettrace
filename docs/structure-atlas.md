@@ -13,6 +13,17 @@ The atlas contains **38 comparisons across 19 protein systems**, measured from *
 
 Filter by protein name, PDB accession, ligand code, group, or measurement type. Select a residue in the table, displacement plot, or overlay to see the same position highlighted. The tabular view exposes both distances and the atom names behind each minimum. The case fragment in the address bar keeps a chosen comparison shareable. The CSV includes every matched residue, the two accessions and chains, and the active cutoff. Blank distances mark sides without a selected ligand.
 
+## Compare your own structures
+
+1. Open [Compare files](../web/compare.html) from the atlas. Choose two uncompressed PDB or PDBx/mmCIF coordinate files up to 24 MiB each.
+2. Select the reference and comparison chains. PocketTrace reads the first coordinate model and initially selects the longest observed chain in each file.
+3. Choose **Sequence alignment** when residue numbering differs or **Residue IDs** when the files share numbering. Sequence mode globally aligns the observed amino-acid positions with a match score of +3 and mismatch and gap scores of −2. ID mode pairs residue numbers and insertion codes. mmCIF inputs can fall back to label numbering when author numbers are unavailable.
+4. Select **Compare structures**. Rotate the fitted Cα traces and use the plot or table to inspect a pair of residues. The CSV includes each filename, chain, author or label residue ID, and displacement in nanometers.
+
+The fit uses identical amino-acid positions and requires at least three non-collinear pairs. The result shows both the matched count and each chain's observed Cα coverage. Residue ID pairing remains available for chains that exceed the sequence alignment's five-million-cell limit. At each position the reader selects the Cα conformer with the highest occupancy, breaking ties by alternate label. [PDB coordinate format](https://www.wwpdb.org/documentation/file-format-content/format33/sect9.html) · [PDBx/mmCIF atom_site fields](https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Categories/atom_site.html)
+
+The comparison page runs offline and keeps coordinates in browser memory. **Clear files** drops the inputs and result. CSV downloads are saved by the browser.
+
 ## How the comparisons are measured
 
 - Each case chooses author chains and, when applicable, an explicit chemical component, chain, and residue number. Each source record pins the original file length and SHA-256. The workbench links to the deposited model and the paper where the original record provides a DOI. [wwPDB data policy](https://www.wwpdb.org/about/usage-policies)
