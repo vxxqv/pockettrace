@@ -10,7 +10,7 @@ from urllib.request import urlopen
 
 from playwright.sync_api import sync_playwright
 
-from browser_workbench import ATLAS, ROOT, ROUTES, SITE
+from browser_workbench import ATLAS, COMPARE, ROOT, ROUTES, SITE, select_upload_test_pair
 
 
 VERSION = "4.10.3"
@@ -43,6 +43,8 @@ def audit(script, browser_path, widths):
     cases = [("web/" + route, SITE + "#" + route, heading) for route, heading in ROUTES.items()]
     cases.extend(("web/atlas-" + case, ATLAS + "#case=" + case, "Structure atlas")
                  for case in ("adk-ap5", "hemoglobin-oxygen", "ubiquitin-nmr"))
+    cases.extend((name, COMPARE, "Compare structures")
+                 for name in ("web/compare-empty", "web/compare-result"))
     cases.extend(("examples/" + p.parent.name, p.resolve().as_uri(), None)
                  for p in sorted((ROOT / "examples").glob("*/report.html")))
     records = []
@@ -56,8 +58,12 @@ def audit(script, browser_path, widths):
                 page.goto(url, wait_until="load")
                 if heading:
                     page.get_by_role("heading", level=1, name=heading, exact=True).wait_for()
+                if case == "web/compare-result":
+                    select_upload_test_pair(page)
+                    page.locator("#compare-structures").click()
+                    page.locator("#atlas-case-title").wait_for()
                 if not page.evaluate("Boolean(globalThis.axe)"):
-                    page.add_script_tag(content=script)
+                    page.evaluate(script)
                 result = page.evaluate("""async tags => {
                     const result = await axe.run(document, {runOnly: {type: 'tag', values: tags}});
                     return { passed_rules: result.passes.length,
