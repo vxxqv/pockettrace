@@ -1,10 +1,20 @@
 # PocketTrace
 
-Which protein residues change contact with a ligand between two deposited structures? In the 3PTB trypsin–benzamidine case, Ser195 crosses the 0.40 nm heavy-atom cutoff. Its closest distance is 0.4569 nm initially and 0.3791 nm finally. Ten contacts persist and none are lost.
+PocketTrace compares deposited protein structures and analyzes validated molecular trajectories. Explore fitted backbones, inspect the atom pairs behind pocket contacts, and download the measurements.
 
-## Choose a case
+**[Open the structure atlas](web/atlas.html)** · [Original workbench](web/index.html) · [Atlas methods](docs/structure-atlas.md) · [Release notes](release/v2.0.0.md)
 
-**[Open the offline workbench](web/index.html)** · [Explore the tools](docs/workbench.md) · [Reproduce the analyses](docs/reproduce.md) · [Read the methods](docs/methods.md)
+The atlas includes **38 new comparisons across 19 protein systems** from 55 checksum-verified PDB deposits. Search by protein, ligand, or accession. Rotate the two fitted structures, select a residue, adjust the contact cutoff, and download a complete CSV. The atlas runs offline in a browser.
+
+[![The PocketTrace structure atlas showing the adenylate kinase overlay and searchable case library](docs/images/structure-atlas.webp)](web/atlas.html)
+
+Try [adenylate kinase with AP5](web/atlas.html#case=adk-ap5), [heme contacts in myoglobin](web/atlas.html#case=myoglobin-oxygen), or [the ubiquitin crystal and NMR comparison](web/atlas.html#case=ubiquitin-nmr). [Rebuild the atlas and verify its measurements](docs/structure-atlas.md#rebuild-and-verify)
+
+## Original workbench and reports
+
+In the 3PTB trypsin–benzamidine case, Ser195 crosses the 0.40 nm heavy-atom cutoff. Its closest distance is 0.4569 nm initially and 0.3791 nm finally. Ten contacts persist and none are lost.
+
+[Explore the tools](docs/workbench.md) · [Reproduce the analyses](docs/reproduce.md) · [Read the methods](docs/methods.md)
 
 [![PocketTrace showing the two measured structures and the contact change at Ser195](docs/images/workbench.webp)](web/index.html)
 
@@ -52,4 +62,4 @@ python scripts/export_domains.py --run runs/domain-motion --out runs/domain-site
 python scripts/adk_contact_map.py --inputs .cache/adk --run runs/domain-motion --out runs/domain-contacts
 ```
 
-Open `runs/tutorial-site/report.html` for the three continuous ProLIF segments and `runs/domain-site/report.html` for the biased enzyme transition. Each report includes units, exact observations and a verification receipt. [Data sources](DATA_SOURCES.md) · [Local release record](release/v0.1.0.md)
+Open `runs/tutorial-site/report.html` for the three continuous ProLIF segments and `runs/domain-site/report.html` for the biased enzyme transition. Each report includes units, exact observations and a verification receipt. [Data sources](DATA_SOURCES.md) · [Original v0.1.0 release record](release/v0.1.0.md)
