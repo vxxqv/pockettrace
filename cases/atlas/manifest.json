@@ -1,0 +1,1012 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "terms": "https://www.wwpdb.org/about/usage-policies",
+  "sources": {
+    "193L": {
+      "bytes": 126279,
+      "sha256": "700b87f87f765d5c453dfe3972d24dade3fc1bc4c28ac3ad6ccefd7426fb0b0a"
+    },
+    "1A6M": {
+      "bytes": 288684,
+      "sha256": "e13d8d4c0def951f3b715e1980081d30fa7b8a4bb9cfa127c88d4b2b8bc9f7a7"
+    },
+    "1A6N": {
+      "bytes": 288522,
+      "sha256": "0a57fefeb7447b4177dc90a09b3fa97ad24c03d63bce4c113cd299dbab968c76"
+    },
+    "1A8E": {
+      "bytes": 253773,
+      "sha256": "b1a897fe6b2c9ea4186a96685680f9da9f8f2bd40c4fce88721de28355e8099a"
+    },
+    "1AKE": {
+      "bytes": 357777,
+      "sha256": "651e952f55f1317f50f4e82b7f0e99053397032cd8da5b2896f79d0af9f619a9"
+    },
+    "1ANF": {
+      "bytes": 285768,
+      "sha256": "1b9545776b2c1d53895215af3ab29c3e798f642eccf451c24fc291d2a647a0f7"
+    },
+    "1ANK": {
+      "bytes": 430434,
+      "sha256": "7af4100057e8d86c13eb0c28bd1eda286cf7d0a657124eee40830cdcba89ad97"
+    },
+    "1AO6": {
+      "bytes": 797283,
+      "sha256": "cbbd4651ac15938855d269d6def85da14568b7874521c9e3eca9dfc9d62b9140"
+    },
+    "1BJ5": {
+      "bytes": 417231,
+      "sha256": "ffc3f59fec0490ab17b9aad789bdeb8570ab1b23eaba227da57a9d29052373d6"
+    },
+    "1BP5": {
+      "bytes": 937008,
+      "sha256": "4de429cc628460d78ecb512f31e15c0096938e4efb161f5641bebe0efdcd6e3e"
+    },
+    "1CA2": {
+      "bytes": 215865,
+      "sha256": "b2bcf8ff9c56d33f5285af13f34a011840b953b2d184af6b6222d532d3f60b17"
+    },
+    "1CDL": {
+      "bytes": 514674,
+      "sha256": "2fe5d60693aa6277d47cb124eb4942e3678b6f9783c6114bc3ed248d70c1e6c2"
+    },
+    "1CLL": {
+      "bytes": 144504,
+      "sha256": "54c094c7c337d7b5829bb9d865cd0042f9e5557478d1528f76c1e7b691f8ce37"
+    },
+    "1CTS": {
+      "bytes": 333558,
+      "sha256": "51d5c02f124f8b50684882cb11f267972520f249ece401d97173644f55a3de10"
+    },
+    "1D3Z": {
+      "bytes": 1015821,
+      "sha256": "21099cb88231455fdfab4095dddfadcc85cc4213e105cf5f9cfff2ca21993378"
+    },
+    "1DMB": {
+      "bytes": 287226,
+      "sha256": "1b3985642a8e5b7175495de8cfb7c30285f8e0110381ce9adc8b9ac28520c88a"
+    },
+    "1E78": {
+      "bytes": 769014,
+      "sha256": "1564e3d5d63b6d4dcc3aeb1f0eba775733af2065069ce66b36b3123e2198176b"
+    },
+    "1EZ9": {
+      "bytes": 577530,
+      "sha256": "b905b0ba7991bc90764d47b772047a7300eebdbe6b11f17814a32bb220cbb61c"
+    },
+    "1F41": {
+      "bytes": 199908,
+      "sha256": "3827af92c0d14c62cf124a708155273a4706ddcc8fe87a7de384adc5de3ed436"
+    },
+    "1GGG": {
+      "bytes": 331533,
+      "sha256": "b16ef7ddfdb7d58049987bf4f910c126be8107e1874bc0befe3c94a3628d4599"
+    },
+    "1GLG": {
+      "bytes": 241785,
+      "sha256": "87f569b4cbfb13933a71724fe4c5c66f0174bd9874e56ecd9c181f9465882232"
+    },
+    "1GNI": {
+      "bytes": 441207,
+      "sha256": "2a618139399e69505f827c2e1fdc6967803b63edf60be6e908a28976d6d353c7"
+    },
+    "1GNJ": {
+      "bytes": 441207,
+      "sha256": "ac31ecff6461266d567bd0a3aab361d8009f1bd0e3ec828cc3f60e9fc185982f"
+    },
+    "1HEW": {
+      "bytes": 130653,
+      "sha256": "297680cf76f0b5ab8342116682078ed5aac87103785ed9e1bca165f31a47ebb9"
+    },
+    "1HHO": {
+      "bytes": 244296,
+      "sha256": "f2d60a04ac027f55f20295790197fa31b290fe8ddaca6c1287ce373fcb040ed1"
+    },
+    "1ICT": {
+      "bytes": 646380,
+      "sha256": "659149c2b88a70048368f1da97f03ecc0530ba3a7f75090d88e4c07f5bf3d817"
+    },
+    "1IFB": {
+      "bytes": 116721,
+      "sha256": "0486b3726e0b1b90f661698537d7772e1542ed12807a64de364ffa0cdb603808"
+    },
+    "1IFC": {
+      "bytes": 234009,
+      "sha256": "99281fb8f84e9321b770cd560ebbe93cd4d997ed72f269634572675d1bf386a8"
+    },
+    "1JW4": {
+      "bytes": 292896,
+      "sha256": "8c754cc978f64cecb75fb2e3d6c9df828d0f34b3df32168b7b3cfa5b4f1ef1f1"
+    },
+    "1LYZ": {
+      "bytes": 145962,
+      "sha256": "28e95e819d4e0fc48acdf44209e37ba06f5c9d5d93d9950d67a760b32964326e"
+    },
+    "1MBO": {
+      "bytes": 160947,
+      "sha256": "d7e07c844714def8303adb88ae4ca90d65950bf5b12aacc9dc4de2e3cee6a70c"
+    },
+    "1OMP": {
+      "bytes": 267705,
+      "sha256": "847028850318dae7726ef7e7c8b8100b434ed60efd0ac75063bb563bd6889f94"
+    },
+    "1RNM": {
+      "bytes": 121905,
+      "sha256": "296ecc71400fccc99e5848f7908f584fc164bba6484ac444027cb84a6c5108f0"
+    },
+    "1ROB": {
+      "bytes": 122472,
+      "sha256": "3ab3827924e2d9e340a15e5904838b21b84358ac3d84a11f7a8d6e6f49543ba0"
+    },
+    "1UBI": {
+      "bytes": 75978,
+      "sha256": "2cf69ce2c9b3dc74747c4b367191db3b1ae84072f088370a5d087be5ab28c353"
+    },
+    "1UBQ": {
+      "bytes": 78570,
+      "sha256": "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161"
+    },
+    "1URP": {
+      "bytes": 708831,
+      "sha256": "bec62c4708fb02bfff5c8688edc209878dadad4f24a3941e800e946d3f470594"
+    },
+    "1WDN": {
+      "bytes": 187191,
+      "sha256": "2e156ef7597b704c6d841be1d42445478c930792c0745000357596531d4819fe"
+    },
+    "1YPI": {
+      "bytes": 361179,
+      "sha256": "7c3a9cce9ea6ef8242024372dbcaf96b63cf808ace950e35e57151483f7a1794"
+    },
+    "2CBA": {
+      "bytes": 219510,
+      "sha256": "7862c050b41ed8a867555699c6a0266c7997c06f7552593febf2af9c92c6e5a8"
+    },
+    "2DN1": {
+      "bytes": 450441,
+      "sha256": "4251fa525fb3378c87094495d39e449fb2368aad40d94c3ee8f2e61c130e44e1"
+    },
+    "2DN2": {
+      "bytes": 825471,
+      "sha256": "cc2fca4182e61cb85c2b0082c80167eb7d189a84b148faaa6eb810977c64e214"
+    },
+    "2DN3": {
+      "bytes": 447201,
+      "sha256": "ad6cabbe393297738537697824c9fcaeba9c6e6f625233adfe77ff26a8ad5f86"
+    },
+    "2DRI": {
+      "bytes": 283338,
+      "sha256": "4bb0398e05a34fcba530e1afd2696e0f5822c190787fc78d29fdcd5b06c16b35"
+    },
+    "2FVY": {
+      "bytes": 686556,
+      "sha256": "bac8f7af36173cf86a7b8244bf626498c1e8c515654f700f9f8ac00d9f0176f0"
+    },
+    "2FW0": {
+      "bytes": 269730,
+      "sha256": "f53499f97aadfe6b60c6094ff921f88c9fc00f8a61f81e82642387f8b2a76ebb"
+    },
+    "2IFB": {
+      "bytes": 120528,
+      "sha256": "c10e71242b069a609fdf7b5468d9851ad4d82c12974355d9dcf38c6ff2b2331e"
+    },
+    "2XE6": {
+      "bytes": 579798,
+      "sha256": "851428c49e7b7842ac6726aa64f2e48e910109212c95aabd104cfed97c7fc486"
+    },
+    "2XE7": {
+      "bytes": 421200,
+      "sha256": "292fe4a61f0d93e82e617722419864f971778fa27faf99d2f90b88d88301d978"
+    },
+    "2XE8": {
+      "bytes": 564732,
+      "sha256": "7e6246dcb19a5901e06b72dc3c480bb4f74ac6f55f936394913443830d6725ac"
+    },
+    "2Y3I": {
+      "bytes": 839727,
+      "sha256": "7e4dc08037fa87f1f67b7a15fa15e4e5384cfa00f68a5cc4412008b795905365"
+    },
+    "2YPI": {
+      "bytes": 362070,
+      "sha256": "2065264f537097396b120c31414838690e06e5d9430ad3888648a952a890f7b3"
+    },
+    "4AKE": {
+      "bytes": 309339,
+      "sha256": "ff798ee8791878eb58bac1c6bed32042f51b455512ac93b50bda8fa0ff0e7f78"
+    },
+    "4CTS": {
+      "bytes": 643464,
+      "sha256": "3cc2f9c6d5748af006aca79e66246be125b8d8b1f8ef1990a566bf62d9899f29"
+    },
+    "7RSA": {
+      "bytes": 211491,
+      "sha256": "d8d8a22d3260fb1c72a805d9f8a6affcc496ec65c8aadcb4d7ea8dccf6c63b5f"
+    }
+  },
+  "cases": [
+    {
+      "id": "adk-ap5",
+      "system": "Adenylate kinase",
+      "group": "Metabolic enzymes",
+      "title": "Open reference and AP5-bound structure",
+      "notes": "Fit the two deposited enzyme backbones, then inspect the selected AP5 contacts.",
+      "reference": {
+        "pdb": "4AKE",
+        "chain": "A",
+        "label": "Open structure"
+      },
+      "comparison": {
+        "pdb": "1AKE",
+        "chain": "A",
+        "label": "AP5 complex",
+        "ligand": {
+          "code": "AP5",
+          "residue": "215"
+        }
+      }
+    },
+    {
+      "id": "adk-nucleotides",
+      "system": "Adenylate kinase",
+      "group": "Metabolic enzymes",
+      "title": "Open reference and nucleotide complex",
+      "notes": "Compare the open structure with deposited AMP and AMP-PNP, with the contact ruler set to AMP.",
+      "reference": {
+        "pdb": "4AKE",
+        "chain": "A",
+        "label": "Open structure"
+      },
+      "comparison": {
+        "pdb": "1ANK",
+        "chain": "A",
+        "label": "AMP and AMP-PNP",
+        "ligand": {
+          "code": "AMP",
+          "residue": "215"
+        }
+      }
+    },
+    {
+      "id": "adk-bound-references",
+      "system": "Adenylate kinase",
+      "group": "Metabolic enzymes",
+      "title": "Two ligand-bound backbone references",
+      "notes": "Compare the AP5 complex with the AMP and AMP-PNP complex using only the matched backbone.",
+      "reference": {
+        "pdb": "1AKE",
+        "chain": "A",
+        "label": "AP5 complex"
+      },
+      "comparison": {
+        "pdb": "1ANK",
+        "chain": "A",
+        "label": "AMP and AMP-PNP"
+      }
+    },
+    {
+      "id": "mbp-maltose",
+      "system": "Maltodextrin-binding protein",
+      "group": "Solute-binding proteins",
+      "title": "Open reference and maltose complex",
+      "notes": "View the backbone change between two classical structures of the maltodextrin-binding protein.",
+      "reference": {
+        "pdb": "1OMP",
+        "chain": "A",
+        "label": "Unliganded structure"
+      },
+      "comparison": {
+        "pdb": "1ANF",
+        "chain": "A",
+        "label": "Maltose complex"
+      }
+    },
+    {
+      "id": "mbp-cyclodextrin",
+      "system": "Maltodextrin-binding protein",
+      "group": "Solute-binding proteins",
+      "title": "Open reference and β-cyclodextrin complex",
+      "notes": "Compare another sugar complex with the same unliganded reference used for the maltose case.",
+      "reference": {
+        "pdb": "1OMP",
+        "chain": "A",
+        "label": "Unliganded structure"
+      },
+      "comparison": {
+        "pdb": "1DMB",
+        "chain": "A",
+        "label": "β-Cyclodextrin complex"
+      }
+    },
+    {
+      "id": "mbp-maltotetraitol",
+      "system": "Maltodextrin-binding protein",
+      "group": "Solute-binding proteins",
+      "title": "Open reference and maltotetraitol complex",
+      "notes": "Both deposits are described as open. Compare their fitted backbones alongside the maltose case.",
+      "reference": {
+        "pdb": "1OMP",
+        "chain": "A",
+        "label": "Unliganded structure"
+      },
+      "comparison": {
+        "pdb": "1EZ9",
+        "chain": "A",
+        "label": "Maltotetraitol complex"
+      }
+    },
+    {
+      "id": "mbp-reference-control",
+      "system": "Maltodextrin-binding protein",
+      "group": "Solute-binding proteins",
+      "title": "Two independently solved unliganded references",
+      "notes": "Measure baseline variation between two unliganded crystal models of this protein.",
+      "reference": {
+        "pdb": "1OMP",
+        "chain": "A",
+        "label": "Unliganded reference"
+      },
+      "comparison": {
+        "pdb": "1JW4",
+        "chain": "A",
+        "label": "Second unliganded structure"
+      }
+    },
+    {
+      "id": "glutamine-binding",
+      "system": "Glutamine-binding protein",
+      "group": "Solute-binding proteins",
+      "title": "Ligand-free reference and glutamine complex",
+      "notes": "Locate the selected glutamine contacts on the comparison structure and compare the fitted backbones.",
+      "reference": {
+        "pdb": "1GGG",
+        "chain": "A",
+        "label": "Ligand-free structure"
+      },
+      "comparison": {
+        "pdb": "1WDN",
+        "chain": "A",
+        "label": "Glutamine complex",
+        "ligand": {
+          "code": "GLN",
+          "residue": "227"
+        }
+      }
+    },
+    {
+      "id": "ribose-binding",
+      "system": "Ribose-binding protein",
+      "group": "Solute-binding proteins",
+      "title": "Open reference and ribose complex",
+      "notes": "Inspect the fitted displacement and the contacts around the deposited ribose.",
+      "reference": {
+        "pdb": "1URP",
+        "chain": "A",
+        "label": "Open structure"
+      },
+      "comparison": {
+        "pdb": "2DRI",
+        "chain": "A",
+        "label": "Ribose complex",
+        "ligand": {
+          "code": "RIP",
+          "residue": "272"
+        }
+      }
+    },
+    {
+      "id": "ggbp-glucose",
+      "system": "Glucose/galactose-binding protein",
+      "group": "Solute-binding proteins",
+      "title": "Open reference and glucose complex",
+      "notes": "Trace the backbone and inspect which residues approach glucose in the selected chain.",
+      "reference": {
+        "pdb": "2FW0",
+        "chain": "A",
+        "label": "Open structure"
+      },
+      "comparison": {
+        "pdb": "2FVY",
+        "chain": "A",
+        "label": "Glucose complex",
+        "ligand": {
+          "code": "BGC",
+          "residue": "310"
+        }
+      }
+    },
+    {
+      "id": "ggbp-galactose",
+      "system": "Glucose/galactose-binding protein",
+      "group": "Solute-binding proteins",
+      "title": "Open reference and galactose complex",
+      "notes": "Use the same open reference and select galactose in the comparison structure.",
+      "reference": {
+        "pdb": "2FW0",
+        "chain": "A",
+        "label": "Open structure"
+      },
+      "comparison": {
+        "pdb": "1GLG",
+        "chain": "A",
+        "label": "Galactose complex",
+        "ligand": {
+          "code": "GAL",
+          "residue": "310"
+        }
+      }
+    },
+    {
+      "id": "ggbp-two-sugars",
+      "system": "Glucose/galactose-binding protein",
+      "group": "Solute-binding proteins",
+      "title": "Glucose and galactose backbone references",
+      "notes": "Fit the two sugar-bound structures to each other and inspect the differences along the chain.",
+      "reference": {
+        "pdb": "2FVY",
+        "chain": "A",
+        "label": "Glucose complex"
+      },
+      "comparison": {
+        "pdb": "1GLG",
+        "chain": "A",
+        "label": "Galactose complex"
+      }
+    },
+    {
+      "id": "citrate-synthase-oxaloacetate",
+      "system": "Citrate synthase",
+      "group": "Metabolic enzymes",
+      "title": "Pig citrate and oxaloacetate complexes",
+      "notes": "Compare the backbones of two ligand complexes with different selected chemical contexts.",
+      "reference": {
+        "pdb": "1CTS",
+        "chain": "A",
+        "label": "Citrate complex"
+      },
+      "comparison": {
+        "pdb": "4CTS",
+        "chain": "A",
+        "label": "Oxaloacetate complex"
+      }
+    },
+    {
+      "id": "calmodulin-peptide",
+      "system": "Calmodulin",
+      "group": "Calcium signaling",
+      "title": "Calcium-bound reference and peptide complex",
+      "notes": "Compare the calcium-containing backbones with and without the deposited partner peptide.",
+      "reference": {
+        "pdb": "1CLL",
+        "chain": "A",
+        "label": "Calcium-bound reference"
+      },
+      "comparison": {
+        "pdb": "1CDL",
+        "chain": "A",
+        "label": "Calmodulin–peptide complex"
+      }
+    },
+    {
+      "id": "myoglobin-oxygen",
+      "system": "Myoglobin",
+      "group": "Oxygen and heme",
+      "title": "Deoxy and oxygen-bound myoglobin",
+      "notes": "Follow the selected heme contacts in matched, high-resolution sperm whale structures.",
+      "reference": {
+        "pdb": "1A6N",
+        "chain": "A",
+        "label": "Deoxy structure",
+        "ligand": {
+          "code": "HEM",
+          "residue": "154"
+        }
+      },
+      "comparison": {
+        "pdb": "1A6M",
+        "chain": "A",
+        "label": "Oxygen-bound structure",
+        "ligand": {
+          "code": "HEM",
+          "residue": "154"
+        }
+      }
+    },
+    {
+      "id": "myoglobin-oxy-references",
+      "system": "Myoglobin",
+      "group": "Oxygen and heme",
+      "title": "Two oxygen-bound myoglobin models",
+      "notes": "Use two independently reported oxy structures to examine the spread of geometric measurements.",
+      "reference": {
+        "pdb": "1A6M",
+        "chain": "A",
+        "label": "Atomic-resolution oxy model",
+        "ligand": {
+          "code": "HEM",
+          "residue": "154"
+        }
+      },
+      "comparison": {
+        "pdb": "1MBO",
+        "chain": "A",
+        "label": "Earlier oxy reference",
+        "ligand": {
+          "code": "HEM",
+          "residue": "155"
+        }
+      }
+    },
+    {
+      "id": "hemoglobin-oxygen",
+      "system": "Human hemoglobin β chain",
+      "group": "Oxygen and heme",
+      "title": "Deoxy and oxygen-bound hemoglobin β",
+      "notes": "This view compares chain B and one heme per deposit. The other subunits are outside the fit.",
+      "reference": {
+        "pdb": "2DN2",
+        "chain": "B",
+        "label": "Deoxy β chain",
+        "ligand": {
+          "code": "HEM",
+          "residue": "147"
+        }
+      },
+      "comparison": {
+        "pdb": "2DN1",
+        "chain": "B",
+        "label": "Oxygen-bound β chain",
+        "ligand": {
+          "code": "HEM",
+          "residue": "147"
+        }
+      }
+    },
+    {
+      "id": "hemoglobin-co",
+      "system": "Human hemoglobin β chain",
+      "group": "Oxygen and heme",
+      "title": "Deoxy and carbonmonoxy hemoglobin β",
+      "notes": "Inspect the heme in chain B across the matched human hemoglobin deposits.",
+      "reference": {
+        "pdb": "2DN2",
+        "chain": "B",
+        "label": "Deoxy β chain",
+        "ligand": {
+          "code": "HEM",
+          "residue": "147"
+        }
+      },
+      "comparison": {
+        "pdb": "2DN3",
+        "chain": "B",
+        "label": "CO-bound β chain",
+        "ligand": {
+          "code": "HEM",
+          "residue": "147"
+        }
+      }
+    },
+    {
+      "id": "hemoglobin-oxy-references",
+      "system": "Human hemoglobin β chain",
+      "group": "Oxygen and heme",
+      "title": "Two oxygen-bound hemoglobin β models",
+      "notes": "Compare the fitted β chain and heme contacts across two independent oxy structures.",
+      "reference": {
+        "pdb": "2DN1",
+        "chain": "B",
+        "label": "Higher-resolution oxy model",
+        "ligand": {
+          "code": "HEM",
+          "residue": "147"
+        }
+      },
+      "comparison": {
+        "pdb": "1HHO",
+        "chain": "B",
+        "label": "Earlier oxy reference",
+        "ligand": {
+          "code": "HEM",
+          "residue": "147"
+        }
+      }
+    },
+    {
+      "id": "albumin-myr",
+      "system": "Human serum albumin",
+      "group": "Serum transport",
+      "title": "Serum albumin with myristate",
+      "notes": "Inspect a single, explicitly selected myristate residue from the albumin complex.",
+      "reference": {
+        "pdb": "1AO6",
+        "chain": "A",
+        "label": "Albumin reference"
+      },
+      "comparison": {
+        "pdb": "1BJ5",
+        "chain": "A",
+        "label": "Myristate complex",
+        "ligand": {
+          "code": "MYR",
+          "residue": "1001"
+        }
+      }
+    },
+    {
+      "id": "albumin-oleate",
+      "system": "Human serum albumin",
+      "group": "Serum transport",
+      "title": "Serum albumin with oleate",
+      "notes": "Inspect the deposited oleate at author residue 1001 alongside the albumin reference.",
+      "reference": {
+        "pdb": "1AO6",
+        "chain": "A",
+        "label": "Albumin reference"
+      },
+      "comparison": {
+        "pdb": "1GNI",
+        "chain": "A",
+        "label": "Oleate complex",
+        "ligand": {
+          "code": "OLA",
+          "residue": "1001"
+        }
+      }
+    },
+    {
+      "id": "albumin-arachidonate",
+      "system": "Human serum albumin",
+      "group": "Serum transport",
+      "title": "Serum albumin with arachidonate",
+      "notes": "Measure closest contacts to the selected arachidonate molecule in the complex.",
+      "reference": {
+        "pdb": "1AO6",
+        "chain": "A",
+        "label": "Albumin reference"
+      },
+      "comparison": {
+        "pdb": "1GNJ",
+        "chain": "A",
+        "label": "Arachidonate complex",
+        "ligand": {
+          "code": "ACD",
+          "residue": "1001"
+        }
+      }
+    },
+    {
+      "id": "albumin-references",
+      "system": "Human serum albumin",
+      "group": "Serum transport",
+      "title": "Two independent serum albumin references",
+      "notes": "Measure how closely the deposited albumin backbones agree after a global fit.",
+      "reference": {
+        "pdb": "1AO6",
+        "chain": "A",
+        "label": "Albumin reference"
+      },
+      "comparison": {
+        "pdb": "1E78",
+        "chain": "A",
+        "label": "Independent albumin reference"
+      }
+    },
+    {
+      "id": "transferrin-n-lobe",
+      "system": "Human serum transferrin",
+      "group": "Serum transport",
+      "title": "Iron-free and iron-bound transferrin N-lobe",
+      "notes": "Compare recombinant N-lobe crystal structures and inspect the as-deposited iron coordination distances.",
+      "reference": {
+        "pdb": "1BP5",
+        "chain": "C",
+        "label": "Iron-free N-lobe"
+      },
+      "comparison": {
+        "pdb": "1A8E",
+        "chain": "A",
+        "label": "Iron-bound N-lobe",
+        "ligand": {
+          "code": "FE",
+          "residue": "339"
+        }
+      }
+    },
+    {
+      "id": "ubiquitin-xray",
+      "system": "Human ubiquitin",
+      "group": "Structural references",
+      "title": "Two ubiquitin crystal structures",
+      "notes": "Use matching small, compact backbones as a reference comparison.",
+      "reference": {
+        "pdb": "1UBQ",
+        "chain": "A",
+        "label": "1.8 Å crystal reference"
+      },
+      "comparison": {
+        "pdb": "1UBI",
+        "chain": "A",
+        "label": "Independent crystal structure"
+      }
+    },
+    {
+      "id": "ubiquitin-nmr",
+      "system": "Human ubiquitin",
+      "group": "Structural references",
+      "title": "Ubiquitin crystal structure and first NMR model",
+      "notes": "Compare an X-ray structure with model one from the deposited NMR ensemble.",
+      "reference": {
+        "pdb": "1UBQ",
+        "chain": "A",
+        "label": "X-ray structure"
+      },
+      "comparison": {
+        "pdb": "1D3Z",
+        "chain": "A",
+        "label": "NMR model 1"
+      }
+    },
+    {
+      "id": "pgk-adp",
+      "system": "Human phosphoglycerate kinase",
+      "group": "Metabolic enzymes",
+      "title": "3PG complex with and without ADP",
+      "notes": "Compare the selected 3-phosphoglycerate contacts between the binary and ternary complexes.",
+      "reference": {
+        "pdb": "2XE6",
+        "chain": "A",
+        "label": "3PG binary complex",
+        "ligand": {
+          "code": "3PG",
+          "residue": "1417"
+        }
+      },
+      "comparison": {
+        "pdb": "2XE7",
+        "chain": "A",
+        "label": "3PG and ADP",
+        "ligand": {
+          "code": "3PG",
+          "residue": "1417"
+        }
+      }
+    },
+    {
+      "id": "pgk-amp-pnp",
+      "system": "Human phosphoglycerate kinase",
+      "group": "Metabolic enzymes",
+      "title": "3PG complex with and without AMP-PNP",
+      "notes": "Use the same binary reference and examine the AMP-PNP complex.",
+      "reference": {
+        "pdb": "2XE6",
+        "chain": "A",
+        "label": "3PG binary complex",
+        "ligand": {
+          "code": "3PG",
+          "residue": "1417"
+        }
+      },
+      "comparison": {
+        "pdb": "2XE8",
+        "chain": "A",
+        "label": "3PG and AMP-PNP",
+        "ligand": {
+          "code": "3PG",
+          "residue": "1417"
+        }
+      }
+    },
+    {
+      "id": "pgk-closed",
+      "system": "Human phosphoglycerate kinase",
+      "group": "Metabolic enzymes",
+      "title": "Open binary and fully closed complexes",
+      "notes": "Compare a fully closed backbone with the open binary reference, tracking the selected 3PG in both.",
+      "reference": {
+        "pdb": "2XE6",
+        "chain": "A",
+        "label": "Open binary complex",
+        "ligand": {
+          "code": "3PG",
+          "residue": "1417"
+        }
+      },
+      "comparison": {
+        "pdb": "2Y3I",
+        "chain": "A",
+        "label": "Fully closed complex",
+        "ligand": {
+          "code": "3PG",
+          "residue": "1420"
+        }
+      }
+    },
+    {
+      "id": "carbonic-anhydrase-zinc",
+      "system": "Human carbonic anhydrase II",
+      "group": "Metabolic enzymes",
+      "title": "Two zinc-containing carbonic anhydrase references",
+      "notes": "Compare the selected zinc site in two human enzyme crystal models.",
+      "reference": {
+        "pdb": "1CA2",
+        "chain": "A",
+        "label": "Native enzyme model",
+        "ligand": {
+          "code": "ZN",
+          "residue": "262"
+        }
+      },
+      "comparison": {
+        "pdb": "2CBA",
+        "chain": "A",
+        "label": "Independent native model",
+        "ligand": {
+          "code": "ZN",
+          "residue": "262"
+        }
+      }
+    },
+    {
+      "id": "tpi-phosphoglycolate",
+      "system": "Yeast triosephosphate isomerase",
+      "group": "Metabolic enzymes",
+      "title": "Yeast enzyme with and without phosphoglycolate",
+      "notes": "Compare the deposited backbones and the selected phosphoglycolate contacts in the complex.",
+      "reference": {
+        "pdb": "1YPI",
+        "chain": "A",
+        "label": "Enzyme reference"
+      },
+      "comparison": {
+        "pdb": "2YPI",
+        "chain": "A",
+        "label": "Phosphoglycolate complex",
+        "ligand": {
+          "code": "PGA",
+          "residue": "249"
+        }
+      }
+    },
+    {
+      "id": "rnase-cmp5",
+      "system": "Bovine pancreatic ribonuclease A",
+      "group": "Nucleotide-binding enzymes",
+      "title": "Phosphate-free reference and 5′-CMP complex",
+      "notes": "Use the shared backbone and inspect the selected 5′-CMP molecule in the deposited complex.",
+      "reference": {
+        "pdb": "7RSA",
+        "chain": "A",
+        "label": "Phosphate-free structure"
+      },
+      "comparison": {
+        "pdb": "1RNM",
+        "chain": "E",
+        "label": "5′-CMP complex",
+        "ligand": {
+          "code": "C5P",
+          "residue": "200"
+        }
+      }
+    },
+    {
+      "id": "rnase-cmp2",
+      "system": "Bovine pancreatic ribonuclease A",
+      "group": "Nucleotide-binding enzymes",
+      "title": "Phosphate-free reference and 2′-CMP complex",
+      "notes": "Compare a second cytidine nucleotide complex against the same reference.",
+      "reference": {
+        "pdb": "7RSA",
+        "chain": "A",
+        "label": "Phosphate-free structure"
+      },
+      "comparison": {
+        "pdb": "1ROB",
+        "chain": "A",
+        "label": "2′-CMP complex",
+        "ligand": {
+          "code": "C2P",
+          "residue": "126"
+        }
+      }
+    },
+    {
+      "id": "lysozyme-chitotriose",
+      "system": "Hen egg-white lysozyme",
+      "group": "Carbohydrate-binding enzymes",
+      "title": "Lysozyme and a deposited sugar fragment",
+      "notes": "The contact measurements use the middle N-acetylglucosamine unit of the recorded three-unit carbohydrate.",
+      "reference": {
+        "pdb": "1LYZ",
+        "chain": "A",
+        "label": "Lysozyme reference"
+      },
+      "comparison": {
+        "pdb": "1HEW",
+        "chain": "A",
+        "label": "Chitotriose complex",
+        "ligand": {
+          "code": "NAG",
+          "residue": "2",
+          "chain": "B"
+        }
+      }
+    },
+    {
+      "id": "lysozyme-references",
+      "system": "Hen egg-white lysozyme",
+      "group": "Carbohydrate-binding enzymes",
+      "title": "Two lysozyme crystal references",
+      "notes": "Compare two independently reported crystal models with the same author-numbered chain.",
+      "reference": {
+        "pdb": "1LYZ",
+        "chain": "A",
+        "label": "Earlier refinement"
+      },
+      "comparison": {
+        "pdb": "193L",
+        "chain": "A",
+        "label": "1.33 Å refinement"
+      }
+    },
+    {
+      "id": "transthyretin-thyroxine",
+      "system": "Human transthyretin",
+      "group": "Serum transport",
+      "title": "Transthyretin and thyroxine",
+      "notes": "Compare one chain per deposit. The selected thyroxine distances are to chain C in the comparison.",
+      "reference": {
+        "pdb": "1F41",
+        "chain": "A",
+        "label": "Transthyretin reference"
+      },
+      "comparison": {
+        "pdb": "1ICT",
+        "chain": "C",
+        "label": "Thyroxine complex",
+        "ligand": {
+          "code": "T44",
+          "residue": "128"
+        }
+      }
+    },
+    {
+      "id": "ifabp-palmitate",
+      "system": "Rat intestinal fatty acid-binding protein",
+      "group": "Lipid-binding proteins",
+      "title": "Apo fatty acid-binding protein and palmitate",
+      "notes": "Compare the backbone and measurements to the deposit's selected palmitate molecule.",
+      "reference": {
+        "pdb": "1IFB",
+        "chain": "A",
+        "label": "Apo model"
+      },
+      "comparison": {
+        "pdb": "2IFB",
+        "chain": "A",
+        "label": "Palmitate complex",
+        "ligand": {
+          "code": "PLM",
+          "residue": "133"
+        }
+      }
+    },
+    {
+      "id": "ifabp-apo-references",
+      "system": "Rat intestinal fatty acid-binding protein",
+      "group": "Lipid-binding proteins",
+      "title": "Two apo fatty acid-binding protein references",
+      "notes": "Examine reference variation between two crystal models of the apo protein.",
+      "reference": {
+        "pdb": "1IFB",
+        "chain": "A",
+        "label": "Apo reference"
+      },
+      "comparison": {
+        "pdb": "1IFC",
+        "chain": "A",
+        "label": "1.2 Å apo model"
+      }
+    }
+  ]
+}
