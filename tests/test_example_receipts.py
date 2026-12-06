@@ -12,12 +12,21 @@ ROOT=Path(__file__).resolve().parents[1]
 
 class ExampleReceipts(unittest.TestCase):
     def test_scientific_identity_and_implementation_hashes(self):
-        sources={p.name:sha256(p.read_bytes()).hexdigest() for p in (ROOT/"src/pockettrace").glob("*.py")}
+        archived = json.loads((ROOT / "release/files-v0.1.0.json").read_bytes())
+        self.assertEqual(archived["version"], "0.1.0")
+        sources = {
+            Path(name).name: identity["sha256"]
+            for name, identity in archived["files"].items()
+            if name.startswith("src/pockettrace/") and name.endswith(".py")
+        }
         modes={"3ptb":"endpoints","public-trajectory":"trajectory","adk":"trajectory","trajectory":"trajectory","smoke":"smoke"}
         for name,mode in modes.items():
             with self.subTest(case=name):
-                raw=(ROOT/"examples"/name/"run_manifest.json").read_bytes()
-                receipt=json.loads(raw)
+                receipt_path = f"examples/{name}/run_manifest.json"
+                raw = (ROOT / receipt_path).read_bytes()
+                identity = archived["files"][receipt_path]
+                self.assertEqual({"sha256": sha256(raw).hexdigest(), "bytes": len(raw)}, identity)
+                receipt = json.loads(raw)
                 self.assertEqual(mode,receipt["mode"])
                 self.assertEqual(receipt["execution"]["source_files_sha256"],sources)
                 expected=None if mode=="smoke" else fingerprint(receipt["scientific_definition"])
