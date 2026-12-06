@@ -1,0 +1,56 @@
+.atlas-local [hidden] { display: none; }
+.atlas-local .atlas-intro { align-items: start; }
+.atlas-upload-form { display: grid; gap: 15px; }
+.atlas-upload-form fieldset { margin: 0; min-width: 0; padding: 0; border: 0; }
+.atlas-upload-form fieldset + fieldset {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.atlas-upload-form legend { padding: 0; margin: 0 0 4px; color: var(--atlas-ref); font-weight: 700; }
+.atlas-upload-form fieldset + fieldset legend { padding-top: 10px; color: var(--atlas-cmp); }
+.atlas-upload-form label { display: grid; gap: 4px; margin-bottom: 9px; }
+.atlas-upload-form select { width: 100%; }
+.atlas-upload-form input[type="file"] {
+  width: 100%;
+  min-width: 0;
+  padding: 4px;
+  font-size: 13px;
+}
+.atlas-upload-form input::file-selector-button {
+  background: #263d43;
+  color: var(--ink);
+  font: inherit;
+  border: 0;
+  border-radius: 4px;
+  margin-right: 6px;
+  padding: 7px 8px;
+  cursor: pointer;
+}
+.atlas-upload-form .note { margin: 4px 0 0; }
+.atlas-upload-form [aria-invalid="true"] { border-color: var(--orange); }
+.atlas-upload-form [aria-invalid="true"] ~ .note, .atlas-upload-error:not(:empty) { color: var(--orange); }
+.atlas-upload-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.atlas-upload-actions button { min-height: 40px; }
+.atlas-primary {
+  background: var(--atlas-ref);
+  border-color: var(--atlas-ref);
+  color: #14262b;
+  font-weight: 700;
+}
+.atlas-primary:enabled:hover { background: #afeaf0; border-color: #afeaf0; }
+.atlas-primary:disabled { background: #27373c; border-color: var(--line); color: var(--muted); cursor: default; }
+.atlas-upload-error:empty { margin: 0; }
+.atlas-upload-error { margin: 0; }
+.atlas-upload-empty {
+  min-height: 255px;
+  display: grid;
+  align-content: center;
+  background: var(--deep);
+}
+.atlas-upload-empty p { margin-bottom: 0; color: var(--muted); }
+.atlas-file-name { overflow-wrap: anywhere; }
+.atlas-local .atlas-measurements table { min-width: 0; }
+@media (max-width: 460px) {
+  .atlas-local .atlas-intro { gap: 12px; }
+  .atlas-local .atlas-measurements th { font-size: 12px; }
+}
