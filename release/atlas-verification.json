@@ -1,0 +1,24 @@
+{
+  "comparisons": 38,
+  "deposit_count": 55,
+  "counts": {
+    "backbone_fits": 38,
+    "residue_state_pairs": 8926
+  },
+  "maximum_errors": {
+    "backbone_rmsd_nm": 4.785025994533121e-07,
+    "closest_distance_nm": 4.998416427426378e-07,
+    "recorded_atom_pair_nm": 0.0
+  },
+  "absolute_tolerance_nm": 1e-06,
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.5.0",
+    "mdanalysis": "2.11.0",
+    "scipy": "1.18.1"
+  },
+  "inputs": {
+    "atlas_js_sha256": "c632086e7f0e079c74ea8368a85ef204c90983dcb0fdefbac62edd6274c17a68",
+    "manifest_sha256": "316ea16aa78ccc2c1ccf41996899db885ef2ef0339fb62d4ba9ba95609da0401"
+  }
+}
