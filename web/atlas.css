@@ -80,7 +80,7 @@
 
 .atlas-analysis { display: grid; gap: 15px; min-width: 0; }
 .atlas-case-head { padding: 2px 0 0; }
-.atlas-case-head h2 { font-size: clamp(28px, 4.3vw, 56px); max-width: 28ch; }
+.atlas-case-head h2 { font-size: clamp(28px, 4.3vw, 56px); max-width: 36ch; }
 .atlas-case-head p { color: var(--muted); margin: 8px 0 3px; }
 .atlas-case-head .atlas-system { color: var(--atlas-ref); margin: 0 0 6px; font-weight: 670; }
 .atlas-stats {
@@ -140,11 +140,12 @@
 }
 .atlas-scene:active { cursor: grabbing; }
 .atlas-scene-help { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+.atlas-plot-title { margin-top: 13px; }
 .atlas-plot {
   display: block;
   width: 100%;
-  height: 115px;
-  margin-top: 12px;
+  height: 102px;
+  margin-top: 5px;
   background: var(--deep);
   border: 1px solid var(--line);
   border-radius: 6px;
