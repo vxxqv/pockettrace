@@ -2,9 +2,9 @@
 
 PocketTrace compares deposited protein structures and analyzes validated molecular trajectories. Explore fitted backbones, inspect the atom pairs behind pocket contacts, and download the measurements.
 
-**[Open the structure atlas](web/atlas.html)** · [Original workbench](web/index.html) · [Atlas methods](docs/structure-atlas.md) · [Release notes](release/v2.0.0.md)
+**[Open the structure atlas](web/atlas.html)** · [Compare your files](https://vxxqv.github.io/pockettrace/web/compare.html) · [Original workbench](web/index.html) · [Atlas methods](docs/structure-atlas.md) · [Release notes](release/v2.0.0.md)
 
-The atlas includes **38 new comparisons across 19 protein systems** from 55 checksum-verified PDB deposits. Search by protein, ligand, or accession. Rotate the two fitted structures, select a residue, adjust the contact cutoff, and download a complete CSV. The atlas runs offline in a browser.
+The atlas includes **38 new comparisons across 19 protein systems** from 55 checksum-verified PDB deposits. Search by protein, ligand, or accession. Rotate the two fitted structures, select a residue, adjust the contact cutoff, and download a complete CSV. The atlas runs offline in a browser. To compare two of your own structures, open [Compare files](web/compare.html) in the local copy or use the link above. Your files are processed in the browser.
 
 [![The PocketTrace structure atlas showing the adenylate kinase overlay and searchable case library](docs/images/structure-atlas.webp)](web/atlas.html)
 
