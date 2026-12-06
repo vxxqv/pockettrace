@@ -21,6 +21,7 @@
   const controls = ["atlas-search", "atlas-group", "atlas-kind"].map(byId);
   const view = { yaw: -0.58, pitch: 0.30, zoom: 0.98 };
   let current, layer, focus, cutoff, page;
+  let focusHeadingAfterNavigation = false;
 
   function renderCatalog() {
     const [search, group, kind] = controls.map((el) => el.value);
@@ -253,8 +254,9 @@
       summary.textContent = "Cα displacements after fitting the matched backbone.";
     }
     if (byId("atlas-cutoff-value")) byId("atlas-cutoff-value").value = n(cutoff, 2) + " nm";
+    const countLabel = rows.length === 1 ? "residue" : "residues";
     byId("atlas-row-count").textContent = rows.length
-      ? `${start + 1}–${start + pageRows.length} of ${rows.length} residues` : "0 residues";
+      ? `${start + 1}–${start + pageRows.length} of ${rows.length} ${countLabel}` : "0 residues";
     byId("atlas-prev").disabled = page === 0;
     byId("atlas-next").disabled = page + 1 === pages;
     showActiveRow();
@@ -292,6 +294,10 @@
     drawPlot();
     renderTable();
     markCurrentCase();
+    if (focusHeadingAfterNavigation) {
+      focusHeadingAfterNavigation = false;
+      byId("atlas-case-title").focus();
+    }
   }
 
   function resetFilters() {
@@ -313,7 +319,8 @@
     const link = event.target.closest("[data-case]");
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (matchMedia("(max-width: 860px)").matches) {
-      requestAnimationFrame(() => byId("atlas-case-title")?.focus());
+      if (link.dataset.case === current.id) byId("atlas-case-title").focus();
+      else focusHeadingAfterNavigation = true;
     }
   });
 
