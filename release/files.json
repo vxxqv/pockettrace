@@ -351,8 +351,8 @@
       "sha256": "c967cdb11d76d4f9af818810fd0de5aca29b7ef880cf3a61ce75f1c7085ae61f"
     },
     "tests/browser_workbench.py": {
-      "bytes": 23707,
-      "sha256": "86ccf75869a919dc21daac426bbfd7883a7df98d80019304a657bacf2e86f1fb"
+      "bytes": 23779,
+      "sha256": "0711557b2cdf71f5c133a2ac46ebe667d28ee5fd7d1f4d9b909c70d56678a826"
     },
     "tests/check_accessibility.py": {
       "bytes": 5340,
