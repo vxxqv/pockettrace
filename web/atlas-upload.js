@@ -70,6 +70,8 @@
   for (const field of fields) {
     field.file.addEventListener("change", () => loadField(field));
     field.chains.addEventListener("change", invalidate);
+    // A file can be selected while this deferred script is still loading.
+    if (field.file.files.length) loadField(field);
   }
   mapping.addEventListener("change", invalidate);
   form.addEventListener("reset", () => {
