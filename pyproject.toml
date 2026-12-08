@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pockettrace"
-version = "2.0.0"
+version = "2.0.1"
 description = "Auditable endpoint and trajectory geometry for mapped protein–ligand coordinates"
 readme = "README.md"
 requires-python = ">=3.12"
