@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 2.0.1
 
 - Compare your own PDB and mmCIF files in the atlas. Choose chains, align Cα backbones by sequence or residue IDs, inspect the overlay, and export paired residue measurements. The comparison runs locally in the browser.
+- Load selected structure files when the comparison page finishes starting, even if the files were chosen early.
 
 ## 2.0.0
 
