@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "version": "2.0.0",
+  "version": "2.0.1",
   "files": {
     ".gitattributes": {
       "bytes": 19,
       "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
     },
     ".github/workflows/ci.yml": {
-      "bytes": 6130,
-      "sha256": "e6f989280d813921ed18ced527d3eb3b9fef0775e02b4ab5d5bd265ff679522c"
+      "bytes": 6188,
+      "sha256": "5ad04fc0eae359c8c35b7056edddcb460ce063c24da14697a206fb28d552853c"
     },
     ".gitignore": {
       "bytes": 126,
       "sha256": "4995730a5ba7be8b3ad3e37c303559ae0c7c3cc8adcef1443a8b40e15e15578e"
     },
     "CHANGELOG.md": {
-      "bytes": 1670,
-      "sha256": "e121abb5ab307f56fb8f566adceed5c8a64f8d191fedb06db7bfe1a1eed1db75"
+      "bytes": 2015,
+      "sha256": "db78bce98ff214fc5ecc6fb8b09c8775fa345d4abf49b35ebb2b142dab9c7b26"
     },
     "CITATION.cff": {
       "bytes": 348,
-      "sha256": "c27f540e5feba2475e38daaa8f2ad343644e345f06030bb8cad6816aba0db041"
+      "sha256": "c214a6052629a525bedad6b8d965c46334924ef0f6493c697487dabce8b67161"
     },
     "DATA_SOURCES.md": {
       "bytes": 3030,
@@ -31,8 +31,8 @@
       "sha256": "954e1d0c480f0f528b8a0e866d6acce9b9b7174ee44122fdcd9a863b234bf76e"
     },
     "README.md": {
-      "bytes": 6082,
-      "sha256": "28a95cca312b7455359389d91f5e195e9fb6a396ac2cbc5fbe524aa8158b1dca"
+      "bytes": 6320,
+      "sha256": "1879a78881531a76576ad0048f57080d48a8742e7bb191da1530b27abf2a862f"
     },
     "_includes/head-custom.html": {
       "bytes": 111,
@@ -87,8 +87,8 @@
       "sha256": "4369c9e9c3c3732ab4ad3519aee4ce595b4b7ab9ea2e97a2a96a844ea768b458"
     },
     "docs/structure-atlas.md": {
-      "bytes": 4240,
-      "sha256": "4282b91520fa3d79e427019ff13c7a75115e35fd7ab7173c441a2f33aedcc4f1"
+      "bytes": 5938,
+      "sha256": "7b12c78687e599d625020ff7ba775145b9e1c605d6c3ca019c6a359ad6b9d28e"
     },
     "docs/trajectory-provenance.md": {
       "bytes": 3179,
@@ -140,7 +140,7 @@
     },
     "pyproject.toml": {
       "bytes": 841,
-      "sha256": "b7d8248a6fd21bf8096c1cd614a945d541e4ed2d5266de82e40dc59ad5060515"
+      "sha256": "83d961580ba8809a68ea989a0c66341c963b183faa37f128325b027919130497"
     },
     "release/atlas-verification.json": {
       "bytes": 631,
@@ -244,7 +244,7 @@
     },
     "src/pockettrace/__init__.py": {
       "bytes": 101,
-      "sha256": "4e30f6e2bca8c2b544fe933702981f938955e669e0c4ccba9b1c1c5db0bc08c9"
+      "sha256": "11b2937f7a8d43bd745bfd76cb93c945154bbc37d8df9b1cb3508ea54062510d"
     },
     "src/pockettrace/artifacts.py": {
       "bytes": 2534,
@@ -351,12 +351,16 @@
       "sha256": "c967cdb11d76d4f9af818810fd0de5aca29b7ef880cf3a61ce75f1c7085ae61f"
     },
     "tests/browser_workbench.py": {
-      "bytes": 18612,
-      "sha256": "0c7a5f07f6963125d4cbe23692a18d75c02de8d8f93f300fde093d17d4a428c1"
+      "bytes": 23707,
+      "sha256": "86ccf75869a919dc21daac426bbfd7883a7df98d80019304a657bacf2e86f1fb"
     },
     "tests/check_accessibility.py": {
-      "bytes": 4963,
-      "sha256": "d28bd76432b76969b8d4d4c238e83082d14da75a9ca5c151b12ac6aae7e03cd0"
+      "bytes": 5340,
+      "sha256": "272e410fbcb973dcae3fc4ef52e9e02d1f6175a16b2dff5e8bb4460ebe5b0582"
+    },
+    "tests/structure_compare.test.cjs": {
+      "bytes": 5914,
+      "sha256": "9ce13a8d2c1178c73ebb7df45d13f377cf7f30a3970e16620cbd2aa04e384bcd"
     },
     "tests/support.py": {
       "bytes": 742,
@@ -450,21 +454,37 @@
       "bytes": 1736465,
       "sha256": "c632086e7f0e079c74ea8368a85ef204c90983dcb0fdefbac62edd6274c17a68"
     },
+    "web/atlas-upload.css": {
+      "bytes": 2100,
+      "sha256": "acdac921cc70183f822e4a3733c53ab095e02724498bb457d1de22de4c078584"
+    },
+    "web/atlas-upload.js": {
+      "bytes": 4058,
+      "sha256": "5f5cb95ef82c3a4b084479bdc6f5c0b4e2db814f8ce73fe782a225f2fd2813b0"
+    },
+    "web/atlas-view.js": {
+      "bytes": 18090,
+      "sha256": "aacb8865732bb59d05aca13314617134370aa9d2c21589c0409ceff4de3e2922"
+    },
     "web/atlas.css": {
       "bytes": 7031,
       "sha256": "b1dd0e2a62e22f7c1c3d786ee900e62bb1df283a0001a9b3d0607f6449b483a7"
     },
     "web/atlas.html": {
-      "bytes": 3479,
-      "sha256": "1090ce0562c077da047addac5bf58b2139ca4e41a4d179a951505b5c5ff012f9"
+      "bytes": 3578,
+      "sha256": "32e194cba47a5447b977543fc7ddf007336631dd222a302ce9d622102ef5a6cf"
     },
     "web/atlas.js": {
-      "bytes": 18313,
-      "sha256": "ce575c6f787486f2188cce68782ac26289e8b007931f0862a4b28ebe9a9e4f17"
+      "bytes": 3774,
+      "sha256": "c1c3e363960bc0c53dba9e0008ffc9282149cfa61da71229ea2c21f1d50e0524"
     },
     "web/casebook.js": {
       "bytes": 396315,
       "sha256": "67824eba75a97ca526ad8eae8519c7f2a372bc0fabba9ef28d17ffbdf4821d91"
+    },
+    "web/compare.html": {
+      "bytes": 4927,
+      "sha256": "e33fa64b639c27706fc98d7d66ce598c3a7aecce50aa72b7c13874ac2d9a047c"
     },
     "web/contact-map-data.js": {
       "bytes": 654098,
@@ -561,6 +581,14 @@
     "web/series.js": {
       "bytes": 12109,
       "sha256": "1f1a65a620d73e5eeb2b8fce7a84427155c6ec27043bc861f1a23892b43b9d4e"
+    },
+    "web/structure-fit.js": {
+      "bytes": 7398,
+      "sha256": "4d5c2590ae4045e4e762b9ca49f39fff6e29bec7f534458096d792ffb214ca17"
+    },
+    "web/structure-input.js": {
+      "bytes": 9406,
+      "sha256": "bc1141c5aa36be6a0611b5e3c3ac5fe36f4bc540a04f6c56eac014425b628ad9"
     },
     "web/styles.css": {
       "bytes": 13397,
