@@ -270,7 +270,7 @@ def exercise_atlas(page, tmp):
             "retain unmeasured contacts as empty fields"]
 
 
-def select_upload_test_pair(page):
+def upload_test_pair():
     positions = [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (0.0, 5.0, 0.0), (0.0, 0.0, 6.0), (3.0, 4.0, 5.0)]
     amino_acids = ["ALA", "GLY", "SER", "VAL", "THR"]
     pdb = []
@@ -284,23 +284,32 @@ def select_upload_test_pair(page):
         cif.append(f"ATOM CA {residue} B Q {i} {20 - y:.3f} {17 + x:.3f} {z - 8:.3f}")
     for i, (x, y, z) in enumerate(positions + [(2, 4, 6)], 1):
         cif.append(f"ATOM CA ALA C X {i} {x:.3f} {y:.3f} {z:.3f}")
-    page.locator("#reference-file").set_input_files(file_input("=reference.pdb", "\n".join(pdb).encode()))
-    page.locator("#comparison-file").set_input_files(file_input("comparison.cif", "\n".join(cif).encode()))
-    expect(page.locator("#comparison-chain")).to_have_value("1")
-    page.locator("#comparison-chain").select_option("0")
-    expect(page.locator("#compare-structures")).to_be_enabled()
+    return (file_input("=reference.pdb", "\n".join(pdb).encode()),
+            file_input("comparison.cif", "\n".join(cif).encode()))
 
 
 def exercise_upload(page, tmp):
     page.goto(ATLAS)
-    page.get_by_role("link", name="Compare files", exact=True).click()
+    expect(page.get_by_role("link", name="Compare files", exact=True)).to_have_attribute("href", "compare.html")
+    deferred_script = "**/atlas-upload.js"
+    held = []
+    page.route(deferred_script, lambda route: held.append(route))
+    page.goto(COMPARE, wait_until="commit")
     expect(page.get_by_role("heading", level=1)).to_have_text("Compare structures")
     compare = page.locator("#compare-structures")
     expect(compare).to_be_disabled()
     expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).to_have_attribute(
         "content", "default-src 'none'; script-src 'self' file:; style-src 'self' file:; "
         "font-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
-    select_upload_test_pair(page)
+    reference, comparison = upload_test_pair()
+    page.locator("#reference-file").set_input_files(reference)
+    page.locator("#comparison-file").set_input_files(comparison)
+    check(len(held) == 1, "The file listener script should still be loading when files are selected.")
+    held[0].continue_()
+    page.unroute(deferred_script)
+    expect(page.locator("#comparison-chain")).to_have_value("1")
+    page.locator("#comparison-chain").select_option("0")
+    expect(compare).to_be_enabled()
     compare.click()
     expect(page.locator("#atlas-case-title")).to_be_focused()
     expect(page.locator(".atlas-stats dd").first).to_have_text("5")
@@ -333,7 +342,7 @@ def exercise_upload(page, tmp):
     expect(page.locator("#reference-chain")).to_be_disabled()
     expect(page.locator("#comparison-status")).to_be_empty()
     expect(page.locator("#reference-file")).to_have_value("")
-    return ["select uploaded PDB and mmCIF chains", "check numerical fit and original residue IDs",
+    return ["retain PDB and mmCIF files selected before page scripts load", "check numerical fit and original residue IDs",
             "download full comparison CSV with safe filename cells", "invalidate stale results and handle bad input"]
 
 
